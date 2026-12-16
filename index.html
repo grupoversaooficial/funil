@@ -1,0 +1,1274 @@
+<!DOCTYPE html>
+<html lang="pt-BR"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Funil Versão">
+<meta name="apple-mobile-web-app-status-bar-style" content="black">
+<meta name="theme-color" content="#1B2420">
+<meta name="robots" content="noindex">
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icon-180.png">
+<style>:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}body{margin:0;padding:0}img{max-width:100%}[hidden]{display:none!important}</style>
+<title>Funil Versão</title>
+<meta name="claude:search" content="Painel de CRM de shows de uma banda: funil de cotações, propostas, shows fechados, tempos de resposta, tráfego pago e calendário de datas, com abas por linha de produto. A equipe filtra por período, confere a fila de confirmação e marca o status de cada negociação. Visual escuro com indicadores, gráficos e tabelas.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" media="print" onload="this.media='all'" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&family=Public+Sans:wght@400;500;600&display=swap">
+<style>
+:root{
+  --bg:#F4F5F1; --surface:#FFFFFF; --surface-2:#ECEEE8; --line:#D9DDD3;
+  --ink:#1B2420; --ink-2:#4A5650; --ink-3:#7A857F;
+  --brass:#A86B12; --brass-soft:#F3E4C8; --teal:#2F6F6A; --teal-soft:#D5E7E4;
+  --ok:#2E7D4F; --ok-soft:#DCEFE2; --warn:#B7700E; --warn-soft:#F7E6CB; --bad:#B4412F; --bad-soft:#F6DDD7;
+  --e2:#4A68B5; --heat-0:#ECEEE8; --heat-1:#E7D3AE; --heat-2:#D6A95C; --heat-3:#B5801F; --heat-4:#7E5410;
+  --shadow:0 1px 2px rgba(27,36,32,.06);
+  --display:"Archivo","Arial Narrow",system-ui,sans-serif;
+  --body:"Public Sans",system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --bg:#111614; --surface:#18201C; --surface-2:#212A25; --line:#2E3933;
+    --ink:#E4EAE6; --ink-2:#B2BDB7; --ink-3:#83908A;
+    --brass:#E0A94B; --brass-soft:#3A2E17; --teal:#6FB5AD; --teal-soft:#1D3431;
+    --ok:#62BF86; --ok-soft:#183324; --warn:#E3A24A; --warn-soft:#3A2B14; --bad:#E7806C; --bad-soft:#3B1F19;
+    --e2:#8FA8E6; --heat-0:#212A25; --heat-1:#4A3A1C; --heat-2:#7C5B22; --heat-3:#B78330; --heat-4:#E5AE50;
+    --shadow:none;
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --bg:#111614; --surface:#18201C; --surface-2:#212A25; --line:#2E3933;
+  --ink:#E4EAE6; --ink-2:#B2BDB7; --ink-3:#83908A;
+  --brass:#E0A94B; --brass-soft:#3A2E17; --teal:#6FB5AD; --teal-soft:#1D3431;
+  --ok:#62BF86; --ok-soft:#183324; --warn:#E3A24A; --warn-soft:#3A2B14; --bad:#E7806C; --bad-soft:#3B1F19;
+  --e2:#8FA8E6; --heat-0:#212A25; --heat-1:#4A3A1C; --heat-2:#7C5B22; --heat-3:#B78330; --heat-4:#E5AE50;
+  --shadow:none;
+}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font:15px/1.5 var(--body);margin:0}
+.wrap{max-width:1180px;margin:0 auto;padding-inline:20px;padding-block:20px 56px;display:flex;flex-direction:column;gap:28px}
+h1,h2,h3{font-family:var(--display);margin:0;text-wrap:balance}
+h1{font-size:30px;font-weight:800;font-stretch:112%;letter-spacing:-.01em}
+h2{font-size:19px;font-weight:700;font-stretch:108%}
+h3{font-size:15px;font-weight:700}
+.eyebrow{font:600 11px/1.2 var(--display);letter-spacing:.12em;text-transform:uppercase;color:var(--ink-3)}
+.num{font-variant-numeric:tabular-nums}
+.muted{color:var(--ink-3)}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* header */
+.top{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px}
+.top .sub{color:var(--ink-2);margin-top:4px}
+.seg{display:inline-flex;background:var(--surface-2);border-radius:999px;padding:3px;gap:2px}
+.seg button{border:0;background:transparent;padding:6px 14px;border-radius:999px;font-weight:600;font-size:13px;color:var(--ink-2)}
+.seg button[aria-pressed="true"]{background:var(--surface);color:var(--ink);box-shadow:var(--shadow)}
+.controls{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.top .seg button{white-space:nowrap}
+@media (max-width:560px){.top .seg{display:flex;flex-wrap:wrap;border-radius:14px}.top .seg button{padding:6px 11px}}
+
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.kpi{background:var(--surface);padding:16px 18px;display:flex;flex-direction:column;gap:4px}
+.kpi .v{font:800 30px/1.1 var(--display);font-stretch:95%;font-variant-numeric:tabular-nums}
+.kpi .d{font-size:12.5px;color:var(--ink-3)}
+.kpi .cmp{font-size:12.5px;margin-top:6px;padding-top:6px;border-top:1px dashed var(--line);color:var(--ink-2)}
+.kpi .cmp b{font-weight:700}
+.kpi .cmp .up{color:var(--ok)} .kpi .cmp .down{color:var(--bad)} .kpi .cmp .eq{color:var(--ink-3)}
+.kpi.hl .v{color:var(--brass)}
+
+/* ask */
+.ask{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;display:flex;flex-direction:column;gap:10px}
+.ask form{display:flex;gap:8px;flex-wrap:wrap}
+.ask input{flex:1 1 260px;min-width:0;border:1px solid var(--line);background:var(--bg);border-radius:8px;padding:10px 12px}
+.btn{border:0;border-radius:8px;padding:10px 16px;font-weight:600;background:var(--ink);color:var(--bg)}
+.btn.ghost{background:transparent;color:var(--ink);border:1px solid var(--line)}
+.fbusca{display:flex;gap:8px;align-items:center;margin:4px 0 10px}
+.fbusca input{flex:1 1 auto;min-width:0;max-width:420px;border:1px solid var(--line);background:var(--bg);color:var(--ink);border-radius:8px;padding:9px 12px;font:inherit}
+.fbusca input:focus{outline:2px solid var(--ink-3);outline-offset:1px}
+.fbusca input::-webkit-search-cancel-button{display:none}
+.tag-fl{font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.btn:disabled{opacity:.5;cursor:default}
+.answer{white-space:pre-wrap;color:var(--ink);font-size:14.5px;max-width:78ch}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{border:1px solid var(--line);background:transparent;border-radius:999px;padding:4px 10px;font-size:12.5px;color:var(--ink-2)}
+
+/* grid */
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:28px}
+.panel{display:flex;flex-direction:column;gap:14px}
+.panel .head{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:8px}
+
+/* funnel */
+.funnel{display:flex;flex-direction:column;gap:10px}
+.fstep{display:grid;grid-template-columns:130px 1fr 64px;gap:10px;align-items:center}
+.fstep .lab{font-weight:600;font-size:13.5px}
+.fstep .bar{height:26px;background:var(--surface-2);border-radius:4px;overflow:hidden}
+.fstep .bar i{display:block;height:100%;background:var(--teal)}
+.fstep.last .bar i{background:var(--brass)}
+.fstep .n{text-align:right;font:700 16px var(--display);font-variant-numeric:tabular-nums}
+.fconv{font-size:12.5px;color:var(--ink-3);padding-left:140px}
+
+/* status strip */
+.strip{display:flex;height:12px;border-radius:3px;overflow:hidden;background:var(--surface-2)}
+.legend{display:flex;flex-wrap:wrap;gap:12px;font-size:12.5px;color:var(--ink-2)}
+.legend span::before{content:"";display:inline-block;width:9px;height:9px;border-radius:2px;margin-right:6px;background:var(--c)}
+
+/* response chart */
+.chart{width:100%;height:auto;display:block}
+.chart text{fill:var(--ink-3);font:11px var(--body)}
+.stats{display:flex;flex-wrap:wrap;gap:22px}
+.stat .v{font:700 22px var(--display);font-variant-numeric:tabular-nums}
+.stat .l{font-size:12.5px;color:var(--ink-3)}
+
+/* map */
+.map{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:420px}
+.uf{aspect-ratio:1;border-radius:4px;display:flex;flex-direction:column;align-items:center;justify-content:center;font:700 12px var(--display);background:var(--heat-0);color:var(--ink-2);max-width:100%}
+.uf small{font:500 10.5px var(--body);font-variant-numeric:tabular-nums}
+.uf.h3,.uf.h4{color:#fff}
+:root[data-theme="dark"] .uf.h3,:root[data-theme="dark"] .uf.h4{color:#1B1407}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .uf.h3,:root:not([data-theme="light"]) .uf.h4{color:#1B1407}}
+.vrange{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.vrange div{background:var(--surface);padding:10px 12px;display:flex;flex-direction:column;gap:2px}
+.vrange .v{font:700 19px var(--display);font-variant-numeric:tabular-nums}
+.vrange .l{font-size:12px;color:var(--ink-2)}
+.vrange .w{font-size:11.5px;color:var(--ink-3);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.brmap{width:100%;max-width:560px;align-self:center;display:flex;flex-direction:column;gap:6px}
+#map{width:100%;height:auto;display:block}
+#map path{stroke:var(--bg);stroke-width:1.2;cursor:pointer;transition:opacity .15s}
+#map path:hover{opacity:.8;stroke:var(--ink);stroke-width:1.6}
+#map text{font-family:var(--display);font-weight:800;fill:var(--ink);pointer-events:none;text-anchor:middle;paint-order:stroke;stroke:var(--bg);stroke-width:3px;stroke-linejoin:round}
+#map text.n{font-weight:700;fill:var(--ink-2)}
+#map text.dark{fill:#fff;stroke:rgba(0,0,0,.35)}
+#map text.out tspan.n{fill:var(--brass);font-weight:800}
+#map line.lead{stroke:var(--ink-3);stroke-width:1}
+.maptip{font-size:12.5px;color:var(--ink-3);min-height:1.4em}
+.hlegend{display:flex;align-items:center;gap:6px;font-size:11.5px;color:var(--ink-3)}
+.hlegend i{display:inline-block;width:18px;height:10px;border-radius:2px}
+.exterior{display:flex;flex-direction:column;gap:10px;border-top:1px dashed var(--line);padding-top:12px}
+.exhead{display:flex;align-items:flex-end;gap:16px;flex-wrap:wrap}
+.exv{font:800 26px/1.1 var(--display)}
+.maprow{display:flex;flex-direction:column;gap:16px}
+.ddds{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));column-gap:24px;row-gap:6px;font-size:13px}
+.ddds .eyebrow{grid-column:1/-1}
+.ddds div{display:flex;justify-content:space-between;border-bottom:1px dashed var(--line);padding-bottom:4px}
+
+/* values */
+.hist{display:flex;align-items:flex-end;gap:6px;height:150px;border-bottom:1px solid var(--line)}
+.hist .col{flex:1;display:flex;flex-direction:column;justify-content:flex-end;align-items:center;gap:4px;height:100%}
+.hist .col i{display:block;width:100%;background:var(--teal-soft);border-top:3px solid var(--teal);border-radius:2px 2px 0 0}
+.hist .col b{font:600 11px var(--body);color:var(--ink-2);font-variant-numeric:tabular-nums}
+.hlab{display:flex;gap:6px}
+.hlab span{flex:1;text-align:center;font-size:10.5px;color:var(--ink-3)}
+
+/* tables */
+.tbl-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th{font:600 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:left;padding:10px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+td{padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+tr:last-child td{border-bottom:0}
+td.r,th.r{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;font-size:12px;font-weight:600;white-space:nowrap}
+.p-conf{background:var(--ok-soft);color:var(--ok)}
+.p-prov{background:var(--teal-soft);color:var(--teal)}
+.p-aberto{background:var(--surface-2);color:var(--ink-2)}
+.p-nao{background:var(--bad-soft);color:var(--bad)}
+.p-dup,.p-antes{background:var(--surface-2);color:var(--ink-3)}
+.p-duv{background:var(--warn-soft);color:var(--warn)}
+.age{font-variant-numeric:tabular-nums;font-weight:600}
+.age.cold{color:var(--bad)} .age.warm{color:var(--warn)}
+.why{color:var(--ink-3);font-size:12.5px;max-width:48ch}
+
+/* review queue */
+.queue{display:flex;flex-direction:column;gap:10px}
+.qitem{background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--warn);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.qitem.done{border-left-color:var(--ok);opacity:.75}
+.qtop{display:flex;flex-wrap:wrap;justify-content:space-between;gap:8px}
+.qacts{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.qacts button{border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 10px;font-size:13px;font-weight:600}
+.qacts button[data-s="Confirmado"]{border-color:var(--ok);color:var(--ok)}
+.qacts button[data-s="Não fechou"]{border-color:var(--bad);color:var(--bad)}
+.qacts input{width:120px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:6px 8px}
+.qmsg{font-size:12.5px;color:var(--ok)}
+.exports{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.exports .btn{padding:8px 14px;font-size:13.5px}
+.editbtn{border:0;background:transparent;padding:0;display:inline-flex;align-items:center;gap:5px;cursor:pointer;color:inherit;font:inherit}
+.editbtn .pen{font-size:11px;color:var(--ink-3)}
+.editbtn:hover .pen{color:var(--brass)}
+.qpwd label{display:inline-flex;align-items:center;gap:6px;font-size:13px}
+.qpwd select{border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px}
+.qpwd input[type=date]{width:auto}
+.qpwd{display:flex;flex-wrap:wrap;gap:6px;align-items:center;background:var(--surface-2);border-radius:6px;padding:8px}
+.qpwd input{width:160px;border:1px solid var(--line);background:var(--surface);border-radius:6px;padding:6px 8px}
+.qerr{color:var(--bad);font-size:12.5px}
+.setpwd{display:flex;flex-wrap:wrap;gap:8px;align-items:center;background:var(--surface);border:1px dashed var(--line);border-radius:8px;padding:12px 14px}
+.setpwd input{width:180px;border:1px solid var(--line);background:var(--bg);border-radius:6px;padding:7px 9px}
+.empty{padding:16px;color:var(--ink-3);background:var(--surface);border:1px dashed var(--line);border-radius:8px}
+
+.ve{border-top:3px double var(--line);padding-top:24px;display:flex;flex-direction:column;gap:18px}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.foot{font-size:12.5px;color:var(--ink-3);max-width:90ch}
+.loading{padding:40px 0;color:var(--ink-3)}
+.chartbox{position:relative}
+.chart .hit{fill:transparent;cursor:crosshair}
+.tip{position:absolute;pointer-events:none;background:var(--ink);color:var(--bg);font-size:12.5px;line-height:1.35;padding:7px 9px;border-radius:6px;white-space:nowrap;transform:translate(-50%,-110%);z-index:2}
+.rtoggle .seg button{font-size:12px;padding:5px 11px}
+.etapas{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:12px}
+.etapa{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:flex;flex-direction:column;gap:3px}
+.etapa .n{font:600 11px var(--display);letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3)}
+.etapa .v{font:800 26px/1.1 var(--display);font-variant-numeric:tabular-nums}
+.etapa .d{font-size:12.5px;color:var(--ink-3)}
+.etapa.e1 .v{color:var(--teal)} .etapa.e2 .v{color:var(--e2)} .etapa.e3 .v{color:var(--brass)}
+.ebar{display:flex;height:14px;border-radius:3px;overflow:hidden;background:var(--surface-2)}
+.ebar i{display:block;height:100%}
+.lkey{display:flex;flex-wrap:wrap;gap:14px;font-size:12.5px;color:var(--ink-2)}
+.lkey span::before{content:"";display:inline-block;width:14px;height:3px;border-radius:2px;margin-right:6px;vertical-align:middle;background:var(--c)}
+@media (max-width:560px){
+  h1{font-size:25px}
+  .fstep{grid-template-columns:96px 1fr 48px}
+  .fconv{padding-left:106px}
+  .kpi .v{font-size:25px}
+}
+@media (prefers-reduced-motion:no-preference){.fstep .bar i{transition:width .4s ease}}
+.tabs{display:flex;gap:4px;border-bottom:1px solid var(--line);margin:0 0 20px;overflow-x:auto}
+.tabs button{border:0;background:transparent;padding:12px 18px 10px;font:700 15px/1.2 var(--display);color:var(--ink-3);border-bottom:3px solid transparent;margin-bottom:-1px;white-space:nowrap;cursor:pointer}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected="true"]{color:var(--ink);border-bottom-color:var(--brass)}
+.tabs button .n{font:600 12px var(--body);color:var(--ink-3);margin-left:6px}
+.subtabs{display:flex;gap:6px;margin:14px 0 18px}
+.subtabs button{border:1px solid var(--line);background:transparent;border-radius:999px;padding:6px 14px;font-weight:600;font-size:13px;color:var(--ink-2);cursor:pointer}
+.subtabs button[aria-selected="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+body.view-hist #app > *:not(.tabs):not(.top):not(.subtabs):not(#histSec):not(#foot){display:none!important}
+body.view-hist .top .seg{display:none}
+body:not(.view-hist) #histSec{display:none}
+body.view-agenda #app > *:not(.tabs):not(.top):not(.subtabs):not(#agendaSec):not(#foot){display:none!important}
+body.view-agenda .top .seg{display:none}
+body:not(.view-agenda) #agendaSec{display:none}
+.agnav{display:flex;align-items:center;gap:10px}
+.subtabs{overflow-x:auto}
+.subtabs button{white-space:nowrap;flex:0 0 auto}
+.agnav b{font:700 17px var(--display);min-width:150px;text-align:center;text-transform:capitalize}
+.agnav .btn{padding:6px 14px;font-size:18px;line-height:1}
+.agnav .btn:disabled{opacity:.3}
+.agmeses{display:flex;gap:6px;overflow-x:auto;padding-bottom:4px}
+.agmeses button{flex:0 0 auto;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:6px 10px;font-size:12.5px;color:var(--ink-2);display:flex;flex-direction:column;align-items:center;gap:1px;min-width:62px}
+.agmeses button b{font:700 15px var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+.agmeses button[aria-pressed="true"]{border-color:var(--brass);box-shadow:inset 0 -3px 0 var(--brass)}
+.agcal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px}
+.agcal .dow{font:600 11px var(--display);letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);text-align:center;padding:4px 0}
+.agcal .d{position:relative;min-height:66px;border-radius:6px;background:var(--heat-0);border:2px solid transparent;padding:5px 7px;display:flex;flex-direction:column;justify-content:space-between;text-align:left;font:inherit;color:var(--ink);cursor:pointer}
+.agcal .d.vazio{background:transparent;cursor:default}
+.agcal .d.passado{opacity:.35;cursor:default}
+.agcal .d .dn{font-size:12px;color:var(--ink-2)}
+.agcal .d .c{font:800 22px/1 var(--display);font-variant-numeric:tabular-nums}
+.agcal .d.z .c{color:transparent}
+.agcal .d.h1{background:var(--heat-1)} .agcal .d.h2{background:var(--heat-2)}
+.agcal .d.h3{background:var(--heat-3);color:#fff} .agcal .d.h4{background:var(--heat-4);color:#fff}
+.agcal .d.h3 .dn,.agcal .d.h4 .dn{color:rgba(255,255,255,.85)}
+:root[data-theme="dark"] .agcal .d.h3,:root[data-theme="dark"] .agcal .d.h4{color:#1B1407}
+:root[data-theme="dark"] .agcal .d.h3 .dn,:root[data-theme="dark"] .agcal .d.h4 .dn{color:#1B1407}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .agcal .d.h3,:root:not([data-theme="light"]) .agcal .d.h4,:root:not([data-theme="light"]) .agcal .d.h3 .dn,:root:not([data-theme="light"]) .agcal .d.h4 .dn{color:#1B1407}}
+.agcal .d.hoje{outline:2px dashed var(--ink-3);outline-offset:1px}
+.agcal .d.bloq{background-image:repeating-linear-gradient(135deg,transparent 0 6px,rgba(127,127,127,.28) 6px 8px)}
+.agcal .d .bl{position:absolute;left:6px;right:6px;bottom:3px;font-size:10px;color:var(--ink-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-align:right}
+.agbl{display:inline-block;width:14px;height:10px;border-radius:2px;background:repeating-linear-gradient(135deg,var(--heat-0) 0 3px,rgba(127,127,127,.5) 3px 5px)}
+.agcal .d.sel{border-color:var(--ink)}
+.agcal .d .sold{position:absolute;top:5px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--ok);box-shadow:0 0 0 2px var(--surface)}
+.aglegend{display:flex;flex-wrap:wrap;gap:16px;align-items:center;font-size:12px;color:var(--ink-3)}
+.aglegend .hlegend i{margin-left:6px}
+.agk{display:inline-flex;align-items:center;gap:6px}
+.agsold{display:inline-block;width:10px;height:10px;border-radius:50%;background:var(--ok)}
+#agDia h3{margin:6px 0 8px}
+@media (max-width:560px){.agcal{gap:2px}.agcal .d{min-height:48px;padding:3px 4px}.agcal .d .c{font-size:16px}.agcal .d .dn{font-size:10.5px}.agnav b{min-width:110px;font-size:15px}}
+.hhead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:12px;margin-bottom:6px}
+.hrow{margin-top:14px}
+.hrow .ht{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.hrow .ht h3{font-size:15px}
+.hrow .ht .s{font-size:12.5px;color:var(--ink-3)}
+.hchart{width:100%;height:auto;display:block;overflow:visible}
+.hchart text{fill:var(--ink-3);font:11px var(--body)}
+.hchart .hit{fill:transparent;cursor:crosshair}
+.hchart .sel{fill:var(--ink);opacity:.06}
+.hbox{position:relative}
+.htable{margin-top:16px}
+.htable summary{cursor:pointer;color:var(--ink-2);font-size:13px}
+body.ve-mode .gv-only{display:none!important}
+.tpnote{margin:-6px 0 18px;padding:10px 14px;border-left:3px solid var(--brass);background:var(--brass-soft);border-radius:6px;font-size:13px;color:var(--ink-2);max-width:110ch}
+body:not(.view-tp) #tpnote{display:none}
+</style>
+
+<div class="wrap" id="app">
+  <nav class="tabs" role="tablist" aria-label="Produto">
+    <button type="button" role="tab" data-l="Grupo Versão" aria-selected="true">Grupo Versão</button>
+    <button type="button" role="tab" data-l="Versão Experience" aria-selected="false">Versão Experience</button>
+  </nav>
+  <header class="top">
+    <div>
+      <div class="eyebrow" id="eyebrow">Grupo Versão · CRM de shows</div>
+      <h1 id="titulo">Funil Versão</h1>
+      <div class="sub" id="sub">Carregando dados…</div>
+    </div>
+    <div class="controls">
+      <div class="seg" role="group" aria-label="Período">
+        <button type="button" data-p="1" aria-pressed="false">Ontem</button>
+        <button type="button" data-p="7" aria-pressed="false">7 dias</button>
+        <button type="button" data-p="30" aria-pressed="true">30 dias</button>
+        <button type="button" data-p="90" aria-pressed="false" title="Último trimestre (90 dias)">Trimestre</button>
+        <button type="button" data-p="0" aria-pressed="false">Desde 16/07</button>
+      </div>
+    </div>
+  </header>
+  <nav class="subtabs" role="tablist" aria-label="Visão">
+    <button type="button" role="tab" data-v="painel" aria-selected="true">Painel</button>
+    <button type="button" role="tab" data-v="hist" aria-selected="false">Histórico</button>
+    <button type="button" role="tab" data-v="trafego" aria-selected="false">Tráfego pago</button>
+    <button type="button" role="tab" data-v="agenda" aria-selected="false">Calendário de datas</button>
+  </nav>
+  <p class="tpnote" id="tpnote">Só o que veio do <b>tráfego pago</b>: o cliente chegou pela mensagem automática do anúncio ("Olá! Posso ter mais informações sobre isso?" ou "Olá! Gostaria de mais informações sobre eventos do Grupo Versão!") ou tem a etiqueta LP no WhatsApp. Contatos novos, tempos de resposta, fila, tabelas e exportações também consideram só esses contatos.</p>
+
+  <section class="kpis" id="kpis" aria-label="Resumo de vendas do período"></section>
+  <section class="kpis" id="kpis2" aria-label="Tempos de atendimento do período" style="margin-top:-16px"></section>
+
+  <section class="ask" id="ask" hidden>
+    <div class="eyebrow">Pergunte ao Claude sobre estes dados</div>
+    <form id="askForm">
+      <input id="askInput" type="text" autocomplete="off" placeholder="Ex.: quantos shows fechamos nos últimos 2 dias?">
+      <button class="btn" id="askBtn" type="submit">Perguntar</button>
+    </form>
+    <div class="chips" id="askChips"></div>
+    <div class="answer" id="askOut"></div>
+  </section>
+
+  <section class="panel" id="queueSec">
+    <div class="head"><h2>Para você confirmar</h2><span class="muted" id="qcount"></span></div>
+    <div class="setpwd" id="setPwd" hidden>
+      <span>Defina a senha que será pedida a cada confirmação:</span>
+      <input type="password" id="newPwd" autocomplete="new-password" placeholder="nova senha" aria-label="Nova senha">
+      <input type="password" id="newPwd2" autocomplete="new-password" placeholder="repita a senha" aria-label="Repita a senha">
+      <button type="button" class="btn" id="savePwd">Salvar senha</button>
+      <span class="qerr" id="pwdErr"></span>
+    </div>
+    <div class="queue" id="queue"></div>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <div class="head"><h2>Funil do período</h2><span class="muted"><span class="lnome">Grupo Versão</span> · segue as propostas enviadas no período</span></div>
+      <div class="funnel" id="funnel"></div>
+      <div class="strip" id="strip"></div>
+      <div class="legend" id="legend"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2 id="rtitulo">Tempo de resposta por etapa</h2><span class="muted" id="rsubt">propostas do Grupo Versão · média acumulada em horas úteis</span></div>
+      <div class="stats" id="rstats"></div>
+      <div class="lkey gv-only"><span style="--c:var(--teal)">1 · até a 1ª resposta</span><span style="--c:var(--e2)">1+2 · até ter as informações</span><span style="--c:var(--brass)">1+2+3 · até a proposta (total)</span></div>
+      <div class="rtoggle"><div class="seg" role="group" aria-label="Agrupar tempo de resposta">
+        <button type="button" data-g="dia" aria-pressed="true">Por dia</button>
+        <button type="button" data-g="hora" aria-pressed="false">Por hora do dia</button>
+      </div></div>
+      <div class="chartbox"><svg class="chart" id="rchart" viewBox="0 0 520 190" role="img" aria-label="Tempo mediano de resposta"></svg><div class="tip" id="rtip" hidden></div></div>
+      <p class="foot" id="rfoot">As linhas são acumuladas: a de baixo é o tempo médio até a 1ª resposta, a do meio soma o tempo até ter as informações, e a de cima soma a elaboração do orçamento, chegando ao tempo total até a proposta. Cada ponto é a média das propostas daquele dia (por dia, conta a data da 1ª proposta; por hora do dia, a hora em que o cliente escreveu pela primeira vez). A saudação automática ("Olá, tudo bem? Para cotações, se puder preencher…") não conta como resposta. Passe o mouse (ou toque) no gráfico para ver os três tempos e quantas propostas entraram no ponto.</p>
+    </section>
+  </div>
+
+  <section class="panel gv-only">
+    <div class="head"><h2>Do primeiro contato ao orçamento</h2><span class="muted">propostas do Grupo Versão no período · horas úteis</span></div>
+    <div class="etapas" id="etapas"></div>
+    <div class="ebar" id="ebar"></div>
+    <p class="foot">1) Resposta: da 1ª mensagem do cliente até a 1ª resposta de uma pessoa do Versão (a saudação automática não conta; se a 1ª resposta já for a proposta, todo o tempo fica aqui). 2) Informações: da 1ª resposta até a última mensagem do cliente com dados do evento (tipo, data, local ou público) antes da proposta. 3) Orçamento: dessa mensagem até o envio da proposta. Quando o cliente já manda tudo de cara, a etapa 2 fica em zero. Os números grandes são médias, e a soma das três etapas dá o total. A mediana (o caso do meio) aparece em cinza como referência. Todos os tempos usam o relógio de horário útil: o tempo só corre de segunda a sexta, das 9h às 21h, fora de feriados nacionais. Uma resposta dada fora desse horário conta como imediata, e uma mensagem que chega à noite só começa a contar às 9h do próximo dia útil. O tempo corrido aparece em cinza como referência. Ficam fora dessas contas os pedidos de clientes que já tinham outra negociação ou show em andamento com vocês, porque nesses casos a conversa é contínua e não dá para saber quando o novo pedido começou.</p>
+  </section>
+
+  <div class="grid2">
+    <section class="panel">
+      <div class="head"><h2>De onde vêm as cotações</h2><span class="muted">local do show · <span class="lnome">Grupo Versão</span></span></div>
+      <div class="maprow"><div class="brmap"><svg id="map" role="img" aria-label="Mapa do Brasil com propostas por estado"></svg><div class="maptip" id="maptip">Passe o mouse num estado</div></div><div class="ddds" id="ddds"></div></div>
+      <p class="foot" id="mapfonte"></p>
+      <div class="exterior" id="exterior"></div>
+    </section>
+    <section class="panel">
+      <div class="head"><h2>Valores propostos</h2><span class="muted" id="vsub"></span></div>
+      <div class="hist" id="hist"></div>
+      <div class="hlab" id="hlab"></div>
+      <div class="stats" id="vstats"></div>
+      <div class="vrange" id="vrange"></div>
+    </section>
+  </div>
+
+  <section class="panel">
+    <div class="head"><h2>Shows fechados</h2><span class="muted" id="fsub"></span></div>
+    <div class="exports" id="exports" hidden>
+      <button type="button" class="btn ghost" data-exp="todos">Exportar lista completa</button>
+      <button type="button" class="btn ghost" data-exp="provaveis">Exportar só prováveis</button>
+      <span class="muted" id="expMsg"></span>
+    </div>
+    <div class="fbusca"><input type="search" id="fq" placeholder="Pesquisar por nome, evento, cidade ou data (ex.: 15/05)" aria-label="Pesquisar shows fechados" autocomplete="off"><button type="button" class="btn ghost" id="fqx" hidden>Limpar</button></div>
+    <p class="foot">Clique no status ou na data de fechamento para corrigir (pede a senha). A alteração aparece na hora para todos e é gravada na próxima atualização diária.</p>
+    <div class="tbl-wrap"><table id="tFech"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="head"><h2>Negociações em aberto</h2><span class="muted">ordenadas pelo tempo sem mensagem · passe o mouse na data ou no tipo para ver de onde veio</span></div>
+    <div class="tbl-wrap"><table id="tAberto"></table></div>
+  </section>
+
+  <section class="panel" id="histSec">
+    <div class="hhead">
+      <div><h2>Histórico desde 16/07</h2><div class="muted" id="hsub"></div></div>
+      <div class="seg hseg" role="group" aria-label="Agrupar histórico">
+        <button type="button" data-b="dia" aria-pressed="false">Por dia</button>
+        <button type="button" data-b="semana" aria-pressed="true">Por semana</button>
+        <button type="button" data-b="mes" aria-pressed="false">Por mês</button>
+      </div>
+    </div>
+    <div class="hbox" id="hbox"><div id="hcharts"></div><div class="tip" id="htip" hidden></div></div>
+    <p class="foot" id="hfoot"></p>
+    <details class="htable"><summary>Ver em tabela</summary><div class="tbl-wrap"><table id="htab"></table></div></details>
+  </section>
+
+  <section class="panel" id="agendaSec">
+    <div class="hhead">
+      <div><h2>Calendário de datas cotadas</h2><div class="muted" id="agsub"></div></div>
+      <div class="agnav">
+        <button type="button" class="btn ghost" id="agPrev" aria-label="Mês anterior">‹</button>
+        <b id="agMesNome"></b>
+        <button type="button" class="btn ghost" id="agNext" aria-label="Próximo mês">›</button>
+      </div>
+    </div>
+    <div class="agmeses" id="agMeses" role="group" aria-label="Escolher mês"></div>
+    <div class="stats" id="agStats"></div>
+    <div class="agcal" id="agCal"></div>
+    <div class="aglegend"><span class="hlegend">cotações no dia: <i style="background:var(--heat-0)"></i>0 <i style="background:var(--heat-1)"></i>1 <i style="background:var(--heat-2)"></i>2 <i style="background:var(--heat-3)"></i>3–4 <i style="background:var(--heat-4)"></i>5+</span><span class="agk"><span class="agsold"></span> data com show fechado (confirmado ou provável)</span><span class="agk"><span class="agbl"></span> agenda bloqueada (férias, folga etc.)</span></div>
+    <div id="agDia"></div>
+    <p class="foot" id="agfoot"></p>
+  </section>
+
+  <p class="foot" id="foot"></p>
+</div>
+
+<div id="fvLogin" hidden style="position:fixed;inset:0;z-index:9999;background:var(--bg,#F4F5F1);display:flex;align-items:center;justify-content:center;padding:24px">
+  <form id="fvForm" style="width:100%;max-width:340px;display:flex;flex-direction:column;gap:12px;font:16px -apple-system,BlinkMacSystemFont,sans-serif">
+    <b style="font-size:22px">Funil Versão</b>
+    <span>Digite a senha do painel. Este aparelho vai lembrar dela.</span>
+    <input id="fvPwd" type="password" autocomplete="current-password" placeholder="senha" style="font-size:16px;padding:12px;border:1px solid #888;border-radius:8px;background:#fff;color:#111">
+    <button type="submit" style="font-size:16px;padding:12px;border:0;border-radius:8px;background:#A86B12;color:#fff;font-weight:600">Entrar</button>
+    <span id="fvErr" style="color:#B4412F;min-height:1.2em"></span>
+  </form>
+</div>
+<script>
+/* cópia do painel no Google (Apps Script): os dados e as decisões passam pelo servidor do Apps Script, sempre com a senha */
+let FV_TOKEN = null; try { FV_TOKEN = localStorage.getItem('fv-token'); } catch (e) {}
+const FV_API = 'https://script.google.com/macros/s/AKfycbyiPRxkHUU4KKkiH2ggrNQcXmSoqkrqNhBw1q9amqakb87CMkTwv04DchbDjhA2PLA/exec';
+async function gsRaw(fn, args){
+  let r;
+  try { r = await fetch(FV_API, {method: 'POST', body: JSON.stringify({fn, args}), headers: {'Content-Type': 'text/plain;charset=utf-8'}, credentials: 'omit'}); }
+  catch (e) { throw Object.assign(new Error('sem conexão'), {code: 'rede'}); }
+  const j = await r.json();
+  if (!j.ok) throw Object.assign(new Error(j.erro || 'erro'), {code: 'google'});
+  return j.r; }
+async function fvSha(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('funil-versao:' + t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+function fvPedirSenha(){ return new Promise(resolve => {
+  const box = document.getElementById('fvLogin'), f = document.getElementById('fvForm'), err = document.getElementById('fvErr');
+  box.hidden = false; setTimeout(() => document.getElementById('fvPwd').focus(), 50);
+  f.onsubmit = async e => { e.preventDefault(); err.textContent = 'Conferindo…';
+    try { const tok = await fvSha(document.getElementById('fvPwd').value);
+      if (await gsRaw('entrar', [tok])) { FV_TOKEN = tok; try { localStorage.setItem('fv-token', tok); } catch (x) {} box.hidden = true; err.textContent = ''; resolve(); }
+      else err.textContent = 'Senha incorreta.';
+    } catch (x) { err.textContent = x.message; } };
+}); }
+async function fvGarantirLogin(){ if (!FV_TOKEN) await fvPedirSenha(); }
+async function gs(fn){ const args = [].slice.call(arguments, 1);
+  try { return await gsRaw(fn, [FV_TOKEN].concat(args)); }
+  catch (e) { if (/SENHA/.test(e.message)) { FV_TOKEN = null; try { localStorage.removeItem('fv-token'); } catch (x) {} await fvPedirSenha(); return gsRaw(fn, [FV_TOKEN].concat(args)); } throw e; } }
+function gsDb(){ return {
+  doc: p => ({ get: async () => { const j = await gs('getDoc', p); const v = j ? JSON.parse(j) : null; return {exists: !!v, data: () => v}; },
+               set: async v => { await gs('setDoc', p, JSON.stringify(v)); } }),
+  collection: c => ({ get: async () => { const l = await gs('listDocs', c); return {docs: l.map(x => ({id: x.id, data: () => JSON.parse(x.json)}))}; } })
+}; }
+</script>
+<script>
+const $ = s => document.querySelector(s);
+const fmtR = v => v == null ? '—' : 'R$ ' + Math.round(v).toLocaleString('pt-BR');
+const fmtK = v => v == null ? '—' : 'R$ ' + (v >= 1e6 ? (v/1e6).toLocaleString('pt-BR',{maximumFractionDigits:2}) + ' mi' : Math.round(v/1000).toLocaleString('pt-BR') + ' mil');
+const fmtD = s => { if (!s) return '—'; const [y,m,d] = s.slice(0,10).split('-'); return `${d}/${m}/${y.slice(2)}`; };
+const MES_ABREV = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+/* data do show: dia exato, ou só o mês quando o cliente/cabeçalho só disse o mês */
+const dataShow = n => n.data_evento ? fmtD(n.data_evento) : (n.data_evento_mes ? `${MES_ABREV[+n.data_evento_mes.slice(5,7)-1]}/${n.data_evento_mes.slice(2,4)}` : 'sem data');
+const dataShowTip = n => n.data_evento ? (n.fonte_data||'') : (n.data_evento_mes ? 'só o mês · ' + (n.fonte_data||'').replace(' (só o mês)','') : 'nenhuma data na confirmação, no cabeçalho nem na conversa');
+const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const day = s => s ? s.slice(0,10) : '';
+const DDD_UF = {11:'SP',12:'SP',13:'SP',14:'SP',15:'SP',16:'SP',17:'SP',18:'SP',19:'SP',21:'RJ',22:'RJ',24:'RJ',27:'ES',28:'ES',31:'MG',32:'MG',33:'MG',34:'MG',35:'MG',37:'MG',38:'MG',41:'PR',42:'PR',43:'PR',44:'PR',45:'PR',46:'PR',47:'SC',48:'SC',49:'SC',51:'RS',53:'RS',54:'RS',55:'RS',61:'DF',62:'GO',64:'GO',63:'TO',65:'MT',66:'MT',67:'MS',68:'AC',69:'RO',71:'BA',73:'BA',74:'BA',75:'BA',77:'BA',79:'SE',81:'PE',87:'PE',82:'AL',83:'PB',84:'RN',85:'CE',88:'CE',86:'PI',89:'PI',91:'PA',93:'PA',94:'PA',92:'AM',97:'AM',95:'RR',96:'AP',98:'MA',99:'MA'};
+const BR_MAP = {"vb":"0 0 613 639","s":[["AC","Acre","m 30.732574,238.03114 -2.08,-0.04 0.54,-1.81 -0.21,-0.83 -0.25,-0.49 -1.25,-0.7 -0.14,-0.45 0.27,-1.15 -0.77,-1.95 -1.09,-0.64 -5.6,-1.25 -7.34,-0.19 0.27,-0.56 2.49,-2.26 0.89,-1.23 0.29,-1.2 -0.22,-1.23 -0.68,-0.91 -0.83,-0.44 -1.68,-2.95 -0.77,-0.44 -0.9,-0.19 -1.13,-1.13 -0.92,-2.38 -2,-1.53 -0.98,-3.62 -0.87,-1.64 -1.88,-1.08 -0.08,-1.17 0.81,0.1 0.42,-0.52 0.07,-0.67 -0.2,-0.42 -2.12,-0.93 -0.36,-0.66 -2.16999996,-1.89 0.04,-0.37 0.62,-0.05 0.49999996,-1.32 -0.01,-1.31 3.01,-0.39 0.5,-0.39 -0.22,-1.35 -1.17,-1.57 0,0 17.95,7.48 23.66,5.66 12.14,3.14 26.44,14.17 28.509996,12.13 0,0 2.97,1.26 0,0 -0.3,0.48 -1.57,0.66 -2.09,1.59 -2.86,2.79 -1.65,0.86 -0.66,-0.18 -1.53,0.18 -0.05,0.56 -1.92,1.3 -2.08,0.99 -1.439996,1.83 -0.44,1.18 -0.61,0.28 -1.17,-0.75 -0.76,-0.13 -2.37,0.05 -0.68,0.26 -0.63,0.45 -0.36,0.86 -2.44,3.48 -3.77,1.25 -0.84,0.69 -1.94,0.51 -1.03,0.03 0.08,-2.11 -1.36,0.2 -3.55,-0.77 -5.24,-0.47 -5.09,0.38 -0.66,-0.58 -2.27,-0.17 -3.56,1.83 -2.73,0.62 -1.68,-0.67 -1.4,-1.44 -1.64,1.16 0.04,-17.55 0.05,-1.1 0.47,-0.71 0.07,-2.35 -0.26,-0.88 0.97,-1.18 0.48,-1.14 -1.16,0.2 -2.97,2.59 -1.6,1.01 -2.06,2.38 -1.95,0.67 -0.65,1.08 -1.81,0.99 z"],["AL","Alagoas","m 562.17257,230.56114 -0.2,-0.73 -1.42,-0.78 -0.45,0.09 -1.02,-0.29 -0.54,-1.4 0,0 1.32,-1.07 0.64,-1.09 2.17,-0.76 2.38,-3.29 0.09,-0.69 0.82,-0.6 1,1.22 1.67,0.3 1.08,-0.12 2.55,2.02 1.9,2.12 1.78,1.05 1.91,0.48 2.5,-0.65 3.14,0.29 1.17,-0.11 1.86,-1.06 1.16,0.05 1.81,-1.11 2.18,-2.29 0.12,-0.45 1.55,-1.24 2,-0.24 2.24,0.85 2.56,-1.29 1.47,-0.19 1.92,0.81 2.9,0.27 0.27,0.21 0,0 -2.78,4.96 -4.55,5.13 -3.58,3.58 -3.04,4.58 -3.33,2.88 -1,2.03 -1.32,1.79 0,0 -0.6,-1.31 -3.59,-2.23 -0.46,-0.03 -1.66,-0.79 -1.76,-1.45 -1.3,-2.45 -5.42,-3.07 -3.68,-0.95 z"],["AP","Amapá","m 345.24257,99.961144 -0.94,-0.06 -0.77,0.339996 -1.3,0.12 -2.79,-0.679996 -1.45,-1.03 -0.43,-1.5 -1.87,-1.39 -0.11,-1.3 0.21,-0.69 -0.31,-1.58 -0.33,-0.47 -0.95,-0.19 -0.41,-0.94 0.08,-2.43 -2.93,-3.28 -0.78,0.36 -0.82,-0.19 -1.5,-3.48 0.13,-1.58 -0.59,-1.81 -0.62,-0.56 -0.67,-1.51 -0.19,-2.11 0.43,-3.14 -0.17,-0.33 -2.57,-0.73 -2.02,-2.26 -0.76,-2.83 0.19,-0.72 0.68,-0.23 -0.49,-1.18 -0.68,0.03 -2.84,-2.66 -0.94,0.14 -0.38,0.42 -1.33,0.14 -0.84,-0.27 -0.8,-0.98 -1.14,-0.84 -1.19,-0.12 -0.49,-1.28 -0.67,-0.8 -1.93,-1.05 -1.29,-0.49 -3.39,-0.37 -1.08,0.29 -1.17,-0.02 -0.31,-0.54 -0.24,-1.44 0.25,-4.54 0.62,-1.3 -0.37,-2.3 -0.62,-0.57 0,0 0.35,-0.21 0.99,0.3 -0.01,0.81 -0.29,0.18 0.34,0.97 1.47,-0.06 0.82,0.23 0.35,0.9 0.84,0.71 2.25,0.78 3.29,0.75 2.76,-1.78 0.35,-0.76 1.73,-1.17 0.83,-0.29 0.69,0.94 2.71,0.94 1.08,-0.12 1.72,-1.01 0.12,-0.42 0.32,0.03 1.46,1.3 -0.2,0.87 2.37,-0.17 0.51,0.5 0.95,0.17 0.62,-0.01 0.91,-0.48 1.67,-1.5 1.78,-1.1 1.75,-2.3 0.37,-1 -0.2,-0.54 3.13,-6.5 0.11,-1.82 1.11,-1.3 0.73,-0.19 3.6,-5.79 0.23,-1.15 0.84,-1.2 1.79,-1.55 0.63,-1.66 2.11,-1.14 0.47,-0.92 1.04,-0.58 0.56,1.46 0.88,1.36 -1.67,-4.8 -0.07,-1.29 0.18,-0.33 3.37,2.42 1.14,1.21 0.91,1.22 0.52,1.19 0.03,1.58 0.44,0.31 0.32,-0.48 0.38,-0.1 0.21,0.4 0.21,7.89 0.66,3.87 2.71,6.05 2.66,8.94 3.32,5 1.01,0.35 3.27,-0.08 2.78,0.94 1.29,0.85 0.77,2.65 -0.16,3.33 -1.29,0.96 -1.73,0.43 -0.38,0.33 1.79,-0.15 1.04,-0.42 0.28,0.23 0.12,0.59 -0.17,0.73 -5.03,4.06 -1.17,2.1 -2.15,1.41 -1.94,3.72 -2.91,3.5 -0.7,0.46 -0.94,-0.09 -1.45,0.52 -2.08,2.98 0,0 -1.34,0.07 -0.75,0.9 0,0 -1.47,1.68 -0.97,2.22 -1.12,1.87 -0.84,0.65 -3.01,3.45 -0.36,2.4 0.17,1.8 -1.95,1.81 -0.98,0.12 z m 23.36,-46.99 -0.45,-0.33 -1.1,-1.86 0.07,-0.88 0.23,-0.41 1.66,-0.45 0.43,0.39 0.83,2.27 -0.99,1.1 -0.68,0.17 z m 2.49,17.61 -0.4,-0.25 -0.08,-0.71 1.11,-1.1 0.88,-0.15 1.25,0.24 0.46,-0.11 0.44,-0.64 0.05,0.59 -0.97,1.44 -0.99,0.5 -1.75,0.19 z m 3.44,-2.87 -0.78,-0.23 0,-0.56 0.72,-1.04 1.25,-0.1 0.18,0.35 -0.1,0.51 -1.27,1.07 z m -7.19,-18.42 -0.76,-0.5 0.26,-0.83 0.88,-0.17 0.86,0.32 0.01,0.73 -1.25,0.45 z"],["AM","Amazonas","m 166.08257,47.551144 0.72,0.78 0.75,0.34 0.61,0.01 1.13,-0.42 0.63,0.11 0.06,0.96 1.21,1.17 0.97,0.37 0.88,-0.21 1.36,0.11 1.95,0.95 0.49,0.66 -0.91,3.32 -0.71,1.5 2.73,3.74 1.66,4.76 0.19,2.26 0.87,1.12 0.05,0.45 -1.62,1.46 0.36,1.59 0.66,1.58 -0.77,3.04 -0.57,0.96 0.29,4.98 0.88,2.17 1.22,0.84 0.58,0.9 1.13,4.33 -0.06,0.58 -1.14,1.32 -1.84,-0.33 -0.14,1.14 5.01,4.42 0.52,0.04 1.96,1.31 1.48,1.649996 1.04,2.04 0.53,0.07 1.34,-0.42 2.36,1.04 -0.44,-2.11 0.75,-2.289996 0.25,-1.73 -0.37,-1.8 0.82,-2.97 1.02,-1.26 1.28,-0.69 2.09,-0.71 0.55,-0.89 1.6,-0.06 2.83,0.93 1.87,2.04 0.92,2.51 1.82,0.23 1.25,-0.46 1.41,-1.41 2.03,-0.55 0.42,-0.39 0.02,-0.53 -1.14,-1.41 -0.23,-0.73 0.11,-0.66 1.15,-2.64 0.07,-1.13 1.66,-3.03 2.33,-3.26 -0.03,-0.68 18.49,0.07 0,0 0.4,4.86 -0.43,1.45 0.18,2.27 0.24,0.68 1.7,0.85 0.18,0.41 -0.35,0.69 -0.05,2.11 1.83,1.99 0.36,0.19 0.7,-0.18 1.84,1.23 0.55,1.83 0.04,0.93 0.3,0.45 4.64,3.769996 4.58,2.54 0.63,0.9 1.35,1.09 1.88,0.67 2.37,1.31 2.26,0.65 1.36,0.15 1.32,0.82 0.08,0.61 1.27,1.34 2.7,1.44 1.1,2.17 1.87,0.79 0.85,-0.61 1.38,-0.35 0.19,0.48 -0.13,0.78 1.81,1.67 -29.9,64.24 -0.78,1.31 -1.45,1.13 -0.58,0.97 -0.03,1.13 0.82,2.33 0.38,0.57 1.07,0.58 1.58,1.56 0.64,1.26 0.15,1.96 0.57,0.57 0,0 -1.18,1.2 -0.2,0.61 -0.06,0.76 0.34,0.84 -0.27,1.01 -1.2,1.82 -0.86,0.64 -0.42,0.85 0.1,0.85 0.66,1.37 0.46,1.94 -1.38,4.22 -1.18,5.22 -1.21,0.73 -47.85,0.32 0,0 0.04,-0.7 -0.36,-0.38 -1.39,-0.28 -1.92,1.08 -0.54,1.74 -0.68,0.19 -3.24,-1.48 -0.68,-2.88 -0.62,-0.2 -0.98,0.13 -0.46,-0.21 -1.25,-3.27 -2.54,-0.98 -1.33,-1.27 -0.8,-1.91 -0.45,-0.49 -2.15,-1.13 -10.79,0.06 -1.38,2.56 -1.72,0.5 0.09,1.17 -0.26,0.22 -2.48,0.53 -1.19,1.59 -0.05,0.67 0.9,0.7 0.17,0.45 -0.36,1.02 -0.81,1.15 -2.06,1.21 -0.11,1.81 0.24,1.46 -3.87,-0.46 -2.13,0.38 -1.2,1.07 -1.79,-0.1 -0.84,-0.55 -0.46,-0.02 -1.75,1.26 -0.53,0.84 0.26,1.75 -2.54,3.16 -0.68,0.08 -0.68,-0.53 -0.64,-2.26 -0.38,-0.09 -1.84,1.02 -1.3,1.21 -1.37,0.39 -0.77,-0.13 -1.08,0.5 -0.41,0.53 -0.13,0.72 -1.22,0.79 -0.37,0.02 -2.31,-2.33 -0.72,-0.37 -2.87,0.33 -3.96,-0.26 0.16,1.29 -0.15,0.56 -1.55,1.81 -1.92,0.58 -3.26,2.56 0,0 -28.509996,-12.13 -26.44,-14.17 -12.14,-3.14 -23.66,-5.66 -17.95,-7.48 0,0 -0.07,-0.65 0.7,-2.92 1.22,-1.4 4.92,-3.47 2.26,-0.24 0.47,-0.3 0.98,-1.56 0.08,-1.03 -1.74,-4.49 0.38,-1.19 1.18,-2.19 1.28,-1.32 0.92,-1.25 0.42,-0.98 0.3,-1.74 -0.29,-1.32 0.67,-2.04 0.31,-2.31 0.73,-0.75 3.66,-1.63 2.19,-1.23 1.15,-1.04 0.44,-1.4 0.78,-0.37 1.41,-0.11 1.65,-0.93 3.54,-2.73 2.42,-0.43 1.51,0.29 4.19,-1.22 1.5,-0.77 1.82,-0.36 3.33,0.38 1.3,-1.59 0.63,-1.45 1.09,-0.61 2.14,0.2 0.64,0.54 1.32,-0.24 1.1,-0.74 1.71,0.12 0.31,0.53 -0.02,1.18 1.61,1.29 2.83,0.08 0.58,-0.4 0.46,-0.78 -0.11,-0.39 1.17,-4.92 6.7,-37.17 1.16,-2.92 -0.99,-4.959996 0.12,-0.26 -1.3,-1.05 -1.48,-2.75 -0.04,-0.49 0.65,-1.39 -0.52,-1.78 -0.37,-0.4 -1.7,-0.59 -3.03,-2.35 -1.94,-2.28 0.2,-11.51 3.89,-0.26 1.75,-1.17 3.5,-0.92 2.68,1.76 1.22,0.11 1.27,-0.43 -0.49,-1.69 0.3,-1.72 -1.37,-2.1 -0.57,-0.54 -1.15,-0.6 -1.51,0.53 -2.79,-0.61 -3.57,0.09 -0.06,-9.9 0.96,0.04 1.32,-0.58 2.28,-0.6 2.84,0.87 19.03,0.06 -0.46,-0.66 -0.79,-0.14 -0.38,-1.2 0.95,-1.93 1.43,0.4 0.61,1.52 0.87,1.32 0.66,0.35 0.83,0.01 1.61,-0.61 1.94,-2.09 0.32,-0.84 1.259996,-1.24 2.55,-1.39 1.29,0.46 1.17,2.58 1.62,1.99 0.74,1.3 0.66,1.78 0.23,1.55 -0.49,3.63 0.2,1.76 3.2,-0.75 8.31,7.06 0.79,0.28 2.5,0.21 2.3,-1 1.7,-1.7 2.11,-1.16 2.19,-0.11 0.56,0.29 0.77,1.08 -0.02,0.97 -1.11,1.7 0.37,0.98 0.58,0.27 1.33,-0.72 0.56,-0.91 0.23,-1.29 1,-1.16 0.47,-0.23 1,0.18 0.55,-0.18 0.41,-0.66 0.46,-2.31 0.51,-0.37 1.51,-0.36 2.93,-1.77 0.97,0.55 0.93,-0.29 1.6,-1.04 1.02,-1.61 2.11,-1.21 2.03,0.55 2.36,-1.65 0.55,-0.82 0.44,-2.66 -0.03,-1.29 0.77,-0.92 1.03,-0.42 1.74,-0.02 1.34,-0.39 2.06,-1.6 0.96,-0.37 2.28,-0.3 z"],["BA","Bahia","m 527.76257,365.59114 -0.36,-0.83 0.68,-1.35 -0.01,-0.53 -0.53,-1.04 -4.13,-3.05 -0.15,-0.51 0.22,-1.51 -0.57,-1.23 -0.65,0.24 -0.2,0.45 -0.34,0.18 -0.22,-0.25 0.53,-4.4 0.82,-3.3 0.82,-0.88 2.47,0.24 1.02,-0.71 0,-0.42 -0.56,-1.02 0.16,-2.65 4.96,-4.22 1.47,-3.08 -0.42,-1.17 -0.78,-1.02 -0.89,-0.06 -0.73,-0.38 -2.83,-2.47 -2.12,0.02 -2.19,-0.6 -2.27,-1.08 -2.73,-0.56 -1.98,-0.14 -1.32,0.99 -1.47,0.5 -2.61,-0.45 -0.57,0.21 -0.44,-3.96 -6.52,-6.2 -0.38,-0.18 -4.39,1.23 -1.53,-1.24 -0.51,0.21 -0.93,-0.22 -2.54,-1.22 -2.17,-1.62 -0.98,0.18 -4.35,-3.63 -1.1,-0.54 -2.73,-0.75 -1.77,0.25 -1.88,0.9 -0.81,1.12 -0.64,0.18 -5.33,-1.47 -0.61,-0.49 -0.26,-1.5 0.14,-0.89 1.29,-2.74 -0.86,-0.46 -2.28,-0.52 -2.18,-0.04 -1.2,-0.5 -1.79,-0.08 -3.83,1.58 -4.26,3.03 -0.64,1.11 -3.37,1.87 -2.02,0.4 -0.95,1.18 -1.81,1.55 -1.43,0.52 -1,-0.15 -1.85,2.58 -1.04,0.77 -2.13,-0.38 -0.72,0.13 -0.69,1 -1.34,0.92 -0.4,-0.24 1.43,-3.43 -0.51,-2.41 0,0 1.48,-1.97 0.25,-0.77 -0.23,-1.27 -0.67,-1.72 0.1,-0.67 0.71,-1.42 -0.05,-0.46 -3.21,-2.62 -1.69,-3.46 -0.62,-3.52 0.05,-1.55 1.2,-3.83 1.59,-1.03 0.23,-0.38 0.06,-0.94 -1.63,-0.84 -0.11,-0.33 0.48,-2.52 1.43,-1.06 -0.02,-0.37 -2.72,-2.46 0,0 -0.04,-0.93 1.36,-2.38 -0.04,-1.07 -0.17,-0.42 -1.46,-0.49 -0.94,-0.65 -0.35,-1.26 0.06,-2.92 0.19,-0.85 1.95,-1.67 1.14,-0.42 0.96,-0.72 -0.29,-0.63 -0.58,-0.52 -0.92,-0.29 -1.03,0.18 -0.35,-0.33 -0.09,-0.5 0.42,-0.96 2.04,-0.82 0.56,-0.45 -0.04,-0.76 -1.88,-0.98 -3.58,-0.67 -1.86,-1.96 -0.23,-0.92 0.5,-1.16 1.01,-0.73 1.52,-3.48 0.9,-0.61 1.01,-0.27 0.35,-0.38 -1.29,-1.8 0.19,-0.37 3.21,-2.62 3.82,-2.02 0.56,-0.47 0.22,-0.98 0.69,-0.65 0,0 2.33,-0.02 1.44,1.34 0.66,1.04 0.53,2.21 1.76,2.49 4.18,1.86 1.8,-0.52 2.11,0.18 0.33,-0.21 0.75,-1.45 1.14,-0.37 0.67,-0.87 1.17,-0.89 2.21,-0.75 1.33,0.17 1.48,0.53 1.35,-0.42 2.97,-2.42 2.95,-5.05 0.72,-0.86 0.24,-0.92 0.3,-2.56 -0.12,-1.16 -2.24,-4.43 0.05,-0.93 3.24,-1.65 1.95,-0.02 1.5,0.46 0.41,0.93 0.32,0.18 2.12,-0.43 1.39,-0.54 1.33,0.38 1.71,0.99 -0.13,0.65 0.19,0.29 0.82,0.28 3,-0.11 1.47,-0.64 1.7,-0.1 0.82,-1.22 1.51,-1.34 2.73,-0.34 0.77,-0.36 0.81,-0.98 2.17,0.01 0.62,0.63 0.31,0.05 1.86,-1.81 -0.1,-2.4 1.99,-0.38 0.79,0.18 1.05,-0.66 1.5,-2.31 0.46,-1.15 0,0 0.89,0.4 1.16,-0.27 2.2,0.29 2.82,1.39 0.44,0.51 -0.06,2.73 0.72,1.94 2.21,0.91 0.27,2 -0.92,1.68 1.83,0.62 0.96,-0.22 0.82,-0.92 2.87,-0.88 0.77,-3.58 0.5,-0.87 0.75,-0.16 0.78,0.53 0.63,0.05 2.39,-1.02 1.1,-1.24 0.17,-0.59 -0.25,-1.36 0.29,-0.25 2.24,-0.45 0.77,-2.05 1.65,-0.44 2.53,-1.46 0.59,-0.1 1.49,0.56 0.83,1.44 1.36,0.81 2.36,0.78 2.99,0.4 1.58,1.15 0.54,1.65 0.39,0.27 0.43,-0.15 0.29,-1.75 0.43,-0.44 1,-0.01 0.45,0.32 0.02,0.63 -0.62,0.88 0.45,0.83 0.5,0.37 2.1,0.86 0.02,0.94 1.22,3.05 0,0 0.54,1.4 1.02,0.29 0.45,-0.09 1.43,0.79 0.2,0.72 0,0 -0.67,1.16 0.21,2.14 1.28,2.5 1.99,1.95 0.75,1.15 -0.08,3.12 -0.66,1.62 -0.09,0.88 0.76,2.75 -0.3,0.58 -0.69,0.55 -2.55,1 -1.13,-0.75 -1.71,-0.01 -0.32,0.3 -0.59,1.58 0.02,0.77 0.95,1.6 1.1,0.66 0.52,1.49 1.43,1.51 0.15,0.39 -0.13,1.42 -0.34,0.39 0.12,0.42 0.59,0.52 1.93,0.92 0.48,0.71 0.54,0.34 1.55,0.64 2.89,-0.88 0,0 0.64,-0.02 0.36,0.41 -4.08,8.83 -3.83,5.19 -1.03,2.33 -5.03,5.74 -2.45,1.26 -0.87,-0.01 0.3,-1.43 0.37,-0.15 0.14,-1.1 -0.45,-1.93 -1.87,-0.25 -0.43,-1.3 -0.68,-0.75 -0.37,0.6 -0.46,2.33 -0.5,0.87 -0.55,0.38 -0.56,-0.29 -0.49,-1.74 0.11,-0.32 0.31,-0.13 -0.03,-0.39 -0.87,1.29 0.93,1.69 0.46,0.23 0.37,-0.15 1.15,0.26 -0.46,1.81 -1.21,1.15 -0.25,1.82 -1.25,0.97 -0.35,0.67 -0.2,0.84 0.18,0.85 -1.35,-0.39 -0.21,0.39 -0.36,2.52 0.36,-0.72 0.75,0.21 0.24,0.54 -0.23,0.41 0.06,0.62 0.3,0.3 0.33,1 -1.04,2.51 0.57,3.44 -0.55,0.49 -0.57,-0.22 -0.14,1.13 0.59,0.46 1.21,-1.72 -0.47,-2.21 0.82,-0.61 0.25,0.54 -0.06,1.76 -0.96,2.61 -0.74,5.43 -0.51,1.81 0.2,2.47 0.78,2.85 0.19,4.54 0.87,6.41 0.99,3.42 -2.21,6.66 -1.35,6.65 -0.47,1.01 -0.16,2.86 -1.06,3.72 -0.09,2.33 0.39,4.42 0.89,1.71 -2.24,2.98 -1.81,0.67 -0.94,0.64 -2.72,3.89 -0.57,2.04 0,0 -8.09,-5.14 -0.31,-0.53 z m 22.28,-78 -0.23,-1.2 0.74,-0.41 1.06,-1.04 0.16,-0.64 -0.37,-0.73 0.76,0.14 0.82,1.05 -0.05,0.53 -2.89,2.3 z m -2.53,6.85 -0.63,-0.03 0.01,-0.67 0.26,-0.36 -0.8,-0.22 -0.42,-0.4 0.13,-1.07 1.87,-0.15 0.16,0.2 0.11,1.13 -0.69,1.57 z"],["CE","Ceará","m 574.05257,157.11114 -4.89,1.59 -2.61,2.01 -3.3,6.69 -0.84,1.12 -0.87,0.57 -0.65,1.67 0.15,0.74 -1.4,2.44 -1.46,1.51 -0.57,1.1 -1.03,0.26 -0.78,-0.51 -0.51,0.07 -0.84,0.88 -1.41,2.25 -0.34,1.97 0.64,0.17 0.66,-0.38 0,0 -0.08,0.54 -0.84,1.15 -1.03,3 0.52,1.31 -0.66,1.31 -1.09,0.63 -0.17,0.38 -0.12,0.93 0.24,0.41 0.58,0.29 0.35,0.72 -0.02,1.66 1.24,0.89 0.69,0.08 0.34,1.19 -1.61,3.49 -1.19,1.12 0.17,0.25 0,0 -1.59,0.49 -1.07,0.83 -1.54,2.29 -1.65,0.05 -0.63,-1.64 -0.78,-0.57 -1.36,-0.48 -1.01,-1.07 -0.46,-0.99 -1.83,-0.83 -2.85,-1.9 -3.08,-0.42 -1.29,0.1 -2.14,0.8 -1.63,0.19 -0.89,-0.24 -4.93,-0.2 0,0 0.06,-1.32 -0.68,-0.68 -0.08,-0.97 1.14,-3.11 1.5,-2.25 0.01,-0.69 -0.77,-1.16 -2.56,-0.47 -1.31,-0.65 -1.01,-2.67 -1.05,-5.2 -0.76,-2.57 0.24,-0.45 -0.94,-8.16 -0.11,-0.38 -0.92,-0.69 0.8,-0.58 0.59,-1.58 -0.6,-2.99 -1,-2.01 0.48,-1.6 -0.79,-3.87 0.74,-1.36 0.02,-0.76 -1.36,-1.59 -0.44,-1.73 -3.15,-6.42 -1.8,-4.72 -0.29,-1.29 0.18,-1.46 1.58,-1.97 1.09,-1.85 0.11,-0.8 0,0 0.19,-0.14 -0.04,-0.62 -0.4,-0.66 0.65,-0.81 6.74,-0.22 2.89,-0.43 2.07,-0.66 7.4,0.79 2.12,1.12 1.94,1.5 4.12,2.18 1.46,0.52 4.82,3 1.21,0.2 2.22,2.29 2.99,2.11 2.57,0.72 2.44,2.91 1.22,0.61 2.96,3.81 4.16,3.08 1.46,2 1.04,0.99 1.5,0.82 1.15,0.03 2.37,0.92 0.79,0.67 z"],["DF","Distrito Federal","m 416.97257,334.13114 -14.69,-0.02 -0.52,-3.26 0.92,-1.83 0.38,-3.73 11.95,0.01 1.83,1.98 0.06,2.21 -0.59,1.19 -0.21,2.44 z"],["ES","Espírito Santo","m 501.89257,411.63114 -0.29,-0.14 0.44,-2.34 0.57,-1.3 -0.59,-3.12 0.16,-0.42 1.72,-2.06 5.15,0.03 0.55,-0.32 0.97,-3.24 1.11,-1.27 0.88,-2.29 0.24,-1.72 0.26,-0.44 1.24,-0.86 1.71,-2.09 0.54,-2.97 -0.29,-2.43 -1.27,-2.81 -1.1,-1.27 -0.52,-0.09 -0.45,0.29 -0.76,-0.28 -0.49,-0.71 0.43,-0.55 1.48,-0.09 0.8,0.35 0.97,0.03 0.95,-0.24 0.32,-0.42 -0.17,-1.72 -1.31,-0.35 -0.21,-0.41 0.3,-1.54 0.03,-1.92 -0.52,-0.66 -1.33,-0.67 -0.3,-0.7 1.17,-1.93 2.17,-1.31 0.31,-0.02 1.05,0.74 1.13,0.11 0.02,-0.81 -1.67,-2.27 1.34,0.13 2.18,-0.29 0.84,-0.61 1.08,-0.32 1.58,-0.08 2.54,0.81 0.91,0.55 0,0 0,0 0,0 0.3,0.53 8.1,5.14 0,0 -0.93,3.35 -0.31,2.86 0.12,3.59 0.72,6.15 -0.31,2.47 -1.49,3.18 -2.75,1.39 -0.55,0.6 -1.67,3.33 -0.98,3.8 -0.77,1.47 -0.83,-0.68 -0.88,-0.13 -0.29,1.28 1.35,0.52 -1.94,4.24 -3.45,3.84 -0.24,-0.27 -1.86,0.66 -0.8,1.23 -0.06,1.39 -0.42,1.25 -1.59,2.02 -0.29,1.13 0,0 -1.62,-1.06 -2.99,0.37 -4.34,-1.01 -2.5,-1.13 -0.67,-4.71 z"],["GO","Goiás","m 416.97257,334.13114 -0.87,-1.01 0.21,-2.44 0.59,-1.19 -0.06,-2.21 -1.83,-1.98 -11.95,-0.01 -0.38,3.73 -0.92,1.83 0.52,3.26 14.69,0.02 0,0 0,0 0,0 -0.53,1.52 0.31,1.57 -0.68,1.59 -1.04,1.25 -0.41,1.47 0.85,1.21 0.85,0.34 1.42,1.03 1.65,4.56 0,0.6 -2.32,2.71 -3.24,3.01 -0.43,2.14 1.09,1.11 0.9,-0.47 1.58,0.57 0.47,0.61 0.18,1 -0.17,0.71 -0.73,0.9 -0.51,1.89 1.19,3.46 -3.09,2.06 -1.16,0.2 -0.86,0.9 -0.48,1.12 -4.89,2.74 -0.7,-0.77 -4.35,-1.86 -0.55,0.48 -0.58,0.09 -1.75,0.01 -1.48,-0.28 -3.86,0.16 -2.01,-0.89 -4.13,2.64 -2.91,2.92 -0.33,0 -1.31,-1.42 -1.52,-0.3 -3.19,1.64 -3.71,-0.62 -2.48,0.96 -2.23,0.54 -1.41,2.1 -1.21,2.46 0.06,1 -0.84,1.3 -0.82,0.28 -0.84,-0.16 -0.45,0.14 -0.94,0.74 -1.64,2.1 -0.57,1.9 0.56,0.61 -0.01,0.34 -0.36,0.23 -0.86,-0.46 0,0 -0.24,-0.45 -2.66,-2.24 -3.15,-0.61 -1.62,-1.55 -1.9,-0.43 -1.49,-0.04 -3.35,-1.34 -0.68,-0.85 -3.07,-1.56 -0.67,-0.61 -1.44,-0.71 -1.14,-0.17 -2.7,-1.68 -2.78,0.16 -3.8,-0.7 -0.13,-0.33 0.26,-0.84 0.57,-1.17 1.31,-1.76 -0.08,-0.42 -2.25,-0.9 -1.14,0.67 -0.66,-0.19 -0.28,-0.41 -0.23,-1.11 0.26,-2.58 -0.19,-1.77 0,0 -0.95,-2.2 -0.18,-3.43 -1.41,-2.19 -0.16,-0.71 0.4,-3.41 2.55,-3.85 0.38,-2.91 0.7,-0.77 2.02,-0.84 1.92,-1.77 1.25,-2.02 0.33,-1.95 0.5,-1.01 1.28,-1.04 0.82,-1.43 0.08,-1.54 1.75,-0.97 1.4,-2.62 2.65,-0.13 2.72,-0.86 0.32,-0.28 1.98,-4.19 0.71,-0.96 0.64,-4.1 0.38,-0.74 1.92,-1.94 1.65,-1.01 1.07,-0.26 1.23,0.68 1.21,-0.73 1.39,-1.43 0.84,-2.93 1.17,-2.87 -0.01,-0.8 -0.48,-1.14 0.58,-2.74 1.6,-3.09 -0.12,-5.18 1.21,-0.78 1.03,-2.63 2,-3.17 0.39,-1.07 -0.16,-2.72 0.35,-0.9 0.97,-0.86 0.27,-1.13 -0.08,-0.63 0,0 0.34,-0.45 0.2,-1.88 0.66,-1.23 1.81,-2.09 0.56,-0.3 -0.03,1.71 -1.22,1.88 -0.52,2.34 2.4,0.4 2.2,1.03 3.93,0.4 3.09,1.71 4.07,1.43 0.63,-0.23 1.63,-5.94 1.47,-2.39 1.18,-0.97 1.15,1.31 1.04,1.88 1.11,3.71 0.61,3.1 1.14,0.05 0.75,-0.75 0.3,-1 0.56,-0.54 2.76,0.34 4.53,-0.53 0.22,0.74 -0.56,1.56 3.13,1.47 3.35,0.68 0.69,-0.08 0.51,-3.3 0.55,0.03 1.51,2.62 0.46,0.24 1.78,-0.9 2.52,-2.08 4.53,-1 1.55,0 2.56,-1.1 1.74,-1.34 5.36,-1.42 0,0 2.72,2.46 0.02,0.38 -1.43,1.06 -0.48,2.52 0.1,0.33 1.63,0.84 -0.06,0.94 -0.23,0.38 -1.59,1.03 -1.19,3.83 -0.05,1.55 0.62,3.52 1.7,3.46 3.21,2.62 0.05,0.47 -0.72,1.42 -0.1,0.67 0.67,1.72 0.23,1.28 -0.25,0.77 -1.48,1.97 0,0 -1,1.01 -3.23,-0.34 -0.9,-1.76 -2.42,-1.48 -1.17,1.49 0.58,3.77 -0.57,0.54 -0.4,0.13 -2.78,-1.14 -1.17,0.23 -0.37,0.28 -0.72,3.18 0.72,0.1 0.49,1.16 -0.57,0.94 -0.73,0.7 0.04,1.9 0.42,0.61 0.53,0.19 0.69,4.26 -0.53,0.53 -3.36,0.9 -2.29,1.51 z"],["MA","Maranhão","m 458.83257,129.18114 -0.04,0.33 -2.04,2.15 -0.43,0.17 -0.04,1.44 1.97,-1.7 0.68,-1.21 2.12,-1.58 0.89,-1.14 1.03,-6.33 1.15,-0.7 1.11,-0.12 1.67,-0.92 0.65,-0.13 0.46,0.12 0.08,1.63 -0.2,0.45 -1.42,1.87 -3.21,1.75 -0.03,0.72 0.73,0.12 0.45,-0.81 1.15,-0.31 0.22,0.83 -0.59,0.51 0.25,0.3 4.21,-4.97 0.86,0.33 2.58,-0.93 4.04,0.43 -0.46,-2.41 0.61,-0.23 2.42,0.08 1.78,0.38 2.63,1.05 1.04,0.11 2.15,1.38 1.4,0.03 1.26,1.3 1.89,1.32 2.5,0.58 1.16,-0.19 0.56,0.76 0.34,0.05 1.59,-0.09 2.46,0.66 0.26,-0.9 -0.67,-0.47 1.67,-0.38 0.57,0.11 -0.09,0.42 0,0 -0.46,1.43 0.23,0.72 0.63,0.54 -0.38,1.53 -1.79,2.27 -4.13,3.97 -3.32,0.46 -0.8,-0.16 -2.92,3.4 0.04,1.8 -0.88,1.83 -1.89,1.85 -0.82,1.98 -0.64,0.17 -0.77,1.05 0.36,1.92 1.23,0.83 0.38,1.28 -0.28,1.46 -1.14,2.87 1.58,2.81 0.55,2.98 -0.11,2.43 -0.21,0.55 -4.1,4.42 -0.17,2.48 0.12,2.11 0.51,2.3 1.78,2.04 1.61,0.91 0.17,0.5 0.13,0.84 -0.39,2.2 -0.29,0.44 -0.12,1.21 -0.5,1.46 -1.21,1.31 -2.29,0.29 -0.65,-0.28 -0.83,0.04 -2.43,0.86 -1.52,0.11 -2.5,-1.82 -1.01,-0.21 -1.46,0.19 -1.01,0.6 -1.12,0.26 -0.23,-0.3 -0.84,0.24 -0.5,0.22 -1.9,1.91 0.01,0.46 -0.63,0.87 -2.01,2 -2.34,0.91 -2.87,2.56 -1.33,0.53 -1.05,0.04 -1.7,1.53 -1.08,0.36 -2.61,0.32 -2.72,0.76 -2.13,1.95 -0.98,2.97 -0.39,2.97 -0.63,2.32 -1.45,2.74 -0.3,0.22 -0.34,0.82 -0.13,1.52 -1.2,2.48 -1.7,1.4 -0.73,2 0.71,1.94 0.47,3.18 1.73,3.06 -0.04,0.52 -0.76,1.4 -0.13,6.36 -1.15,2.45 -0.26,1.06 -0.05,1.92 0,0 -1.28,-0.66 -0.61,-0.82 -0.82,-0.45 -0.99,-0.29 -1.78,0.2 -0.71,-0.18 -1.35,-2 -0.99,-2.86 -2.13,-1.62 -0.14,-1.65 1.64,-1.81 -0.08,-0.53 -3.88,-1.95 -0.62,-1.05 -0.06,-1.66 -0.75,-1.59 -0.94,-0.69 -2.08,-0.28 -0.2,-0.42 0.26,-0.71 2.63,-2.54 -0.37,-1.31 0.73,-2.68 0.69,-1.43 0.57,-0.55 1.34,-0.54 3.39,-0.35 -0.39,-1.35 0.64,-3.25 -0.08,-1.76 -1.8,-1.21 -4.27,0.94 -2.15,1.34 -2.27,-3.02 -0.91,-0.85 -3,-4.15 -0.88,0.07 -0.84,-1.44 0.61,-1.19 -0.11,-0.88 -0.25,-0.34 -1.37,-0.24 -0.42,0.27 -1.93,-1.33 0.18,-0.71 1.76,-0.66 1.75,-2.04 0.25,-1.59 -0.28,-1 0.31,-2.36 1.77,-6.16 0.01,-0.43 -0.68,-1.14 -0.23,-1.08 0.21,-3.72 -0.64,-1.5 -0.47,-3.49 -0.84,-1.03 -3.4,-1.44 -1.22,-0.02 -0.28,-0.32 -0.08,-1.03 -0.59,-0.69 -1.74,-0.29 -0.96,0.52 -1.4,-0.09 -2.78,-1.51 -0.86,-0.06 -1.96,0.53 -2.62,1.85 -0.53,0.64 0,0 -0.49,-0.08 14.71,-11.83 2.35,0.23 1.17,-0.92 1.55,-2.17 0.43,-1.15 1.55,-1.17 0.62,-2.88 1.12,-0.46 2.44,-2.32 0.47,-1.21 0.29,-1.9 1.6,-4.69 1.96,-1.54 1.48,-1.76 0.83,-1.45 0.46,-1.28 -0.18,-1.82 0.79,-0.81 -1.04,-1.58 3.68,-3.09 -0.13,-1.64 0.5,-2.38 1.74,-1.57 0.36,-0.71 0.9,-3.02 0.08,-1.61 -0.43,-0.53 -0.99,0.16 -0.27,-0.49 0.05,-0.62 1.14,-0.15 0.57,-0.74 0.71,-4.39 -0.16,-1.38 0.47,-1.03 0.77,-0.45 0,0 0.63,0 0.24,-0.24 -0.06,-0.54 0.34,-0.749996 0.58,-0.53 1.34,0.98 0.45,1.839996 1.19,0.12 0.77,-1.36 0.61,2.93 0.99,0.04 0.29,-0.49 0.07,-0.94 0.85,-0.04 1.69,0.53 0.5,0.69 -1.43,1.7 0.67,0.7 0.02,0.55 1.21,-2.04 0.49,-1.54 0.45,0 0.4,1.02 0,0.58 -0.87,0.92 -0.27,0.99 0.08,2.71 0.26,0.33 0.47,0.12 0.58,-0.14 0.96,-0.93 -0.47,-1 0.14,-0.6 1.32,-1.43 1.05,-0.25 2.13,0.59 1.5,-1.11 0.05,0.92 -0.36,0.21 -1.13,1.53 0.59,0.58 0.1,-0.37 1.25,-0.6 0.58,0.79 -0.14,1.21 1.63,1.75 0.86,-0.44 1.58,0.67 0.77,2.4 -0.11,0.95 -2.19,2.73 -0.38,0.89 0.1,0.66 0.6,-1.03 1.75,-1.68 0.83,-0.03 0.87,0.81 0.52,1.89 -0.27,1.23 -0.97,0.19 -1.03,0.91 -1.16,1.49 0.07,0.77 -1.16,2.35 -0.62,3.52 0.21,0.34 0.87,0.23 z m 0.52,0.45 -0.06,-0.79 0.53,-1.53 -0.41,-1.07 0.13,-0.66 0.91,-1.24 0.55,-0.19 0.05,2.35 -0.22,1.34 -0.8,0.6 -0.68,1.19 z m -6.3,-25.76 -0.44,-0.46 -0.08,-0.6 0.8,-1.12 0.84,-0.03 0.68,0.42 0.1,0.34 -0.19,0.36 -1.71,1.09 z m 3.5,4.18 -0.29,-0.3 0.06,-0.53 1.06,-0.89 0.48,0.07 0.5,0.85 -0.14,0.61 -0.4,-0.17 -1.27,0.36 z m -14.16,-4.81 -0.21,-0.05 0.95,-3.579996 0.3,0.09 0.03,0.23 -0.41,3.059996 -0.66,0.25 z"],["MT","Mato Grosso","m 207.22257,296.31114 1.47,-1.43 4.11,-2.57 0.52,-2.45 1.43,-3.78 0.93,-1.08 1.64,-0.53 0.43,-0.41 0.58,-0.84 0.52,-2.25 1.66,-2.01 0.56,-2.24 0.07,-1.71 -0.58,-1.49 0.04,-2.05 -1.53,-3.34 -0.9,0.03 -0.58,-0.51 -0.43,-3.25 0.14,-1.32 1.36,-1.08 1.4,-1.75 0.17,-0.75 -1.41,-3.59 -1.07,-0.43 -1.11,-0.11 -3.5,0.09 -1.22,-1.11 0.24,-0.56 -17.16,-0.05 0.9,-9 -1.5,-2.75 -0.27,-1.76 0.03,-0.8 1,-3.52 -0.38,-1.93 0.94,-1.67 -0.83,-2.27 -0.15,-1.39 -0.26,-0.61 -0.78,-0.47 -0.06,-0.35 1.29,-4.99 0.76,-1.42 -0.6,-1.24 -1.4,-0.97 0,0 47.85,-0.32 1.21,-0.73 1.18,-5.22 1.38,-4.22 -0.46,-1.94 -0.66,-1.37 -0.1,-0.85 0.42,-0.85 0.86,-0.64 1.2,-1.82 0.27,-1.01 -0.34,-0.84 0.06,-0.76 0.2,-0.61 1.18,-1.2 0,0 1.17,1.08 2.45,4.06 0.4,1.76 1.37,3.96 1.32,1.93 0.77,1.62 -0.23,2.44 0.48,2.4 0.73,2.2 1.53,1.11 3,2.75 3.38,1.7 0.23,0.94 -0.04,1.1 0.23,0.49 0.95,0.4 0.82,-0.17 1.63,0.45 0.54,0.72 0.2,1.08 0.35,0.32 1.37,-0.45 3.69,1.49 34.04,2.42 62.97,3.48 0,0 -0.65,1.02 -0.56,1.89 -1.1,1.25 -0.44,3.14 -0.43,0.85 -0.37,0.27 -1.94,5.29 -0.54,2.97 -0.04,2.95 -1.88,5.99 0.06,0.86 1.39,1.34 -0.16,0.87 -0.82,0.89 -0.05,0.5 1.1,2.25 -0.47,3.31 0.01,1.57 0.52,0.58 0.44,3.05 -0.74,2.76 0.98,3.34 0.96,0.51 0.8,0.02 0,0 0.08,0.63 -0.27,1.13 -0.97,0.86 -0.35,0.9 0.16,2.72 -0.39,1.07 -2,3.17 -1.03,2.63 -1.21,0.78 0.12,5.18 -1.6,3.09 -0.58,2.74 0.48,1.14 0.01,0.8 -1.17,2.87 -0.84,2.93 -1.39,1.43 -1.21,0.73 -1.23,-0.68 -1.07,0.26 -1.65,1.01 -1.92,1.94 -0.38,0.74 -0.64,4.1 -0.71,0.96 -1.98,4.19 -0.32,0.28 -2.72,0.86 -2.65,0.13 -1.4,2.62 -1.75,0.97 -0.08,1.54 -0.82,1.43 -1.28,1.04 -0.5,1.01 -0.33,1.95 -1.25,2.02 -1.92,1.77 -2.02,0.84 -0.7,0.77 -0.38,2.91 -2.55,3.85 -0.4,3.41 0.16,0.71 1.41,2.19 0.18,3.43 0.95,2.2 0,0 -1.55,0.31 -1.17,-0.57 -0.87,-0.08 -2.66,0.08 -0.57,0.57 -4.62,-0.27 -1.74,-1.27 -1.3,-0.11 -0.15,-0.53 0.19,-0.46 1.66,-2.83 1.8,-0.7 1.23,-6.61 -1.34,0.13 -5.62,6.01 -1.01,-0.06 -2.13,0.88 -0.99,-0.04 -0.24,-0.25 -0.3,-1.37 -1.59,-1.04 -2.44,-0.07 -1.43,0.61 -0.49,0.85 -1.26,0.8 -4.52,0.63 -1.24,-0.57 -1.26,-1.11 -3.03,-1.16 -0.78,-1.02 -0.27,-0.86 -0.65,-0.35 -2.62,-0.47 -2.79,-1.25 -0.76,-1.15 -1.27,-0.2 -2.02,0.49 -1.35,1.25 -1.66,0.51 -0.77,-0.34 -1.56,0.22 -2.59,-0.03 -1.4,1.45 -0.09,1.17 -2.02,2.95 -2.05,2 -5.62,1.97 -2.15,-1.52 -1.02,-1.1 -0.7,-0.2 0,0 -0.66,-0.67 -0.32,-0.8 0.54,-0.71 -2.44,-2.15 -1.28,0.63 -0.52,-0.05 -1.17,-0.68 -0.45,-0.7 -2.02,-1.41 -1.89,-0.76 -0.3,-0.32 -0.3,-1.12 -0.23,-2.93 -0.61,-1.77 -0.19,-3.66 0.88,-1.64 1.14,-1.09 0.34,-1.78 -0.05,-1.89 -0.96,0.06 -0.4,0.6 -0.38,0.16 -26.86,-1.08 -1.05,-12.65 -5.37,-6.13 4.88,-0.06 -0.35,-7.55 -2.64,-5.32 -0.49,-1.97 0.26,-1.06 0.61,-0.55 0.65,-1.28 -1.44,-2.93 -3.11,-1.04 z"],["MS","Mato Grosso do Sul","m 359.21257,400.07114 -0.4,2.46 -0.28,0.4 -1.5,0.78 -1.32,0.04 -0.47,0.22 -1.22,1.03 -1.99,2.68 -0.73,0.65 -1.01,0.3 -0.62,1.68 -0.16,2.93 -2.59,3.64 -0.96,0.52 -0.23,0.38 0.31,1.93 -0.08,0.95 -1.21,2.34 -2,2.26 0.35,0.85 -0.28,1.21 -1.44,1.03 -0.4,1.21 -1.73,1.69 -1.26,2.44 -1.95,1.87 -7.56,4.53 -1.26,1.14 -0.74,1.54 -0.84,1.08 0,0 -5.41,2.27 -1.11,0.82 -0.93,2.33 0.02,1.15 -1.45,3.56 -0.67,0.68 -1.66,1.01 -1.11,0.32 -0.33,0.35 -1.57,7.92 -0.36,0.82 -2.38,1.56 0,0 -2.55,-2.33 -3.41,-1.89 -3.99,1.97 -0.68,0.75 -1.66,0.49 -2.58,0.43 -2.36,-0.46 -1.01,-0.65 -0.47,-4.27 -0.32,-0.7 -0.9,-0.95 -0.23,-2.47 0.51,-1.34 -0.64,-0.79 -0.09,-0.44 0,-2.87 -0.89,-1.97 -0.6,-2.74 -0.05,-0.72 0.59,-1.36 0.02,-1.61 -1.57,-1.09 -0.38,-0.8 -0.16,-2.16 -1.65,-1.82 -2.17,-0.26 -1.51,0.31 -1.83,-0.29 -2.46,-1.96 -0.56,-1.49 -1.54,0.33 -2.17,2.74 -1,-0.6 -1.72,0.81 -1.08,0.16 -1.74,-0.69 -2.56,-0.49 -3.46,0.23 -3.66,-0.71 -0.48,-0.91 -1.99,-0.13 -0.89,0.52 -2.5,-0.88 0.91,-7.27 -0.43,-2.38 0.6,-1.42 0.98,-1.46 0.6,-6.03 -0.66,-2.33 -0.05,-1.73 -0.76,-0.96 -0.43,-0.09 -0.49,0.65 -0.64,-3.26 -0.79,-1.87 -1.21,-2.02 -0.35,-1.83 4.03,-2.3 0.76,-0.88 -4.2,-3.86 5.38,-11.42 1.12,-0.06 -0.28,-2.13 -0.74,-0.13 3.23,-10.33 0.66,-1.16 -3.09,-5.85 0.03,-1.91 0,0 0.7,0.2 1.02,1.1 2.15,1.52 5.62,-1.97 2.05,-2 2.02,-2.95 0.09,-1.17 1.4,-1.45 2.59,0.03 1.56,-0.22 0.77,0.34 1.66,-0.51 1.35,-1.25 2.02,-0.49 1.27,0.2 0.76,1.15 2.79,1.25 2.62,0.47 0.65,0.35 0.27,0.86 0.78,1.02 3.03,1.16 1.26,1.11 1.24,0.57 4.52,-0.63 1.26,-0.8 0.49,-0.85 1.43,-0.61 2.44,0.07 1.59,1.04 0.3,1.37 0.24,0.25 0.99,0.04 2.13,-0.88 1.01,0.06 5.62,-6.01 1.34,-0.13 -1.23,6.61 -1.8,0.7 -1.66,2.83 -0.19,0.46 0.15,0.53 1.3,0.11 1.74,1.27 4.62,0.27 0.57,-0.57 2.66,-0.08 0.87,0.08 1.17,0.57 1.55,-0.31 0,0 0.19,1.77 -0.26,2.58 0.23,1.11 0.28,0.41 0.66,0.19 1.14,-0.67 2.25,0.9 0.08,0.42 -1.31,1.76 -0.57,1.17 -0.26,0.84 0.13,0.33 3.8,0.7 2.78,-0.16 2.7,1.68 1.14,0.17 1.44,0.71 0.67,0.61 3.07,1.56 0.68,0.85 3.35,1.34 1.49,0.04 1.9,0.43 1.62,1.55 3.15,0.61 2.66,2.24 0.24,0.45 0,0 -0.58,0.25 -0.99,4.18 0.59,3.21 z"],["MG","Minas Gerais","m 527.76257,365.59114 -0.91,-0.55 -2.54,-0.81 -1.58,0.08 -1.08,0.32 -0.84,0.61 -2.18,0.29 -1.34,-0.13 1.67,2.27 -0.02,0.81 -1.13,-0.11 -1.05,-0.74 -0.31,0.02 -2.17,1.31 -1.17,1.93 0.3,0.7 1.33,0.67 0.52,0.66 -0.03,1.92 -0.3,1.54 0.21,0.41 1.31,0.35 0.17,1.72 -0.32,0.42 -0.95,0.24 -0.97,-0.03 -0.8,-0.35 -1.48,0.09 -0.43,0.55 0.49,0.71 0.76,0.28 0.45,-0.29 0.52,0.09 1.1,1.27 1.27,2.81 0.29,2.43 -0.54,2.97 -1.71,2.09 -1.24,0.86 -0.26,0.44 -0.24,1.72 -0.88,2.29 -1.11,1.27 -0.97,3.24 -0.55,0.32 -5.15,-0.03 -1.72,2.06 -0.16,0.42 0.59,3.12 -0.57,1.3 -0.44,2.34 0.29,0.14 0,0 -2.53,2.35 -1.24,0.27 -0.56,0.5 0.74,0.7 -2.36,6.05 -1.9,3.71 -0.09,0.75 1.44,0.13 0.29,0.61 -0.21,0.52 -2.53,0.98 -9.51,4.53 -1.37,0.2 0.02,-0.46 -0.49,-0.17 -2.53,-0.27 -0.57,0.06 -1.62,0.94 -1.25,0.16 -3.2,0.08 -0.36,-0.32 -0.51,0.08 -4.1,1.78 -1.05,0.77 -1.71,0.77 -0.5,-0.28 -2.59,0.17 -2.91,1.34 -2.42,0.74 -0.68,0.49 0,0 -1.25,0.73 -2.2,0.22 -1.93,1.02 -1.23,1.24 -1.79,0.67 -2.38,0.25 -2.34,-0.08 -0.01,-0.49 0.35,-0.49 -0.09,-0.35 -1.19,0.33 -0.18,2.3 0.24,0.23 -0.05,0.84 -0.75,0.98 -1.3,0.32 -0.57,-0.43 -3.61,1 -0.19,-0.53 -2.01,0.24 -1.12,-0.25 -2.03,-3.31 1.22,-0.71 -0.52,-1.71 -1.8,-0.83 -1.79,-1.23 -0.71,-1.61 0.53,-1.56 0.19,-3.45 -0.26,-2.94 1.86,-2.72 0.7,-2.18 0.05,-1.27 -0.23,-0.37 -3.7,-1.32 -1,0.05 -0.28,0.36 -0.78,0.31 -1.61,0.05 0.03,-0.85 -0.83,-1.99 -1.3,-1.79 -0.37,-2.21 -0.31,-0.62 -0.79,-0.74 0.19,-1.94 1.52,-2.03 0.06,-0.56 -0.4,-1.55 -1.88,-1.21 -0.58,-0.61 0.29,-2.37 0.57,-1.01 -0.2,-1.04 -3.27,-3.35 -1.3,0.29 -0.85,0.64 -1.65,-0.78 -2.38,0.11 -0.31,0.61 0.2,0.46 -0.44,0.99 -2.78,0.68 -1.11,-0.43 -1.51,-1.45 -1.01,1.25 -8.18,0.68 -0.46,0.48 -0.48,1.19 0.27,2.54 -0.41,0.44 -1.19,-0.52 -0.01,-2.78 -0.25,-0.96 -0.36,-0.39 -0.56,-0.05 -0.26,0.19 -0.41,1.13 -0.67,0.94 -0.54,0.32 -0.62,-0.02 -1.21,-2.1 -0.33,-1.42 0.14,-0.91 -1.68,-0.79 -2.18,-1.42 -1.99,0.59 -1.62,-0.22 -1.67,0.35 -4.29,-0.96 -2.55,-0.08 -1.73,-1.55 -0.75,-0.14 -1.5,0.61 -1.43,1.69 -1.92,0.37 -2.15,1.11 -1.22,1.13 0,0 0.31,-2.62 -0.59,-3.21 0.99,-4.18 0.58,-0.25 0,0 0.86,0.46 0.36,-0.23 0.01,-0.34 -0.56,-0.61 0.57,-1.9 1.64,-2.1 0.94,-0.74 0.45,-0.14 0.84,0.16 0.82,-0.28 0.84,-1.3 -0.06,-1 1.21,-2.46 1.41,-2.1 2.23,-0.54 2.48,-0.96 3.71,0.62 3.19,-1.64 1.52,0.3 1.31,1.42 0.33,0 2.91,-2.92 4.13,-2.64 2.01,0.89 3.86,-0.16 1.48,0.28 1.75,-0.01 0.58,-0.09 0.55,-0.48 4.35,1.86 0.7,0.77 4.89,-2.74 0.48,-1.12 0.86,-0.9 1.16,-0.2 3.09,-2.06 -1.19,-3.46 0.51,-1.89 0.73,-0.9 0.17,-0.71 -0.18,-1 -0.47,-0.61 -1.58,-0.57 -0.9,0.47 -1.09,-1.11 0.43,-2.14 3.24,-3.01 2.32,-2.71 0,-0.6 -1.65,-4.56 -1.42,-1.03 -0.85,-0.34 -0.85,-1.21 0.41,-1.47 1.04,-1.25 0.68,-1.59 -0.31,-1.57 0.53,-1.52 1.27,-0.12 2.29,-1.51 3.36,-0.9 0.53,-0.53 -0.69,-4.26 -0.53,-0.19 -0.42,-0.61 -0.04,-1.9 0.73,-0.7 0.57,-0.94 -0.49,-1.16 -0.72,-0.1 0.72,-3.18 0.37,-0.28 1.17,-0.23 2.78,1.14 0.4,-0.13 0.57,-0.54 -0.58,-3.77 1.17,-1.49 2.42,1.48 0.9,1.76 3.23,0.34 1,-1.01 0,0 0.51,2.41 -1.43,3.44 0.4,0.23 1.34,-0.91 0.7,-1 0.72,-0.13 2.13,0.38 1.04,-0.77 1.85,-2.57 0.99,0.15 1.43,-0.53 1.81,-1.55 0.95,-1.17 2.02,-0.41 3.37,-1.86 0.64,-1.11 4.27,-3.03 3.82,-1.58 1.8,0.09 1.2,0.5 2.18,0.03 2.28,0.53 0.85,0.46 -1.29,2.74 -0.15,0.89 0.26,1.49 0.61,0.5 5.33,1.46 0.64,-0.17 0.81,-1.12 1.88,-0.89 1.77,-0.26 2.73,0.75 1.1,0.54 4.35,3.64 0.98,-0.18 2.17,1.62 2.53,1.22 0.93,0.22 0.51,-0.21 1.53,1.24 4.39,-1.23 0.38,0.18 6.52,6.2 0.44,3.96 0.57,-0.21 2.61,0.45 1.47,-0.5 1.32,-0.99 1.99,0.15 2.73,0.56 2.26,1.08 2.19,0.61 2.12,-0.03 2.83,2.47 0.73,0.38 0.89,0.07 0.78,1.02 0.42,1.17 -1.47,3.08 -4.96,4.22 -0.15,2.65 0.56,1.02 0,0.42 -1.02,0.71 -2.48,-0.24 -0.82,0.88 -0.82,3.3 -0.53,4.4 0.22,0.25 0.35,-0.19 0.2,-0.45 0.64,-0.24 0.58,1.23 -0.22,1.51 0.15,0.51 4.14,3.06 0.53,1.04 0.01,0.53 -0.68,1.35 z"],["PA","Pará","m 371.29257,235.50114 -62.97,-3.48 -34.04,-2.42 -3.69,-1.49 -1.37,0.45 -0.35,-0.31 -0.2,-1.09 -0.55,-0.72 -1.63,-0.45 -0.82,0.17 -0.95,-0.39 -0.23,-0.5 0.04,-1.1 -0.23,-0.94 -3.38,-1.7 -3,-2.76 -1.54,-1.11 -0.72,-2.2 -0.48,-2.39 0.23,-2.44 -0.77,-1.63 -1.33,-1.93 -1.37,-3.95 -0.39,-1.76 -2.45,-4.06 -1.18,-1.08 0,0 -0.57,-0.56 -0.15,-1.96 -0.64,-1.26 -1.59,-1.56 -1.07,-0.58 -0.37,-0.57 -0.83,-2.34 0.03,-1.13 0.58,-0.97 1.45,-1.13 0.78,-1.31 29.9,-64.24 -1.81,-1.67 0.13,-0.78 -0.19,-0.48 -1.39,0.35 -0.85,0.61 -1.87,-0.78 -1.1,-2.17 -2.69,-1.45 -1.27,-1.34 -0.08,-0.6 -1.32,-0.82 -1.37,-0.15 -2.25,-0.65 -2.38,-1.31 -1.88,-0.67 -1.35,-1.09 -0.63,-0.9 -4.58,-2.54 -4.64,-3.769996 -0.3,-0.44 -0.04,-0.93 -0.55,-1.83 -1.84,-1.23 -0.7,0.19 -0.36,-0.2 -1.83,-1.98 0.05,-2.11 0.35,-0.69 -0.18,-0.41 -1.69,-0.85 -0.24,-0.68 -0.18,-2.27 0.43,-1.45 -0.4,-4.86 0,0 -1.59,-16.97 0,0 0.75,0.32 0.43,0.58 -0.02,0.48 0.45,0.4 0.92,0.28 1.37,-0.71 0.47,-0.81 2.71,0.23 0.81,-1.05 -0.54,-1.81 1.79,-0.36 1.41,-1.63 2.64,1.01 1.88,0.03 0.54,-1.52 3.33,-1.62 1.97,0.39 1.16,-0.11 0.49,-0.25 1.2,-1.48 0.4,-1.4 1.46,-1.1 0.86,-0.11 0.65,0.46 2.11,-1.13 0.41,0.11 0.37,0.99 0.73,0.45 2.03,0.48 1.61,0.25 0.56,-0.6 1.67,-0.39 0.78,0.28 0.82,-0.01 0.86,-0.34 2.24,0.3 4.67,1.38 0.96,-0.14 1,-0.87 -0.03,-2.28 -2.07,-2.5 -1.24,-0.63 0.49,-1.68 1.31,-1.45 0.28,-1.11 0.31,-0.17 0.71,0.19 0.83,0.76 2.35,1.11 11.62,-2.33 1.57,1.69 1.02,0.06 0.44,-0.29 0,0 0.62,0.57 0.37,2.3 -0.62,1.3 -0.25,4.54 0.24,1.44 0.31,0.54 1.17,0.02 1.08,-0.29 3.39,0.37 1.29,0.49 1.93,1.05 0.67,0.8 0.49,1.28 1.19,0.12 1.14,0.84 0.8,0.98 0.84,0.27 1.33,-0.14 0.38,-0.42 0.94,-0.14 2.84,2.66 0.68,-0.03 0.49,1.18 -0.68,0.23 -0.19,0.72 0.76,2.83 2.02,2.26 2.57,0.73 0.17,0.33 -0.43,3.14 0.19,2.11 0.67,1.51 0.62,0.56 0.59,1.81 -0.13,1.58 1.5,3.48 0.82,0.19 0.78,-0.36 2.93,3.28 -0.08,2.43 0.41,0.94 0.95,0.19 0.33,0.47 0.31,1.58 -0.21,0.69 0.11,1.3 1.87,1.39 0.43,1.5 1.45,1.03 2.79,0.679996 1.3,-0.12 0.77,-0.339996 0.94,0.06 0,0 -0.53,0.739996 0.29,1.59 -0.17,0.53 -1.29,1.11 -1.39,0.17 -0.5,-0.18 -0.84,-0.79 -0.66,-0.15 -3.38,1.58 -0.37,0.54 -1.6,0.72 -0.63,-0.02 -1.55,0.59 0.04,0.58 6.46,-1.06 0.88,0.66 0.13,0.46 0,0.66 -0.62,0.5 0.3,0.36 0.63,-0.2 0.86,-1 1.02,-0.01 0.53,-0.27 0.6,0.12 1.07,-0.42 1.14,-0.57 3.28,-2.34 1.5,-0.35 1.84,-0.81 3.16,-1.84 0.54,-0.999996 0.67,-0.52 2.09,-1.01 0.66,-0.72 -0.25,-0.67 0.21,-0.41 1.13,-0.28 1.09,0.06 0.41,0.21 0.38,3.799996 -0.52,2.58 0.33,1.62 0.81,1.6 1.31,1.35 0.3,1.64 -0.12,0.47 -1.84,1.84 -0.47,0.13 -0.87,-0.52 -1.82,-0.52 -1.26,-0.31 -0.93,0.14 -2.13,-1.04 -0.26,-1.12 -0.88,-0.53 -2.28,3.82 -0.61,2.37 0.68,2.97 0.48,0.64 0.92,0.62 -1.01,-1.14 -0.43,-2.69 0.12,-0.52 2.57,-4.22 2.31,1.18 0.11,0.45 2.53,2.45 -0.25,2.02 -0.74,0.55 0.4,2.33 0.52,1.13 1.12,0.75 0.74,0.15 0.52,0.49 -0.34,-0.64 -0.77,-0.24 -1.2,-1.04 -0.22,-0.68 0.34,-4.2 0.82,-1.19 1.43,0.73 0.83,1.2 -0.09,0.79 1.2,0.86 0.25,-0.29 -1,-1.26 -0.92,-2.1 0,-0.44 2.26,-2.32 1.62,0.09 1.93,0.64 0.34,0.56 -0.61,0.59 0.32,0.28 0.48,0.03 1.03,-0.17 1.33,-0.9 4.09,-0.96 0.77,0.2 1.74,1.06 3.17,-0.42 1.07,-0.41 1.02,-1.01 0.98,-0.59 1.74,-0.51 0.77,0.07 0.06,0.75 -2.04,4.02 -0.24,1.5 -0.46,1.07 -0.83,1.03 -0.01,0.88 0.58,1.42 -0.32,2.47 0.88,-1.19 0.01,-1.4 1.54,-3 1.13,-3.19 1.12,-1.56 0.27,-0.27 0.76,-0.05 0.58,-0.35 1.82,-0.23 0.88,-1.35 1.51,-1.69 1.36,-2.26 0.52,-0.46 0.79,0.49 0.62,-0.46 1.62,2.34 1.19,0.59 -0.05,-0.74 -0.35,-0.75 0.62,-1.01 3.51,-0.51 -1.03,-0.32 -3.51,0.46 -0.31,-0.21 0.29,-2.43 0.51,-0.29 0.67,0.38 1.02,0.11 1.07,-3.099996 -0.68,-1.39 0.03,-0.68 1.17,-1.81 2.84,-2.48 0.36,-0.08 1.11,1.14 2.93,-2.09 0.46,-0.07 0.4,0.45 0.1,0.57 -0.32,0.67 1.07,-0.16 0.81,-0.58 0.36,-0.78 0.63,-0.19 0.28,0.15 0.74,1.39 1.33,1.2 0.2,-0.56 -0.11,-0.38 -0.96,-0.49 -0.14,-0.29 -0.13,-1.2 0.17,-0.42 0.44,-0.19 2.28,0.26 1.18,0.65 0.62,1.02 1.63,0.71 1.65,-0.78 0.53,2.14 -0.5,0.31 -0.03,0.59 0.92,-0.52 1.16,-2.35 0.38,0.23 -0.23,1.33 0.41,0.44 2.51,-0.26 0.45,0.65 0.46,1.68 -0.6,0.95 0.85,-0.5 0.26,0.37 1.89,0.14 3.53,-1.24 -0.31,1.58 -0.75,1.829996 1.47,-0.489996 0.59,-0.62 0.63,1.619996 0,0 -0.77,0.45 -0.47,1.03 0.16,1.38 -0.71,4.39 -0.57,0.74 -1.14,0.15 -0.05,0.62 0.27,0.49 0.99,-0.16 0.43,0.53 -0.08,1.61 -0.9,3.02 -0.36,0.71 -1.74,1.57 -0.5,2.38 0.13,1.64 -3.68,3.09 1.04,1.58 -0.79,0.81 0.18,1.82 -0.46,1.28 -0.83,1.45 -1.48,1.76 -1.96,1.54 -1.6,4.69 -0.29,1.9 -0.47,1.21 -2.44,2.32 -1.12,0.46 -0.62,2.88 -1.55,1.17 -0.43,1.15 -1.55,2.17 -1.17,0.92 -2.35,-0.23 -14.71,11.83 0.49,0.08 0,0 2.29,0.81 1.87,-0.24 1.29,0.12 1.02,1.66 0.39,0.31 0.87,0.14 1.26,1.17 -0.04,0.63 -0.37,0.67 -0.72,0.37 -0.97,0.07 -0.29,0.28 0.09,1.41 1.01,1.34 -0.92,2.75 -0.64,0.48 -1.46,0.46 -0.25,0.46 0.29,1.2 -0.19,1.34 -1.3,0.15 -1.51,1.34 -0.85,1.27 0.15,1.51 -0.24,0.5 -2.5,1.2 -3.41,1.14 -2.47,1.78 -0.19,0.35 0.43,2.19 0.06,2.67 -1.28,2.1 -1.41,1.68 -0.15,0.57 0.17,0.88 0.59,0.96 1.67,1.74 0.75,0.32 0.15,0.3 -0.66,4.04 -1.76,5.15 -1.08,0.81 -1.7,3.24 -0.18,0.99 -0.94,1.54 -0.74,0.85 -1.05,0.16 -1.37,0.92 -1.03,1.92 -1.21,1.68 -1.18,1.09 -1.15,1.58 -1.13,4.46 -1.6,3.66 z m 21.16,-130.31 -4.52,1.96 -3.39,0.52 -2.02,-0.31 -0.65,1.13 -1.84,1.19 -0.72,-0.61 -0.61,-1.53 -0.23,0.28 0.42,1.23 -0.34,0.81 -0.71,0.41 -3.77,-1.64 -0.8,0.72 -4.19,1.26 -3.2,-0.57 -0.81,-0.61 -0.24,-1.85 -0.23,-0.41 -1.11,-1.02 -1.06,-1.6 -0.21,-1.78 0.52,-2.75 0.62,-0.379996 1.76,0.359996 0.93,-0.749996 0.08,-0.56 -1.3,0.43 -1.22,-0.13 -0.94,-0.71 -0.18,-1.05 0.34,-5.08 0.73,-0.76 0.35,0.75 1.76,0.6 0.55,-0.06 -0.46,-0.42 -1.27,-0.22 -0.9,-2.16 0.36,-1.68 0.89,-1.97 1.33,-1.33 0.96,-0.57 1.34,-0.49 1.32,-0.13 3.46,0.52 7.21,1.77 3.7,-0.46 0.11,-0.3 1.14,-0.62 2.16,-0.37 2.89,0.29 2.8,0.82 6.48,0.85 0.63,0.47 -0.05,1.23 -0.7,0.74 -0.68,1.5 -0.36,2.65 -0.86,3.3 -1.29,0.68 -0.35,0.69 0.23,1.19 -1.98,2.579996 -1.39,3.5 -0.49,0.45 z m -47.21,-0.17 -0.75,-0.51 1.1,-2.25 -0.09,-1.79 0.25,-0.21 2.33,-0.479996 0.9,-0.86 0.15,-0.5 -0.2,-2.34 0.86,-2.58 1.26,-1.49 2.29,-1.47 2.87,-0.2 0.72,2.36 -1.1,2.19 -0.85,3.04 -1.1,0.67 -1.34,2.029996 -0.78,0.72 -4.94,3.31 -1.58,0.36 z m 28.48,-22.899996 -1.03,-0.25 -2.45,0.08 -0.79,-0.16 -0.29,-0.26 -0.38,-1.09 0.01,-1.24 1.51,-0.42 1.89,0.04 2.19,-1.29 4.81,-0.6 0.77,0.26 0.68,0.68 -0.18,1.02 -2.56,1.39 -1.78,2.48 -1.1,0.5 -1.3,-1.14 z m 4.79,0 1.86,-1.2 1.98,0.03 1.65,0.62 0.53,0.99 0.05,0.62 -0.88,0.77 -2.85,0.28 -1.17,0.32 -2.26,-0.89 -0.2,-0.53 1.29,-1.01 z m -16.98,4.39 -0.5,-0.26 -0.61,0.04 -1.54,-0.69 0.21,-1.16 0.64,-0.92 1.92,-0.4 2.36,-0.9 1.32,0.08 0.8,0.68 0.09,0.13 -1.93,1.61 -1.07,0.34 -1.69,1.45 z m 9.42,-9.69 -0.82,-0.3 -0.17,-1.66 0.15,-0.6 1.17,-1.31 2.45,-0.92 0.25,0.12 0.53,0.68 0.04,0.89 -1.95,1.99 -1.65,1.11 z m -13.83,20.22 -0.14,-0.41 0.19,-0.93 1.04,-2.81 2.59,-1.69 0.72,-0.28 0.69,0.14 -0.16,1.79 -1.56,0.44 -1.62,2.19 -1.75,1.56 z m 10.91,-17.57 -1.19,-0.31 -0.3,-0.48 0.88,-0.96 0.71,-3.95 0.89,-1.23 0.29,0.13 0.07,0.32 -0.02,2.48 0.6,1.87 -0.32,0.88 -1.03,0.4 -0.58,0.85 z m -14.81,10.19 -0.27,-0.19 0.12,-0.61 0.55,-0.36 1.19,-1.71 0.76,-1.54 0.73,-0.66 1.45,-0.54 -0.2,1.49 -0.4,1 -1.72,1.66 -2.21,1.46 z m 13.87,-7.03 -0.6,-0.15 -0.84,-0.71 -0.96,-1.64 -0.05,-0.38 0.23,-0.29 0.81,-0.58 1.85,0.84 0.29,0.43 0.24,2.09 -0.97,0.39 z m -5.38,30.559996 -0.65,-0.11 -0.88,-0.52 -0.69,0.46 -0.75,-0.28 -1.68,-1.74 0,-0.61 1.28,-0.01 3.06,1.32 0.31,1.49 z m -21.15,-5.54 0.04,-1.03 -0.2,-0.3 0.6,-0.99 2.36,-0.88 0.78,0.38 0.87,0.86 -0.29,0.35 -1.03,0.47 -2.54,0.41 -0.59,0.73 z m 12.7,-6.69 -0.18,-0.03 0.01,-0.35 0.54,-0.939996 1.79,-1.62 0.42,-1.24 0.05,-1.3 0.24,-0.3 0.32,0.44 0,1.51 -0.89,2.73 -0.62,0.649996 -1.68,0.45 z m 6.3,-9.899996 1.65,-2.96 0.88,-0.21 0.71,0.19 0.27,0.87 -0.58,0.71 -2.93,1.4 z m 31.42,18.969996 -0.84,-0.35 -0.34,-1.06 1.04,-1.72 1.07,-0.33 0.19,0.1 -0.02,0.74 -0.74,2.24 -0.36,0.38 z m -33.48,-19.469996 -0.54,-0.2 0.32,-2.04 1.33,-1.81 0.23,0.04 1.29,0.88 -0.01,0.25 -1.55,0.64 -1.07,2.24 z m 2.23,5.03 0.72,0.03 -0.4,0.45 -0.94,0.31 -0.11,1.12 -0.79,0.71 -1.69,0.84 -0.16,-0.18 0.27,-0.83 0.47,-0.63 1.73,-1.67 0.9,-0.15 z m -22.56,10.209996 -0.55,-0.19 -0.07,-0.35 0.43,-0.4 3.56,-1.6 0.54,0.7 -0.01,0.2 -1.4,0.73 -2.5,0.91 z m 63.53,-4.78 -1.03,-0.19 -0.82,-0.79 0.87,-1.249996 1.34,-0.01 0.19,1.19 -0.1,0.589996 -0.45,0.46 z m -37.25,-18.899996 -2.36,0.7 -0.59,0.01 -0.18,-0.21 1.03,-1.04 1.04,-0.51 1.04,0.17 0.44,0.34 0.15,0.23 -0.15,0.21 -0.42,0.1 z m -5.27,8.59 -0.08,-0.76 0.25,-0.5 2.48,-1.46 -0.9,2 -0.81,0.63 -0.94,0.09 z m 2.14,4.53 -0.45,-0.12 -0.07,-0.23 0.78,-1.5 1.19,0.02 -0.12,1.35 -1.33,0.48 z m 28.04,15.829996 -0.28,-0.23 0.9,-1.6 0.68,-0.4 0.23,0.75 0.51,0.37 -0.26,0.52 -0.43,0.34 -0.63,-0.18 -0.72,0.43 z m -26.66,-23.319996 -0.89,-0.07 0.02,-0.19 2.36,-1.84 0.04,0.96 -0.23,0.63 -0.25,0.34 -1.05,0.17 z m 67.46,10.22 -0.38,-0.53 0.19,-0.76 1.02,-0.91 0.25,0.15 0.23,1.75 -1.31,0.3 z"],["PB","Paraíba","m 610.69257,199.41114 -2.5,-2.06 -0.82,-0.26 -2.65,-0.21 -2.31,1.07 -1.48,1.28 -0.45,1.8 -1.9,1.03 -2.01,0.45 -1.14,-0.02 0,0.6 -0.8,0.53 -2.18,0.29 -3.88,-0.26 -1.61,0.88 -0.55,0.64 -1.82,0.1 -0.89,0.69 -0.54,0.76 0.39,0.73 0.01,0.54 -0.4,0.48 -1.78,1.53 -1.34,0.16 -1.65,0.84 -1.6,-0.79 -0.95,-0.94 -0.35,-2.24 0.24,-0.49 -0.18,-0.3 -1.14,-0.32 -0.44,0.29 -1.51,0.25 0.04,-0.45 2.53,-2.64 0.17,-0.43 -0.72,-1.87 -0.04,-0.47 0.37,-0.78 3,-1.07 0.11,-0.3 -0.5,-1.39 -3.5,-1.92 -1.48,0.41 -2.22,1.26 -0.93,1.51 -1.48,0.87 -1.05,0.31 -2.7,1.88 -1.52,1.64 -1.63,0.23 -2.63,0.97 -0.77,-0.33 0.05,-0.68 -0.63,-1.24 -0.38,-0.08 -0.93,0.73 -1.51,0.32 -0.99,-0.33 -1.4,-1.91 -0.4,-0.09 0,0 -0.17,-0.25 1.19,-1.12 1.61,-3.49 -0.34,-1.19 -0.69,-0.08 -1.24,-0.89 0.02,-1.66 -0.35,-0.72 -0.58,-0.29 -0.24,-0.41 0.12,-0.93 0.17,-0.38 1.09,-0.63 0.66,-1.31 -0.52,-1.31 1.03,-3 0.84,-1.15 0.08,-0.54 0,0 0.57,-0.46 1.93,1.64 0.9,0.42 2.88,0.61 1.16,-1.13 3.23,-1.66 0.82,-0.71 0.1,-1.04 0.41,-0.95 3.18,-1.21 1.43,-0.12 3.26,-1.04 0.64,0.08 0.53,0.44 0.01,1.19 -2.99,3.21 -0.44,0.96 -0.38,1.74 -0.41,0.38 -0.85,0.25 -0.21,0.31 -0.08,1.72 3.53,0.52 0.32,0.23 0.31,1.38 0.29,0.23 3.15,-1.26 1.77,-0.08 1.95,0.3 0.89,1.17 -0.52,1.54 0.83,0.74 2.35,-0.93 0.5,-0.74 0.55,-1.21 -0.47,-0.94 -0.16,-1.42 0.48,-0.59 1.01,0.32 -0.53,-1.53 -0.72,-0.78 0.31,-1.48 1.82,-1.35 1.38,-0.05 0.42,0.39 -0.1,1 0.62,0.49 3.42,0.4 0.53,0.35 5.83,-0.39 2.17,0.3 2.46,1.1 1.04,-0.4 3.5,0.21 0.93,-0.24 0,0 0.09,2.4 1.45,4.39 0.06,0.64 -0.18,0.94 -0.37,0.45 -0.03,0.88 0.58,-0.74 0.51,-1.5 0.01,1.98 0.59,1.01 -0.27,5.18 -0.36,0.6 z"],["PR","Paraná","m 397.01257,499.66114 -5.24,-0.03 -0.33,0.44 -1.74,0.24 -0.76,-0.07 -0.11,-0.39 -1.57,0.57 -1.35,1.43 -3.35,2.13 -1.44,-0.16 -1.23,-0.62 -3.13,-2.6 -1.03,-0.39 -0.76,-0.01 -2.84,0.73 -2.33,0.17 -0.81,-0.03 -1.42,-0.76 -1.11,0.14 -1.53,0.65 -0.59,1.47 -0.73,0.87 -1.87,0.98 -3.57,-0.41 -2,1.15 -0.72,0.77 -0.69,1.59 0.85,2.99 -0.87,0.86 -0.92,0.02 -0.75,0.38 -0.17,0.49 -1.33,-1.89 -4.25,0.13 -3.76,-0.43 -1.58,-1.18 -0.16,-0.41 -1.03,-0.63 -4.26,-0.36 -5.29,-1.68 -2.34,0.57 -2.69,-0.03 -2.02,-1.41 -0.32,-0.51 -1.06,-0.24 -0.53,-0.01 -0.71,0.37 -3.63,-0.02 0,0 -0.22,-1.21 -2.53,-4.18 0.02,-2.59 -0.99,-2.88 -3.42,-2.37 -1.09,1.13 -2.12,-0.11 -1.1,0.43 -1.07,0.9 -1.46,-1.08 -0.82,0.06 -0.28,-2.2 0.66,-1.57 1.07,-1.27 1.22,-2.18 0.06,-0.34 -0.49,-0.75 0.02,-1.24 0.9,-3.64 1.26,-3.02 -0.25,-2.3 1.28,-2.38 -0.21,-1.02 -0.84,-0.88 -0.31,-1.6 0.66,-1.06 0.79,-0.54 0,0 2.38,-1.56 0.36,-0.82 1.57,-7.92 0.33,-0.35 1.11,-0.32 1.66,-1.01 0.67,-0.68 1.45,-3.56 -0.02,-1.15 0.93,-2.33 1.11,-0.82 5.41,-2.27 0,0 3.26,-2.29 3.83,0.65 4.01,-0.11 3.27,0.29 1.21,-0.62 0.35,-0.6 0.73,-0.37 1.17,0.29 1.48,0.78 2.52,0.46 2.64,1.09 1.31,0.13 1.07,-0.54 2.58,-0.01 0.78,1 1.75,0.84 3.51,0.8 0.63,0.51 0.71,1.32 1.73,0.07 0.42,-0.34 1.65,0.15 0.66,0.54 5.31,0.13 2.97,-0.85 1.13,1.55 3.59,2.83 0.89,1.76 0.01,2.74 -0.39,0.58 -0.16,0.81 0.38,1.84 1.3,1.51 -0.08,1.76 -0.36,0.56 1.49,3 1.21,1.15 0.67,0.28 0.5,0.68 -0.05,0.89 0.92,1.97 0.6,0.29 0.25,0.44 -0.25,1.05 -1.27,2.13 0.32,2.04 0.6,0.38 1.01,0.21 2.38,-0.12 3.42,-0.53 0.5,0.39 1.58,-0.19 1.59,0.13 1.61,1.26 -0.14,0.41 -0.89,0.65 -0.69,3.3 0.35,0.78 1.07,0.53 0.65,-0.85 1.1,-2.76 0.76,-0.17 2.14,0.58 -0.4,1.95 0.73,3.3 1.42,0.58 0.16,1.32 0,0 -1.35,1.02 -0.61,1.48 -0.55,-0.12 0.27,-1.94 1.44,-0.95 -1.41,0.28 -0.89,0.49 -0.87,-0.02 -0.34,-0.39 -0.57,-0.17 -0.54,0.37 -0.28,0.93 0.52,0.8 -0.73,0.96 -0.3,0.1 -2.48,-0.53 -0.79,-0.54 -0.45,0.12 -0.18,0.9 0.34,0.37 1.61,0.56 1.4,-0.25 2.13,0.6 0.27,0.48 -0.97,0.68 -1.54,2.78 -1.24,0.77 -2.42,0.57 -0.2,0.45 2.95,-0.2 0.15,1.19 z"],["PE","Pernambuco","m 558.54257,227.45114 -1.22,-3.04 -0.01,-0.94 -2.11,-0.86 -0.5,-0.37 -0.45,-0.83 0.61,-0.89 -0.02,-0.62 -0.45,-0.32 -1,0.01 -0.43,0.44 -0.29,1.74 -0.43,0.15 -0.39,-0.26 -0.54,-1.65 -1.58,-1.15 -2.99,-0.4 -2.36,-0.77 -1.35,-0.81 -0.83,-1.44 -1.49,-0.56 -0.59,0.11 -2.53,1.46 -1.65,0.44 -0.77,2.05 -2.23,0.45 -0.29,0.25 0.25,1.36 -0.17,0.59 -1.1,1.24 -2.39,1.03 -0.64,-0.06 -0.77,-0.53 -0.76,0.17 -0.5,0.87 -0.77,3.57 -2.87,0.88 -0.82,0.92 -0.96,0.23 -1.84,-0.62 0.92,-1.68 -0.26,-2 -2.21,-0.91 -0.72,-1.94 0.06,-2.73 -0.44,-0.51 -2.81,-1.38 -2.2,-0.29 -1.16,0.26 -0.9,-0.4 0,0 2.62,-1.27 1.97,-1.71 0.54,-0.87 2.29,-1.33 0.97,-0.28 3.89,-3.87 0.74,-1.76 0.06,-2.27 -0.29,-0.54 -1.62,-1.58 0.07,-2.19 -0.6,-1.13 -0.06,-0.95 0.11,-0.45 0.52,-0.33 1.79,-0.16 0,0 4.93,0.2 0.89,0.24 1.63,-0.19 2.14,-0.8 1.29,-0.1 3.08,0.42 2.85,1.9 1.83,0.83 0.46,0.99 1.01,1.07 1.36,0.48 0.78,0.57 0.63,1.64 1.65,-0.05 1.54,-2.29 1.07,-0.83 1.59,-0.49 0,0 0.4,0.09 1.4,1.91 0.99,0.33 1.51,-0.32 0.93,-0.73 0.38,0.08 0.63,1.24 -0.05,0.68 0.77,0.33 2.63,-0.97 1.63,-0.23 1.52,-1.64 2.7,-1.88 1.05,-0.31 1.48,-0.87 0.93,-1.51 2.22,-1.26 1.48,-0.41 3.5,1.92 0.5,1.39 -0.11,0.3 -3,1.07 -0.37,0.78 0.04,0.47 0.72,1.87 -0.17,0.43 -2.53,2.64 -0.04,0.45 1.51,-0.25 0.44,-0.29 1.14,0.32 0.18,0.3 -0.24,0.49 0.35,2.24 0.95,0.94 1.6,0.79 1.65,-0.84 1.34,-0.16 1.78,-1.53 0.4,-0.48 -0.01,-0.54 -0.39,-0.73 0.54,-0.76 0.89,-0.69 1.82,-0.1 0.55,-0.64 1.61,-0.88 3.88,0.26 2.18,-0.29 0.8,-0.53 0,-0.6 1.14,0.02 2.01,-0.45 1.9,-1.03 0.45,-1.8 1.48,-1.28 2.31,-1.07 2.65,0.21 0.82,0.26 2.5,2.06 0,0 0.88,0.23 0.55,1.22 -1.27,1.72 -0.11,0.55 0.01,0.48 0.7,0.37 0.27,0.5 0.19,1.06 -1.96,6.38 -3.25,8.95 0,0 -0.27,-0.21 -2.9,-0.27 -1.92,-0.81 -1.47,0.19 -2.56,1.29 -2.24,-0.85 -2,0.24 -1.55,1.24 -0.12,0.45 -2.18,2.29 -1.81,1.11 -1.16,-0.05 -1.86,1.06 -1.17,0.11 -3.14,-0.29 -2.5,0.65 -1.91,-0.48 -1.78,-1.05 -1.9,-2.12 -2.55,-2.02 -1.08,0.12 -1.67,-0.3 -1,-1.22 -0.82,0.6 -0.09,0.69 -2.38,3.29 -2.17,0.76 -0.64,1.09 z"],["PI","Piauí","m 505.96257,127.17114 1.31,0.12 0.69,-0.23 2.24,0.51 0.99,0.85 0.32,0.6 0,0 -0.11,0.8 -1.09,1.85 -1.58,1.97 -0.18,1.46 0.29,1.29 1.8,4.72 3.15,6.42 0.44,1.73 1.36,1.59 -0.02,0.76 -0.74,1.36 0.79,3.87 -0.48,1.6 1,2.01 0.6,2.99 -0.59,1.58 -0.8,0.58 0.92,0.69 0.11,0.38 0.94,8.16 -0.24,0.45 0.76,2.57 1.05,5.2 1.01,2.67 1.31,0.65 2.56,0.47 0.77,1.16 -0.01,0.69 -1.5,2.25 -1.14,3.11 0.08,0.97 0.68,0.68 -0.06,1.32 0,0 -1.79,0.16 -0.52,0.33 -0.11,0.45 0.06,0.95 0.6,1.13 -0.07,2.19 1.62,1.58 0.29,0.54 -0.06,2.27 -0.74,1.76 -3.89,3.87 -0.97,0.28 -2.29,1.33 -0.54,0.87 -1.97,1.71 -2.62,1.27 0,0 -0.45,1.16 -1.5,2.3 -1.05,0.67 -0.79,-0.18 -2,0.38 0.11,2.4 -1.86,1.8 -0.32,-0.05 -0.62,-0.62 -2.16,-0.01 -0.82,0.98 -0.77,0.36 -2.73,0.34 -1.51,1.34 -0.82,1.22 -1.7,0.1 -1.48,0.64 -3,0.11 -0.82,-0.28 -0.19,-0.28 0.13,-0.66 -1.71,-0.98 -1.33,-0.39 -1.39,0.55 -2.13,0.43 -0.32,-0.18 -0.41,-0.93 -1.5,-0.46 -1.95,0.02 -3.24,1.65 -0.06,0.93 2.24,4.44 0.12,1.15 -0.29,2.57 -0.25,0.91 -0.72,0.86 -2.95,5.05 -2.97,2.42 -1.35,0.42 -1.48,-0.53 -1.34,-0.17 -2.2,0.75 -1.17,0.89 -0.67,0.87 -1.14,0.38 -0.75,1.45 -0.33,0.21 -2.11,-0.18 -1.8,0.52 -4.18,-1.85 -1.77,-2.49 -0.53,-2.21 -0.66,-1.04 -1.44,-1.34 -2.33,0.02 0,0 -2.94,-0.21 0,0 0.05,-1.92 0.26,-1.06 1.15,-2.45 0.13,-6.36 0.76,-1.4 0.03,-0.51 -1.73,-3.06 -0.47,-3.19 -0.7,-1.94 0.73,-2 1.7,-1.4 1.2,-2.48 0.13,-1.51 0.34,-0.83 0.3,-0.21 1.44,-2.74 0.63,-2.32 0.39,-2.97 0.98,-2.98 2.13,-1.95 2.72,-0.76 2.61,-0.31 1.07,-0.37 1.7,-1.53 1.05,-0.04 1.34,-0.52 2.86,-2.57 2.34,-0.91 2.01,-2 0.63,-0.87 0,-0.46 1.9,-1.92 0.5,-0.22 0.84,-0.24 0.23,0.3 1.12,-0.26 1,-0.6 1.46,-0.19 1.01,0.21 2.51,1.82 1.51,-0.1 2.44,-0.86 0.83,-0.04 0.65,0.28 2.28,-0.29 1.21,-1.31 0.5,-1.46 0.12,-1.21 0.29,-0.44 0.39,-2.2 -0.13,-0.85 -0.17,-0.5 -1.61,-0.91 -1.78,-2.03 -0.51,-2.3 -0.11,-2.11 0.17,-2.48 4.1,-4.43 0.21,-0.55 0.1,-2.43 -0.55,-2.98 -1.58,-2.8 1.14,-2.87 0.28,-1.47 -0.38,-1.27 -1.23,-0.84 -0.35,-1.92 0.77,-1.05 0.64,-0.17 0.82,-1.98 1.89,-1.85 0.88,-1.83 -0.04,-1.79 2.92,-3.41 0.81,0.16 3.31,-0.46 4.13,-3.97 1.79,-2.27 0.39,-1.53 -0.64,-0.53 -0.22,-0.72 0.46,-1.44 0,0 0.73,0.12 1.47,0.87 0.51,0.51 -0.13,0.31 z"],["RJ","Rio de Janeiro","m 468.61257,450.54114 -0.07,-0.78 0.38,-0.27 3.19,0.22 2.59,-0.59 -2.53,-1.55 -1.4,-0.5 -2.81,0.68 -1.36,1.6 -1.03,0.32 -0.7,-0.05 -1.35,-2.15 -0.48,0 -0.9,0.42 -0.96,1.06 -3.15,0.8 -0.34,0.91 -0.19,1.9 2.19,0.13 1.07,1.01 -1.15,1.08 -0.94,-0.17 -1.42,0.17 0,0 -0.48,-0.26 -1.63,-1.73 -0.05,-0.41 1.09,-3.5 1.09,-1.15 2.35,-1.01 0.5,0.15 2.77,-0.36 1.5,-0.71 1.65,-2.15 -0.75,-1.64 -1.7,-0.01 -3.15,0.53 -1.77,-0.39 -1.23,-1.59 -0.56,-1.17 -1.27,-0.54 0,0 0.68,-0.49 2.42,-0.74 2.91,-1.34 2.58,-0.17 0.5,0.27 1.72,-0.77 1.05,-0.77 4.09,-1.79 0.52,-0.07 0.36,0.31 3.2,-0.07 1.25,-0.17 1.63,-0.94 0.57,-0.06 2.53,0.27 0.49,0.17 -0.02,0.47 1.38,-0.2 9.51,-4.53 2.53,-0.99 0.21,-0.52 -0.28,-0.61 -1.44,-0.13 0.09,-0.75 1.89,-3.71 2.36,-6.04 -0.73,-0.71 0.56,-0.49 1.24,-0.27 2.53,-2.36 0,0 1.93,0.76 0.67,4.71 2.5,1.13 4.33,1.01 2.99,-0.37 1.62,1.06 0,0 -0.08,1.27 -0.94,1.61 -0.22,2.13 1.14,6.78 -0.5,0.68 -3.08,1.75 -5.97,1.94 -2.83,1.72 -3.5,3.69 -0.11,1.66 0.31,1.19 -0.19,1.62 -0.73,1.48 -1.82,0.51 -6.55,-0.17 -5.79,0.7 -2.39,-0.46 -0.49,-0.38 -0.06,-0.68 1.03,-1.48 0.67,-1.45 -0.09,-0.62 -0.78,-0.18 -2.79,1.15 -0.26,0.69 0.31,0.79 1.38,1.17 0.25,0.97 -0.59,0.52 -1.63,0.51 -1.57,-0.03 -8.04,1.07 -1.46,0.45 z m -5.11,1.99 -0.67,-0.97 2.11,-1.55 1.86,0.94 0.43,0.7 -2.46,0.5 -0.41,-0.35 -0.47,0 -0.39,0.73 z"],["RN","Rio Grande do Norte","m 609.55257,183.17114 -0.93,0.24 -3.5,-0.21 -1.04,0.4 -2.46,-1.1 -2.17,-0.3 -5.83,0.39 -0.53,-0.35 -3.42,-0.4 -0.62,-0.49 0.1,-1 -0.42,-0.39 -1.38,0.05 -1.82,1.35 -0.31,1.48 0.72,0.78 0.53,1.53 -1.01,-0.32 -0.48,0.59 0.16,1.42 0.47,0.94 -0.55,1.21 -0.5,0.74 -2.35,0.93 -0.83,-0.74 0.52,-1.54 -0.89,-1.17 -1.95,-0.3 -1.77,0.08 -3.15,1.26 -0.29,-0.23 -0.31,-1.38 -0.32,-0.23 -3.53,-0.52 0.08,-1.72 0.21,-0.31 0.85,-0.25 0.41,-0.38 0.38,-1.74 0.44,-0.96 2.99,-3.21 -0.01,-1.19 -0.53,-0.44 -0.64,-0.08 -3.26,1.04 -1.43,0.12 -3.18,1.21 -0.41,0.95 -0.1,1.04 -0.82,0.71 -3.23,1.66 -1.16,1.13 -2.88,-0.61 -0.9,-0.42 -1.93,-1.64 -0.57,0.46 0,0 -0.66,0.38 -0.64,-0.17 0.34,-1.97 1.41,-2.25 0.84,-0.88 0.51,-0.07 0.78,0.51 1.03,-0.26 0.57,-1.1 1.46,-1.51 1.4,-2.44 -0.15,-0.74 0.65,-1.67 0.87,-0.57 0.84,-1.12 3.3,-6.69 2.61,-2.01 4.89,-1.59 0,0 0.47,0.76 0.86,0.75 3.13,-0.01 1.22,0.41 1.69,1.75 1.32,0.5 3.33,-0.32 2.88,0.52 2.54,-0.24 2.33,-0.73 4.5,0.92 1.27,0.04 1.95,0.86 1.02,0.82 0.64,0.94 2.31,4.74 0.5,1.79 -0.04,0.75 1.48,5.38 0.21,1.68 0.72,0.54 0.96,2.69 z"],["RS","Rio Grande do Sul","m 322.25257,638.78114 -0.36,0.01 -1.94,-1.11 -0.2,-0.46 0.52,-4.27 -0.46,-4.25 0.15,-1.07 0.63,-1.24 2.84,-2.38 0.83,-1.56 2.3,-2.56 -1.46,-1.65 -1.07,-0.62 -2.25,-0.6 -2.32,-2.25 -1.21,-1.62 -0.1,-1.59 -0.43,-1.18 -1.23,-2.03 -2.06,-2.24 -0.67,-0.59 -2.39,-1.21 -1.45,0.21 -1.9,-1.51 -1.52,-1.63 -1.25,-0.78 -0.14,-1.7 -1.9,-2.16 -3.32,-0.46 -0.92,-0.47 -1.73,-1.66 -1.76,0.13 -2.17,-1.38 -1.91,-3.71 -1.11,-1.49 -2.53,-2.12 -0.7,0.08 -0.67,1.79 -2.59,2.24 -2.67,0.12 0.1,-2.86 0.4,-1.28 -0.39,-1 -3.65,-4.29 -2.37,-1.77 -2.18,-2.06 -1.75,-2.11 -2.69,-2.21 -1.9,-0.14 -2.15,0.21 -1.14,1.36 -0.06,0.96 -1.03,0.97 -1.11,0.02 -0.58,-0.48 -3.16,0.14 -0.65,-0.48 -0.16,-0.91 -0.49,-0.22 0.85,-0.22 1.04,-0.72 2.52,-2.77 0.11,-1.84 0.6,-1.25 0.82,-0.45 1.29,-0.07 0.64,-0.26 0.92,-1 5.45,-6.48 0.63,-1.42 0.17,-1.11 0.82,-1.07 1.2,-0.85 1.37,-0.41 1.96,-4.22 0.1,-0.61 0.31,-0.37 1.64,-0.86 1.63,-1.8 0.85,-1.15 0.51,-1.29 1.34,-2.1 0.93,-0.29 1.57,0.18 0.55,0.79 0.47,-1.28 -0.21,-0.58 -1.35,-0.82 -0.05,-0.36 0.35,-0.33 1.08,-0.38 0.82,-0.96 2.79,-0.95 1.05,-1.07 0.1,-0.92 0.82,-0.91 2.21,-1.15 2.47,-0.4 1.77,-1.81 0.15,-1.06 1.32,-2.36 0.33,-0.04 0.05,0.36 0.29,0.2 1.33,-0.17 2.44,-1.13 2.68,-0.59 1.21,-0.57 2.1,-2.35 0.5,0.01 0.67,-0.39 1.01,-1.35 2.31,-0.73 0.3,0.38 0,0 3.52,0.39 3.26,-1.15 0.56,-0.81 1.35,0.58 -0.15,0.92 3.08,-0.03 1.63,0.99 2.56,-0.37 1.92,1.15 2.58,-0.41 1.54,0.18 2.8,-0.16 2.26,0.92 2.48,1.4 1,2.44 1.59,0.19 0.09,-0.48 1.81,-0.35 5.56,3.54 1.37,1.55 0.71,-0.03 1.56,0.98 3.03,3.49 1.64,2.21 0.48,1.48 2.17,2.66 1.17,0.55 6.69,1.06 2.11,-0.4 3.35,0.34 0.88,2.34 -2.08,1.58 -1.27,0.41 -0.73,1.86 0.22,2.19 -0.38,1.56 -0.52,1.3 -1.18,0.2 -1.29,1.69 -0.03,1.41 1.8,1.17 0.27,-0.2 -0.28,-0.97 0.01,-0.96 1.49,-0.82 1.58,0.64 0.73,0.91 1.17,0.85 0.45,-0.03 0,0 -1.4,1.73 -3.9,7.04 -4.21,11.6 -6.3,10.48 -5.44,6.66 -6.51,5.96 -6.09,3.68 -3.1,4.31 -0.18,-0.43 0.65,-1.58 0.34,-2.18 -1.18,-1.71 0.1,-0.42 0.93,-0.17 1.01,0.4 0.56,0.58 1.02,0.04 2.58,-1.41 0.82,-0.68 2.85,-3.71 0.75,-0.69 0.45,0.19 1.02,-0.19 1.05,-0.84 0.93,-1.27 0.37,-1.48 0.18,-0.93 -0.23,-2.1 0.2,-1.37 1.57,-0.07 0.74,0.3 0.27,0.83 0.35,-0.26 -0.29,-1.4 0.51,-2.07 0.48,-0.57 2.74,-1.59 0.73,-1.08 0.47,-2.75 -0.21,-2.28 0.56,-0.68 0.5,0.8 0.37,0.03 0.43,-0.42 0.47,-3.08 -0.1,-0.44 -0.95,-1.22 -0.67,-0.03 -0.26,0.69 0.17,0.39 -0.14,0.57 -0.35,0.2 -1.51,-0.02 -2.01,0.4 -0.34,1.61 -0.53,0.05 -0.81,-0.44 0.1,-1.71 -0.82,-0.89 -1.04,0.33 -0.6,-0.48 -0.73,-1.26 -0.4,-1.45 0.12,-0.57 -0.64,-0.69 -0.61,2.71 0.44,2.25 1.25,2.11 -0.57,0.81 -0.74,2.54 0.38,3.03 -0.18,0.77 -0.48,-0.37 0.26,-0.24 -0.03,-0.71 -0.47,-1.28 -0.45,-0.39 -0.53,0.66 -0.03,1.37 -1.41,3.27 -0.05,1.89 0.22,0.52 -0.72,0.7 -1.61,0.64 -0.61,1.58 -4.09,1.57 -0.72,0.53 -0.53,1.59 -0.1,2.27 -0.97,2.27 -2.36,1.3 -0.11,1.76 0.48,0.83 0.25,1.02 -0.95,0.56 -0.25,1.51 0.43,0.6 0.68,-0.14 1.3,0.63 0.15,0.91 -2.13,1.65 -2.32,4.52 -1.93,6.88 -2.01,4.49 -1.68,2.52 -7.79,7.53 z"],["RO","Rondônia","m 187.58257,291.21114 -1.29,-1.45 -0.44,-1.88 -1.56,-0.52 -0.86,0.32 -1.81,0.08 -4.07,-1.81 -0.01,-0.4 -0.66,-0.61 -1.27,0.59 -1.98,-1.68 -1.52,-0.97 -0.86,-1.46 -0.28,-1.39 -1.04,-0.39 -1.77,1.12 -1.22,-0.03 -1.41,-0.8 -0.87,-1.33 -3.13,-1.58 -1.96,-0.17 -1.14,0.54 -0.9,0.85 -1.43,-0.17 -0.31,-0.3 -2.14,-0.51 -3.06,-0.28 -0.76,-0.43 -1.18,-1.19 -0.3,-1.97 -1.58,-0.49 -1.89,-0.97 -0.82,-1.72 -0.29,-0.2 -2.72,-0.28 -0.38,-0.35 -0.84,-3.71 -0.88,-0.89 -0.48,1.16 -0.66,-0.32 -0.27,-0.64 0.62,-1.53 -0.84,-1.52 -1.36,-0.39 -1.26,-3.47 -0.17,-1.66 1.55,-2.91 -0.21,-1.66 -1.16,-1.97 -0.75,-2.16 -0.06,-2.29 0.62,-0.5 0.38,-1.37 1.04,-1.05 0.36,-1.47 -0.24,-1.49 -0.42,-0.89 -0.09,-1.53 0.54,-1.65 -1.17,-2.18 -1.02,-0.38 -1.09,0.98 -0.06,0.51 -0.84,0.96 -0.57,0 -2.18,-1.02 -5.18,0.08 -5.61,1.78 -1.69,-0.01 -1.48,0.48 0,0 -2.97,-1.26 0,0 3.26,-2.56 1.92,-0.58 1.55,-1.81 0.15,-0.56 -0.16,-1.29 3.96,0.26 2.87,-0.33 0.72,0.37 2.31,2.33 0.37,-0.02 1.22,-0.79 0.13,-0.72 0.41,-0.53 1.08,-0.5 0.77,0.13 1.37,-0.39 1.3,-1.21 1.84,-1.02 0.38,0.09 0.64,2.26 0.68,0.53 0.68,-0.08 2.54,-3.16 -0.26,-1.75 0.53,-0.84 1.75,-1.26 0.46,0.02 0.84,0.55 1.79,0.1 1.2,-1.07 2.13,-0.38 3.87,0.46 -0.24,-1.46 0.11,-1.81 2.06,-1.21 0.81,-1.15 0.36,-1.02 -0.17,-0.45 -0.9,-0.7 0.05,-0.67 1.19,-1.59 2.48,-0.53 0.26,-0.22 -0.09,-1.17 1.72,-0.5 1.38,-2.56 10.79,-0.06 2.15,1.13 0.45,0.49 0.8,1.91 1.33,1.27 2.54,0.98 1.25,3.27 0.46,0.21 0.98,-0.13 0.62,0.2 0.68,2.88 3.24,1.48 0.68,-0.19 0.54,-1.74 1.92,-1.08 1.39,0.28 0.36,0.38 -0.04,0.7 0,0 1.4,0.97 0.6,1.24 -0.76,1.42 -1.29,4.99 0.06,0.35 0.78,0.47 0.26,0.61 0.15,1.39 0.83,2.27 -0.94,1.67 0.38,1.93 -1,3.52 -0.03,0.8 0.27,1.76 1.5,2.75 -0.9,9 17.16,0.05 -0.24,0.56 1.22,1.11 3.5,-0.09 1.11,0.11 1.07,0.43 1.41,3.59 -0.17,0.75 -1.4,1.75 -1.36,1.08 -0.14,1.32 0.43,3.25 0.58,0.51 0.9,-0.03 1.53,3.34 -0.04,2.05 0.58,1.49 -0.07,1.71 -0.56,2.24 -1.66,2.01 -0.52,2.25 -0.58,0.84 -0.43,0.41 -1.64,0.53 -0.93,1.08 -1.43,3.78 -0.52,2.45 -4.11,2.57 -1.47,1.43 0,0 -0.74,-0.04 -2.59,-1.55 -1.27,-1.43 -7.08,0.96 -1.32,-0.43 -0.25,-0.3 -3.38,0.66 -0.48,-0.16 -0.52,-1.35 z"],["RR","Roraima","m 234.87257,61.661144 1.6,16.97 0,0 -18.49,-0.07 0.03,0.68 -2.33,3.26 -1.66,3.03 -0.07,1.13 -1.15,2.64 -0.11,0.66 0.23,0.73 1.14,1.41 -0.02,0.53 -0.42,0.39 -2.03,0.55 -1.41,1.41 -1.25,0.46 -1.82,-0.23 -0.92,-2.51 -1.87,-2.04 -2.83,-0.93 -1.6,0.06 -0.55,0.89 -2.09,0.71 -1.28,0.69 -1.02,1.26 -0.82,2.97 0.37,1.8 -0.25,1.73 -0.75,2.289996 0.44,2.11 -2.36,-1.04 -1.34,0.42 -0.53,-0.07 -1.04,-2.04 -1.48,-1.649996 -1.96,-1.31 -0.52,-0.04 -5.01,-4.42 0.14,-1.14 1.84,0.33 1.14,-1.32 0.06,-0.58 -1.13,-4.33 -0.58,-0.9 -1.22,-0.84 -0.88,-2.17 -0.29,-4.98 0.57,-0.96 0.77,-3.04 -0.66,-1.58 -0.36,-1.59 1.62,-1.46 -0.05,-0.45 -0.87,-1.12 -0.19,-2.26 -1.66,-4.76 -2.73,-3.74 0.71,-1.5 0.91,-3.32 -0.49,-0.66 -1.95,-0.95 -1.36,-0.11 -0.88,0.21 -0.97,-0.37 -1.21,-1.17 -0.06,-0.96 -0.63,-0.11 -1.13,0.42 -0.61,-0.01 -0.75,-0.34 -0.72,-0.78 0,0 0.3,-0.46 0.23,-2.28 -0.3,-0.22 -3.37,-0.23 -3.75,0.14 -3.31,-0.7 -0.2,-0.6 0.8,-1.76 0.12,-1.48 -0.73,-1.77 -1.94,-3.54 -0.73,-2.06 -0.47,-3.72 0.79,-1.48 -0.08,-0.96 -1.84,-2 -2.16,-1.06 -2.81,-2.78 -1.06,-1.81 -0.29,-0.96 -1.14,-0.65 -0.25,-0.39 0.03,-0.84 0.29,-0.33 0.9,0.07 1.12,0.66 0.94,1.73 0.61,0.09 3.39,-0.5 1.35,0.1 1.91,0.59 0.61,1.2 0.55,1.93 0.54,0.35 0.96,-0.08 0.74,-0.65 0.95,-0.4 3.18,0.16 0.47,0.05 1.31,1.21 0.6,0.15 0.52,-0.14 0.61,-1.56 1.31,0.14 1.45,0.93 3.93,4.57 1.05,0.57 0.71,0.11 1.51,-0.68 0.74,-1.13 0.1,-0.84 -0.83,-2.76 0.36,-1.74 0.46,-0.28 1.93,-0.05 1.01,-1.1 1.55,-1.09 0.75,0.05 3.9,1.34 0.59,-0.17 0.8,-0.72 1.03,-0.3 1.13,0.35 1.03,-0.21 1.34,-1.28 1,-0.25 1.15,0.23 1.11,-0.07 0.68,-0.85 0.05,-1.35 3.03,-1.81 2.33,0.19 2.76,-0.39 0.89,-1.13 0.09,-0.71 0.59,-1.1199998 0.75,-0.13 1.85,-0.9 1.1,-1.04 1.11,-1.71 -1.2,-3.56 -1.17,-0.36 0.64,-0.18 1.43,0.07 0.8,0.32 3.57,-0.1 1.06,-0.95 0.74,-0.22 1.37,0.42 0.53,1.31 1.04,0.8 0.48,1.37 -0.67,4.9 -0.72,1.3799998 -1.25,0.7 0.06,0.83 1.61,0.41 1.62,-0.22 2.35,0.81 1.82,1.1 -0.88,1.43 -0.01,1.15 2.34,3.42 0.2,1.55 -1.51,2.92 -1.88,1.41 -0.72,1.5 0.27,0.39 0.06,2.17 -1.47,2.41 -0.9,2.77 -0.31,2.57 -0.09,2.67 0.98,1.87 0.51,1.76 -0.01,1.4 1.57,1.03 0.9,0.2 0.13,0.68 -0.46,5.15 0.12,0.74 1.81,0.29 -0.66,1.17 0.46,0.5 2.15,0.74 1.46,1.92 2.66,2.74 z"],["SC","Santa Catarina","m 379.56257,558.27114 -0.45,0.03 -1.17,-0.85 -0.73,-0.92 -1.59,-0.63 -1.48,0.82 -0.01,0.96 0.28,0.97 -0.27,0.2 -1.8,-1.17 0.04,-1.41 1.28,-1.69 1.18,-0.2 0.53,-1.31 0.37,-1.55 -0.22,-2.19 0.73,-1.86 1.27,-0.42 2.08,-1.58 -0.88,-2.34 -3.35,-0.34 -2.11,0.4 -6.69,-1.06 -1.16,-0.54 -2.17,-2.66 -0.49,-1.48 -1.63,-2.21 -3.03,-3.49 -1.57,-0.99 -0.71,0.03 -1.37,-1.55 -5.56,-3.54 -1.81,0.34 -0.09,0.48 -1.6,-0.19 -1,-2.44 -2.47,-1.39 -2.27,-0.93 -2.79,0.16 -1.54,-0.18 -2.59,0.41 -1.91,-1.15 -2.57,0.36 -1.63,-0.98 -3.08,0.03 0.15,-0.93 -1.35,-0.58 -0.56,0.81 -3.26,1.16 -3.52,-0.39 0,0 1.45,-2.93 0.73,-2.09 -0.58,-3.25 0.41,-3.21 -0.04,-2.55 0.96,-1.75 0,0 3.63,0.02 0.71,-0.38 0.53,0.01 1.06,0.24 0.31,0.51 2.03,1.41 2.68,0.03 2.34,-0.58 5.29,1.68 4.26,0.36 1.02,0.63 0.17,0.41 1.57,1.18 3.77,0.42 4.25,-0.13 1.33,1.9 0.18,-0.5 0.74,-0.38 0.92,-0.02 0.87,-0.86 -0.85,-2.99 0.69,-1.58 0.72,-0.78 2,-1.14 3.57,0.4 1.87,-0.97 0.73,-0.87 0.59,-1.48 1.53,-0.65 1.11,-0.14 1.42,0.76 0.81,0.03 2.33,-0.17 2.84,-0.73 0.75,0.01 1.04,0.4 3.12,2.6 1.23,0.62 1.44,0.16 3.35,-2.13 1.35,-1.43 1.56,-0.57 0.12,0.39 0.76,0.07 1.74,-0.23 0.33,-0.44 5.24,0.03 0,0 -0.39,1.32 0.51,1.65 -0.07,0.39 -1.5,1.14 -0.98,-0.48 -0.82,-2.53 -0.02,1.12 0.59,2.72 1.71,1.66 0.56,0.95 -1.01,2.29 -0.16,2.32 0.1,0.43 0.76,0.73 0.26,5.86 0.31,0.55 0.43,0.2 0.77,-0.51 0.35,0.72 0.1,0.87 -0.47,0.06 -0.43,-0.28 -1.19,0.63 -0.34,3.84 0.57,2.59 -0.57,0.75 0.31,1.93 0.91,1.88 -0.86,2.34 -0.52,4.01 -1.71,4.68 -0.34,-0.1 -0.36,-0.76 0.21,-0.97 -0.92,-1.18 -0.26,0.33 0.18,2.43 1.16,0.83 -0.92,1.66 -1.64,0.65 -4.13,3.04 -2.8,2.56 -3.75,4.44 -1.04,1.88 z m 17.88,-26.55 -0.15,-0.47 0.25,-1.75 0.76,-2.4 -0.4,-1.18 0.16,-1.02 1.4,-0.76 0.22,0.06 0.66,0.94 -0.54,2.56 -0.82,0.86 -0.59,1.22 0.2,1.17 -1.15,0.77 z m -0.45,-24.37 -1.87,-2.02 2.55,-2.44 0.25,0.04 0.65,1.05 -0.86,1.32 -0.72,2.05 z"],["SP","São Paulo","m 404.84257,488.18114 -0.16,-1.33 -1.42,-0.57 -0.73,-3.3 0.4,-1.95 -2.14,-0.58 -0.76,0.17 -1.1,2.77 -0.66,0.85 -1.06,-0.53 -0.35,-0.78 0.69,-3.3 0.89,-0.66 0.14,-0.4 -1.61,-1.27 -1.59,-0.13 -1.58,0.19 -0.5,-0.38 -3.41,0.53 -2.38,0.12 -1.01,-0.21 -0.6,-0.39 -0.33,-2.04 1.28,-2.12 0.25,-1.05 -0.25,-0.44 -0.6,-0.3 -0.92,-1.97 0.06,-0.89 -0.5,-0.68 -0.67,-0.29 -1.21,-1.14 -1.49,-3.01 0.36,-0.55 0.08,-1.76 -1.3,-1.52 -0.38,-1.84 0.17,-0.81 0.39,-0.58 -0.02,-2.74 -0.89,-1.76 -3.59,-2.83 -1.13,-1.55 -2.97,0.86 -5.31,-0.13 -0.66,-0.54 -1.65,-0.14 -0.42,0.34 -1.72,-0.07 -0.72,-1.32 -0.63,-0.51 -3.51,-0.8 -1.75,-0.84 -0.78,-1 -2.58,0.01 -1.07,0.54 -1.32,-0.13 -2.64,-1.09 -2.53,-0.46 -1.48,-0.79 -1.17,-0.29 -0.73,0.37 -0.34,0.6 -1.21,0.62 -3.28,-0.29 -4.01,0.11 -3.83,-0.65 -3.25,2.29 0,0 0.84,-1.08 0.73,-1.54 1.26,-1.14 7.56,-4.54 1.95,-1.87 1.26,-2.43 1.73,-1.69 0.4,-1.21 1.44,-1.03 0.28,-1.22 -0.35,-0.84 2,-2.26 1.21,-2.34 0.07,-0.94 -0.31,-1.93 0.23,-0.39 0.96,-0.52 2.6,-3.64 0.16,-2.93 0.62,-1.68 1.01,-0.3 0.73,-0.64 1.99,-2.68 1.22,-1.02 0.47,-0.23 1.31,-0.04 1.5,-0.78 0.28,-0.4 0.4,-2.46 0,0 1.22,-1.13 2.15,-1.11 1.92,-0.37 1.43,-1.69 1.5,-0.61 0.75,0.14 1.73,1.55 2.55,0.08 4.29,0.96 1.67,-0.36 1.62,0.22 2,-0.59 2.18,1.42 1.67,0.79 -0.13,0.92 0.33,1.42 1.21,2.09 0.63,0.03 0.54,-0.32 0.67,-0.94 0.41,-1.13 0.26,-0.19 0.55,0.05 0.36,0.39 0.25,0.96 0.01,2.78 1.2,0.53 0.41,-0.45 -0.27,-2.54 0.49,-1.19 0.45,-0.48 8.18,-0.67 1.01,-1.25 1.5,1.46 1.12,0.43 2.78,-0.69 0.44,-0.99 -0.2,-0.46 0.31,-0.61 2.38,-0.11 1.66,0.78 0.85,-0.64 1.31,-0.29 3.26,3.35 0.2,1.04 -0.57,1.01 -0.29,2.37 0.58,0.61 1.89,1.21 0.4,1.55 -0.06,0.56 -1.52,2.03 -0.18,1.94 0.79,0.74 0.31,0.61 0.37,2.21 1.3,1.8 0.83,1.99 -0.03,0.85 1.61,-0.05 0.78,-0.31 0.28,-0.36 1,-0.05 3.7,1.32 0.23,0.37 -0.05,1.27 -0.7,2.18 -1.86,2.72 0.26,2.94 -0.19,3.45 -0.53,1.56 0.72,1.6 1.78,1.24 1.81,0.83 0.51,1.72 -1.21,0.7 2.02,3.31 1.13,0.25 2.01,-0.24 0.18,0.53 3.62,-1 0.56,0.42 1.31,-0.32 0.75,-0.98 0.05,-0.84 -0.24,-0.24 0.17,-2.3 1.19,-0.33 0.09,0.35 -0.35,0.49 0.01,0.48 2.34,0.08 2.39,-0.25 1.79,-0.67 1.23,-1.24 1.93,-1.02 2.21,-0.22 1.24,-0.73 0,0 1.27,0.54 0.56,1.17 1.23,1.59 1.77,0.39 3.15,-0.53 1.7,0.01 0.75,1.64 -1.65,2.15 -1.5,0.71 -2.77,0.36 -0.5,-0.15 -2.35,1.01 -1.09,1.15 -1.09,3.5 0.05,0.41 1.63,1.73 0.48,0.26 0,0 -0.06,0.2 -1.69,0.42 -1.06,-0.82 -1.48,1.11 -0.43,0.65 0.27,0.22 -0.76,0.64 -3.22,1.55 -2.25,0.7 -0.28,0.44 0.04,0.96 0.5,1.55 -0.32,0.42 -1.4,0.26 -0.7,-0.64 -1.34,-0.29 -3.12,-0.5 -0.86,0.15 -1.32,0.34 -1.73,0.82 -0.5,0.51 -1.21,2.15 -1.31,0.57 -0.5,-0.12 0.58,-0.47 -0.48,-1.22 -1.17,-0.85 -0.83,1.23 0.26,0.75 -0.3,0.61 -7.62,4.24 -0.95,0.82 -0.31,1.16 -3.27,3 -3.25,1.95 -1.92,0.53 -4.5,3.21 -2.33,1.96 -0.67,0.08 -0.44,0.62 0.9,0.43 0.66,0.06 0.93,-0.36 0,0.76 -0.62,1.31 -1.32,0.85 -1.06,1.48 z m 44.31,-23.01 -1.54,-0.65 -1.16,0.18 -0.49,-0.38 0.1,-0.78 0.95,-0.65 1.09,-1.85 0.72,0.25 0.66,0.65 0.13,2.91 -0.46,0.32 z"],["SE","Sergipe","m 570.20257,261.95114 -2.9,0.89 -1.55,-0.64 -0.54,-0.34 -0.48,-0.72 -1.92,-0.92 -0.6,-0.52 -0.12,-0.41 0.34,-0.39 0.13,-1.42 -0.15,-0.39 -1.43,-1.51 -0.52,-1.49 -1.09,-0.67 -0.96,-1.6 -0.02,-0.77 0.59,-1.58 0.32,-0.3 1.7,0.01 1.13,0.75 2.55,-0.99 0.69,-0.55 0.3,-0.58 -0.76,-2.75 0.08,-0.88 0.66,-1.62 0.08,-3.11 -0.75,-1.15 -1.99,-1.95 -1.27,-2.5 -0.22,-2.14 0.67,-1.15 0,0 6.46,2.98 3.68,0.95 5.42,3.07 1.3,2.45 1.76,1.45 1.66,0.79 0.46,0.03 3.59,2.23 0.6,1.31 0,0 -2.38,0.76 -4.57,2.94 -0.97,0.89 -1.55,2.21 -0.32,-0.02 0.11,-1.1 -1.05,-1.82 -0.99,0.16 0.34,1.16 1.24,0 0.23,0.24 -0.52,1.97 -1.27,2.09 -0.53,-0.35 -0.37,-0.67 -0.99,-0.16 0.2,0.68 1.13,0.62 -0.26,1.77 -0.86,1.15 -0.93,2.03 -0.78,0.15 -0.3,-0.46 0.48,-1.4 0.41,-0.13 0.31,-0.43 0.37,-1.04 -0.81,-0.37 0.1,0.68 -0.45,1.13 -0.48,0.5 -0.26,1.09 0.28,0.72 -0.26,0.52 z"],["TO","Tocantins","m 433.61257,282.08114 -5.36,1.42 -1.74,1.34 -2.56,1.1 -1.55,0 -4.53,1 -2.52,2.08 -1.78,0.9 -0.46,-0.24 -1.51,-2.62 -0.55,-0.03 -0.51,3.3 -0.69,0.08 -3.35,-0.68 -3.13,-1.47 0.56,-1.56 -0.22,-0.74 -4.53,0.53 -2.76,-0.34 -0.56,0.54 -0.3,1 -0.75,0.75 -1.14,-0.05 -0.61,-3.1 -1.11,-3.71 -1.04,-1.88 -1.15,-1.31 -1.18,0.97 -1.47,2.39 -1.63,5.94 -0.63,0.23 -4.07,-1.43 -3.09,-1.71 -3.93,-0.4 -2.2,-1.03 -2.4,-0.4 0.52,-2.34 1.22,-1.88 0.03,-1.71 -0.56,0.3 -1.81,2.09 -0.66,1.23 -0.2,1.88 -0.34,0.45 0,0 -0.8,-0.02 -0.96,-0.51 -0.98,-3.34 0.74,-2.76 -0.44,-3.05 -0.52,-0.58 -0.01,-1.57 0.47,-3.31 -1.1,-2.25 0.05,-0.5 0.82,-0.89 0.16,-0.87 -1.39,-1.34 -0.06,-0.86 1.88,-5.99 0.04,-2.95 0.54,-2.97 1.94,-5.29 0.37,-0.27 0.43,-0.85 0.44,-3.14 1.1,-1.25 0.56,-1.89 0.65,-1.02 0,0 1.62,-3.69 1.13,-4.45 1.15,-1.58 1.19,-1.1 1.21,-1.68 1.03,-1.92 1.37,-0.92 1.05,-0.16 0.73,-0.85 0.94,-1.54 0.18,-0.99 1.7,-3.24 1.09,-0.8 1.76,-5.15 0.66,-4.04 -0.15,-0.3 -0.74,-0.32 -1.67,-1.74 -0.6,-0.95 -0.16,-0.88 0.14,-0.57 1.41,-1.69 1.29,-2.1 -0.06,-2.67 -0.43,-2.18 0.19,-0.35 2.47,-1.78 3.41,-1.14 2.5,-1.21 0.24,-0.5 -0.15,-1.51 0.86,-1.27 1.51,-1.34 1.29,-0.15 0.19,-1.34 -0.29,-1.2 0.25,-0.46 1.46,-0.46 0.64,-0.48 0.93,-2.75 -1.02,-1.34 -0.09,-1.4 0.29,-0.28 0.97,-0.08 0.72,-0.37 0.37,-0.66 0.03,-0.64 -1.26,-1.17 -0.87,-0.14 -0.39,-0.31 -1.02,-1.66 -1.29,-0.12 -1.87,0.25 -2.29,-0.81 0,0 0.53,-0.64 2.62,-1.85 1.96,-0.53 0.87,0.05 2.78,1.52 1.4,0.08 0.95,-0.52 1.74,0.29 0.59,0.69 0.08,1.03 0.28,0.32 1.22,0.03 3.4,1.43 0.84,1.03 0.47,3.5 0.64,1.5 -0.21,3.72 0.23,1.08 0.67,1.13 -0.01,0.44 -1.77,6.15 -0.31,2.37 0.28,1 -0.25,1.59 -1.75,2.04 -1.76,0.67 -0.18,0.71 1.94,1.32 0.42,-0.27 1.37,0.24 0.25,0.35 0.11,0.88 -0.62,1.19 0.85,1.44 0.88,-0.07 3,4.16 0.91,0.85 2.28,3.02 2.14,-1.34 4.27,-0.94 1.8,1.22 0.08,1.75 -0.64,3.25 0.39,1.35 -3.39,0.35 -1.34,0.54 -0.57,0.55 -0.68,1.43 -0.73,2.68 0.37,1.3 -2.63,2.55 -0.26,0.7 0.2,0.42 2.08,0.29 0.94,0.69 0.74,1.59 0.06,1.66 0.62,1.04 3.88,1.95 0.09,0.53 -1.64,1.81 0.13,1.65 2.14,1.62 0.99,2.87 1.34,2 0.71,0.18 1.78,-0.21 1,0.3 0.82,0.44 0.61,0.82 1.28,0.66 0,0 2.94,0.21 0,0 -0.69,0.65 -0.22,0.98 -0.56,0.47 -3.82,2.02 -3.21,2.62 -0.19,0.37 1.29,1.8 -0.36,0.39 -1.01,0.27 -0.9,0.61 -1.52,3.49 -1.01,0.72 -0.5,1.16 0.23,0.92 1.86,1.95 3.59,0.67 1.87,0.99 0.05,0.76 -0.56,0.45 -2.04,0.81 -0.43,0.96 0.09,0.5 0.35,0.33 1.03,-0.18 0.92,0.29 0.58,0.51 0.29,0.64 -0.96,0.71 -1.15,0.42 -1.95,1.67 -0.19,0.85 -0.05,2.92 0.35,1.25 0.94,0.66 1.05,0.24 0.41,0.25 0.17,0.42 0.05,1.06 -1.36,2.38 z"]]};
+// posição dos rótulos no mapa (x, y, tamanho da letra; e, para estados pequenos, o ponto de onde sai a linha)
+const MAP_LABELS = {AC:[57,226,23],AM:[140,145,30],RR:[190,50,23],AP:[338,58,22],PA:[330,140,30],MA:[445,165,23],PI:[478,190,21],CE:[541,155,20],
+  TO:[400,222,22],BA:[492,285,28],MT:[280,278,28],RO:[165,248,22],GO:[366,358,21],DF:[410,316,15],MS:[302,408,23],MG:[440,372,25],SP:[392,432,24],
+  PR:[354,474,21],SC:[358,534,19],RS:[315,576,25],
+  RN:[626,164,21,580,172],PB:[626,190,21,590,192],PE:[626,216,21,575,212],AL:[626,242,21,584,233],SE:[626,268,21,572,245],
+  ES:[626,390,21,520,392],RJ:[626,434,21,492,430]};
+const TILES = [['RR',0,2],['AP',0,4],['AM',1,1],['PA',1,3],['MA',1,4],['CE',1,5],['RN',1,6],['AC',2,0],['RO',2,1],['MT',2,2],['TO',2,3],['PI',2,4],['PE',2,5],['PB',2,6],['MS',3,1],['GO',3,2],['DF',3,3],['BA',3,4],['SE',3,5],['AL',3,6],['PR',4,2],['SP',4,3],['MG',4,4],['ES',4,5],['SC',5,2],['RJ',5,4],['RS',6,2]];
+const FECH = ['Confirmado','Provável'];
+const PILL = {'Confirmado':'p-conf','Provável':'p-prov','Em aberto':'p-aberto','Não fechou':'p-nao','Duplicado':'p-dup','Fechado antes do período':'p-antes','Duvidoso':'p-duv'};
+
+let D = null, DALL = null, period = 30, db = null, decisoes = {};
+try { const p = localStorage.getItem('fv-period'); if (p !== null) period = +p; } catch (e) {}
+/* aba (produto): Grupo Versão ou Versão Experience — mesmo painel, dados filtrados pela linha */
+const GV = 'Grupo Versão', VE = 'Versão Experience';
+let linha = GV;
+try { const l = localStorage.getItem('fv-linha'); if (l === VE) linha = VE; } catch (e) {}
+if (location.hash === '#ve') linha = VE; else if (location.hash === '#gv') linha = GV;
+const isVE = () => linha === VE;
+
+function inPeriod(dateStr){
+  if (!dateStr) return false;
+  const d = day(dateStr);
+  if (period === 0) return d >= '2026-07-16';
+  const end = new Date(D.ate + 'T00:00:00'); const start = new Date(end); start.setDate(start.getDate() - period + 1);
+  return d >= start.toISOString().slice(0,10) && d <= D.ate;
+}
+/* período anterior de mesmo tamanho (ontem → anteontem; 7 dias → os 7 dias antes; ...). Desde 16/07 não tem anterior. */
+function prevRange(){
+  if (period === 0) return null;
+  const end = new Date(D.ate + 'T00:00:00');
+  const pEnd = new Date(end); pEnd.setDate(pEnd.getDate() - period);
+  const pStart = new Date(pEnd); pStart.setDate(pStart.getDate() - period + 1);
+  const a = pStart.toISOString().slice(0,10), b = pEnd.toISOString().slice(0,10);
+  return { a, b, incompleto: a < '2026-07-16' };
+}
+function inPrev(dateStr){
+  const r = prevRange(); if (!r || !dateStr) return false;
+  const d = day(dateStr); return d >= r.a && d <= r.b && d >= '2026-07-16';
+}
+const PREV_NOME = {1:'anteontem', 7:'os 7 dias anteriores', 30:'os 30 dias anteriores', 90:'o trimestre anterior (90 dias)'};
+function cmpHtml(atual, anterior){
+  const r = prevRange(); if (!r) return '';
+  const nome = PREV_NOME[period] || 'o período anterior';
+  if (r.b < '2026-07-16') return `<div class="cmp"><span class="eq">sem comparação: ${nome} é antes de 16/07, início dos dados</span></div>`;
+  const aviso = r.incompleto ? ' · período anterior começa antes de 16/07 (dados incompletos)' : '';
+  if (anterior === 0 && atual === 0) return `<div class="cmp"><span class="eq">= igual a ${nome} (0)</span>${aviso}</div>`;
+  if (anterior === 0) return `<div class="cmp"><span class="up"><b>▲ novo</b></span> · ${nome}: 0${aviso}</div>`;
+  const v = (atual - anterior) / anterior * 100;
+  const cls = v > 0 ? 'up' : v < 0 ? 'down' : 'eq';
+  const seta = v > 0 ? '▲' : v < 0 ? '▼' : '=';
+  const txt = v === 0 ? 'igual' : `${Math.abs(v).toLocaleString('pt-BR',{maximumFractionDigits:0})}% ${v > 0 ? 'a mais' : 'a menos'}`;
+  return `<div class="cmp"><span class="${cls}"><b>${seta} ${txt}</b></span> que ${nome} (${anterior})${aviso}</div>`;
+}
+function periodLabel(){
+  if (period === 0) return 'de 16/07 até ' + fmtD(D.ate);
+  if (period === 1) return 'em ' + fmtD(D.ate);
+  const end = new Date(D.ate + 'T00:00:00'); const start = new Date(end); start.setDate(start.getDate() - period + 1);
+  return `de ${fmtD(start.toISOString())} a ${fmtD(D.ate)}`;
+}
+const daysSince = s => Math.max(0, Math.round((new Date(D.ate + 'T23:59:00') - new Date(s)) / 864e5));
+/* fechado fora do log (agenda oficial, sem data de fechamento): não entra em fechados do período, histórico, funil nem conversão */
+const closeDate = n => n.fora_log ? '' : (n.dt_fechamento || n.ultima_proposta || n.primeira_proposta);
+const mean = a => a.length ? a.reduce((x,y)=>x+y,0)/a.length : null;
+const median = a => { if (!a.length) return null; const s = [...a].sort((x,y)=>x-y); const m = s.length >> 1; return s.length % 2 ? s[m] : (s[m-1]+s[m])/2; };
+
+function compute(){
+  const gv = D.negs.filter(n => n.linha === linha);
+  const propostas = gv.filter(n => n.n_propostas > 0 && inPeriod(n.primeira_proposta) && n.status !== 'Duplicado');
+  const fechados = gv.filter(n => FECH.includes(n.status) && inPeriod(closeDate(n)));
+  const conf = fechados.filter(n => n.status === 'Confirmado');
+  const contatos = D.contatos.filter(c => inPeriod(c[0]));
+  const respostas = D.resp.filter(r => inPeriod(r[0]));
+  const coorte = propostas.filter(n => FECH.includes(n.status) && !n.fora_log);
+  const prev = prevRange() ? {
+    propostas: gv.filter(n => n.n_propostas > 0 && inPrev(n.primeira_proposta) && n.status !== 'Duplicado').length,
+    fechados: gv.filter(n => FECH.includes(n.status) && inPrev(closeDate(n))).length,
+    contatos: D.contatos.filter(c => inPrev(c[0])).length,
+  } : null;
+  return { gv, propostas, fechados, conf, contatos, respostas, coorte, prev };
+}
+
+function renderKpis(c){
+  const valorFech = c.fechados.reduce((s,n)=>s+(n.valor_final||0),0);
+  const conv = c.propostas.length ? c.coorte.length / c.propostas.length : null;
+  const et = c.propostas.filter(n => n.h_resposta != null);
+  const avg = (a,k) => a.length ? a.reduce((s,n)=>s+n[k],0)/a.length : null;
+  const tickets = c.fechados.map(n=>n.valor_final).filter(Boolean);
+  const K = [
+    ['Contatos novos', c.contatos.length, 'pessoas que escreveram pela 1ª vez (todas as linhas)'],
+    ['Propostas enviadas', c.propostas.length, fmtK(c.propostas.reduce((s,n)=>s+(n.valor_final||0),0)) + ' em valor · Grupo Versão'],
+    ['Shows fechados no período', c.fechados.length, `fechados entre as datas, de propostas de qualquer época · ${c.conf.length} com contrato assinado, ${c.fechados.length - c.conf.length} prováveis`, true],
+    ['Valor fechado', fmtK(valorFech), tickets.length ? 'ticket médio ' + fmtR(valorFech / tickets.length) : 'sem valor no período'],
+    ['Conversão', conv == null ? '—' : (conv*100).toLocaleString('pt-BR',{maximumFractionDigits:1}) + '%', `${c.coorte.length} das ${c.propostas.length} propostas do período já fecharam`],
+    ['Resposta a qualquer mensagem', fmtM(mean(c.respostas.map(r=>r[1]))), `média em horário útil · corrido ${fmtM(mean(c.respostas.map(r=>r[2])))} · ${c.respostas.length} esperas, todas as linhas`],
+    ['1ª resposta', fmtH(avg(et,'h_resposta')), `média em horário útil · corrido ${fmtH(mean(et.map(n=>(n.h_corrido||[])[0]).filter(v=>v!=null)))} · mediana ${fmtH(median(et.map(n=>n.h_resposta)))}`],
+    ['Elaborar orçamento', fmtH(avg(et,'h_orcamento')), `média em horário útil · corrido ${fmtH(mean(et.map(n=>(n.h_corrido||[])[2]).filter(v=>v!=null)))} · mediana ${fmtH(median(et.map(n=>n.h_orcamento)))}`],
+  ];
+  const tile = ([l,v,d,hl,cmp]) => `<div class="kpi${hl?' hl':''}"><div class="eyebrow">${l}</div><div class="v">${v}</div><div class="d">${d}</div>${cmp||''}</div>`;
+  if (c.prev){
+    K[0][4] = cmpHtml(c.contatos.length, c.prev.contatos);
+    K[1][4] = cmpHtml(c.propostas.length, c.prev.propostas);
+    K[2][4] = cmpHtml(c.fechados.length, c.prev.fechados);
+  }
+  if (isVE()){
+    // Versão Experience: sem contatos e sem tempos de resposta (o contato só vira VE quando recebe a proposta); fica só o tempo de orçamento
+    const eo = c.propostas.filter(n => n.h_orcamento != null);
+    K[1][2] = K[1][2].replace('Grupo Versão', 'Versão Experience');
+    K[2][2] = `fechados entre as datas, de propostas de qualquer época · sempre confirmados manualmente`;
+    $('#kpis').innerHTML = [K[1], K[2], K[3], K[4], ['Elaborar orçamento', fmtH(avg(eo,'h_orcamento')), `dos dados do evento até a proposta · média em horário útil · corrido ${fmtH(mean(eo.map(n=>(n.h_corrido||[])[2]).filter(v=>v!=null)))} · mediana ${fmtH(median(eo.map(n=>n.h_orcamento)))}`]].map(tile).join('');
+    $('#kpis2').innerHTML = ''; $('#kpis2').hidden = true;
+    return;
+  }
+  $('#kpis2').hidden = false;
+  $('#kpis').innerHTML = K.slice(0,5).map(tile).join('');
+  $('#kpis2').innerHTML = K.slice(5).map(tile).join('');
+}
+
+function renderFunnel(c){
+  const steps = (isVE() ? [] : [['Contatos', c.contatos.length]]).concat([['Propostas', c.propostas.length], ['Dessas, fecharam', c.coorte.length]]);
+  const max = Math.max(1, ...steps.map(s=>s[1]));
+  const ult = steps.length - 1;
+  $('#funnel').innerHTML = steps.map(([l,n],i) => `<div class="fstep${i===ult?' last':''}"><div class="lab">${l}</div><div class="bar"><i style="width:${(n/max*100).toFixed(1)}%"></i></div><div class="n">${n}</div></div>` +
+    (i < ult && steps[i][1] ? `<div class="fconv">${((steps[i+1][1]/steps[i][1])*100).toLocaleString('pt-BR',{maximumFractionDigits:1})}% seguem para a próxima etapa</div>` : '')).join('');
+  const st = {}; c.propostas.forEach(n => st[n.status] = (st[n.status]||0)+1);
+  const order = [['Confirmado','var(--ok)'],['Provável','var(--teal)'],['Em aberto','var(--ink-3)'],['Não fechou','var(--bad)'],['Duvidoso','var(--warn)']];
+  const tot = c.propostas.length || 1;
+  $('#strip').innerHTML = order.filter(([s])=>st[s]).map(([s,col]) => `<i title="${s}: ${st[s]}" style="flex:${st[s]/tot};background:${col}"></i>`).join('');
+  $('#legend').innerHTML = order.filter(([s])=>st[s]).map(([s,col]) => `<span style="--c:${col}">${s} <b class="num">${st[s]}</b></span>`).join('') || '<span class="muted">Sem propostas no período</span>';
+}
+
+const fmtH = h => h == null ? '—' : h < 1 ? Math.round(h*60) + ' min' : h.toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' h';
+const fmtM = m => m == null ? '—' : m < 60 ? Math.round(m) + ' min' : (m/60).toLocaleString('pt-BR',{maximumFractionDigits:1}) + ' h';
+let rGroup = 'dia';
+const ETS = [['h_resposta','1 · Resposta','var(--teal)'],['h_informacoes','2 · Informações','var(--e2)'],['h_orcamento','3 · Orçamento','var(--brass)']];
+const RFOOT_VE = 'Cada ponto é a média do tempo para elaborar o orçamento: da última mensagem do cliente com dados do evento (tipo, data, local ou público) até o envio da proposta, em horas úteis (seg–sex, 9h–21h, sem feriados). Por dia, conta a data da 1ª proposta; por hora do dia, a hora em que o cliente escreveu pela primeira vez. No Versão Experience não medimos 1ª resposta nem informações: o contato só é reconhecido como VE quando recebe a proposta. Clientes recorrentes ficam fora.';
+let RFOOT_GV = null;
+function renderResp(c){
+  const ve = isVE();
+  const ETSx = ve ? [ETS[2]] : ETS;
+  const ps = c.propostas.filter(n => (ve ? n.h_orcamento : n.h_resposta) != null);
+  const pct = (k,x) => ps.length ? Math.round(ps.filter(n=>n[k]<=x).length/ps.length*100) + '%' : '—';
+  const conv = mean(c.respostas.map(r=>r[1]));
+  if (RFOOT_GV === null) RFOOT_GV = $('#rfoot').textContent;
+  $('#rtitulo').textContent = ve ? 'Tempo para elaborar o orçamento' : 'Tempo de resposta por etapa';
+  $('#rsubt').textContent = ve ? 'propostas do Versão Experience · média em horas úteis' : 'propostas do Grupo Versão · média acumulada em horas úteis';
+  $('#rfoot').textContent = ve ? RFOOT_VE : RFOOT_GV;
+  const stats = ve ? [[fmtH(mean(ps.map(n=>n.h_orcamento))),'média para elaborar o orçamento'],[pct('h_orcamento',1),'orçamento em até 1 h após os dados'],[pct('h_orcamento',3),'orçamento em até 3 h após os dados'],[ps.filter(n=>n.h_orcamento>12).length + ' de ' + ps.length,'passaram de 12 h úteis (1 dia útil)']]
+    : [[pct('h_resposta',1),'1ª resposta em até 1 h'],[pct('h_resposta',3),'1ª resposta em até 3 h'],[pct('h_orcamento',1),'orçamento em até 1 h após os dados'],[fmtM(conv),'resposta média a qualquer mensagem (horário útil)']];
+  $('#rstats').innerHTML = stats.map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  document.querySelectorAll('.rtoggle button').forEach(b=>b.setAttribute('aria-pressed', String(b.dataset.g===rGroup)));
+  const groups = {};
+  ps.forEach(n => { const k = rGroup === 'dia' ? day(n.primeira_proposta) : (n.primeiro_contato||'').slice(11,13); if (k) (groups[k] ||= []).push(n); });
+  let keys = Object.keys(groups).sort();
+  if (rGroup === 'hora') keys = Array.from({length:24},(_,h)=>String(h).padStart(2,'0'));
+  const pts = keys.map(k => { const g = groups[k] || []; const e = ETSx.map(([f]) => g.length ? mean(g.map(n=>n[f])) : null);
+    let acc = 0; return {k, n: g.length, e, v: g.length ? e.map(x => (acc += x)) : e.map(() => null)}; });
+  const svg = $('#rchart'); const tip = $('#rtip'); tip.hidden = true;
+  if (pts.filter(p=>p.n).length < 2){ svg.innerHTML = `<text x="10" y="90">Poucos dados no período para desenhar o gráfico.</text>`; return; }
+  const W=520,H=190,L=40,R=24,T=14,B=28;
+  const m = Math.max(1, ...pts.flatMap(p=>p.v.filter(v=>v!=null)));
+  const st = m <= 6 ? 1 : m <= 24 ? 4 : m <= 72 ? 12 : 24; const ymax = Math.ceil(m/st)*st;
+  const n = pts.length, x = i => L + (n===1 ? 0 : i*(W-L-R)/(n-1)), y = v => T + (1 - v/ymax)*(H-T-B);
+  let g = [0, ymax/2, ymax].map(t => `<line x1="${L}" x2="${W-R}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)" stroke-width="1"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${fmtH(t)}</text>`).join('');
+  // faixas preenchidas entre as linhas acumuladas
+  const band = (lo, hi, col) => { let top='', bot=[]; let seg=[]; const flush=()=>{ if (seg.length>1){ g += `<path d="M${seg.map(q=>`${x(q[0]).toFixed(1)},${y(q[2]).toFixed(1)}`).join('L')}L${seg.slice().reverse().map(q=>`${x(q[0]).toFixed(1)},${y(q[1]).toFixed(1)}`).join('L')}Z" fill="${col}" opacity=".16"/>`; } seg=[]; };
+    pts.forEach((p,i)=>{ if (p.n){ seg.push([i, lo==null?0:p.v[lo], p.v[hi]]); } else flush(); }); flush(); };
+  if (ve) band(null,0,'var(--brass)'); else { band(null,0,'var(--teal)'); band(0,1,'var(--e2)'); band(1,2,'var(--brass)'); }
+  ETSx.forEach(([f,l,col],j) => {
+    let d = '', pen = false;
+    pts.forEach((p,i) => { const v = p.v[j]; if (v == null){ pen = false; return; } d += `${pen?'L':'M'}${x(i).toFixed(1)},${y(v).toFixed(1)}`; pen = true; });
+    g += `<path d="${d}" fill="none" stroke="${col}" stroke-width="2" stroke-linejoin="round"/>`;
+    const li = pts.map((p,i)=>[p.v[j],i]).filter(q=>q[0]!=null).pop();
+    if (li) g += `<circle cx="${x(li[1])}" cy="${y(li[0])}" r="3.5" fill="${col}"/>`;
+  });
+  const step = Math.max(1, Math.ceil(n/(rGroup==='dia'?6:8)));
+  pts.forEach((p,i)=>{ if (i%step===0 || i===n-1) g += `<text x="${x(i)}" y="${H-8}" text-anchor="middle">${rGroup==='dia' ? fmtD(p.k).slice(0,5) : p.k+'h'}</text>`; });
+  g += `<line id="rcursor" x1="0" x2="0" y1="${T}" y2="${H-B}" stroke="var(--ink-3)" stroke-dasharray="3 3" visibility="hidden"/>`;
+  const cw = (W-L-R)/Math.max(1,n-1);
+  pts.forEach((p,i)=>{ g += `<rect class="hit" data-i="${i}" x="${(x(i)-cw/2).toFixed(1)}" y="${T}" width="${cw.toFixed(1)}" height="${H-T-B}"/>`; });
+  svg.innerHTML = g;
+  const show = el => {
+    const p = pts[+el.dataset.i]; const r = el.getBoundingClientRect(); const box = svg.parentNode.getBoundingClientRect();
+    const cx = x(+el.dataset.i); const cur = svg.querySelector('#rcursor'); cur.setAttribute('x1',cx); cur.setAttribute('x2',cx); cur.setAttribute('visibility','visible');
+    const label = rGroup==='dia' ? fmtD(p.k) : `${p.k}h–${String((+p.k+1)%24).padStart(2,'0')}h`;
+    tip.innerHTML = !p.n ? `<b>${label}</b><br>sem propostas` : `<b>${label}</b> · ${p.n} ${p.n===1?'proposta':'propostas'} · médias<br>` + (ve ? `Orçamento: <b>${fmtH(p.e[0])}</b>` : ETS.map(([,l],j)=>`${l}: ${fmtH(p.e[j])}`).join('<br>') + `<br><b>Total: ${fmtH(p.v[2])}</b>`);
+    const left = Math.min(Math.max(r.left - box.left + r.width/2, 90), box.width - 90);
+    tip.style.left = left + 'px'; tip.style.top = (r.top - box.top + 12) + 'px'; tip.hidden = false;
+  };
+  svg.querySelectorAll('.hit').forEach(el => { el.addEventListener('mouseenter', () => show(el)); el.addEventListener('click', () => show(el)); });
+  svg.onmouseleave = () => { tip.hidden = true; const cur = svg.querySelector('#rcursor'); if (cur) cur.setAttribute('visibility','hidden'); };
+}
+function renderEtapas(c){
+  const ps = c.propostas.filter(n => n.h_resposta != null);
+  const keys = [['h_resposta','1 · Resposta','da 1ª mensagem do cliente à 1ª resposta','e1','var(--teal)'],['h_informacoes','2 · Informações','da 1ª resposta a ter os dados do evento','e2','var(--e2)'],['h_orcamento','3 · Orçamento','dos dados completos ao envio da proposta','e3','var(--brass)']];
+  const avg = k => ps.length ? ps.reduce((s,n)=>s+n[k],0)/ps.length : null;
+  const tot = median(ps.map(n=>n.h_resposta+n.h_informacoes+n.h_orcamento));
+  $('#etapas').innerHTML = keys.map(([k,l,d,cls]) => `<div class="etapa ${cls}"><div class="n">${l}</div><div class="v">${fmtH(avg(k))}</div><div class="d">${d} · média em horário útil · corrido ${fmtH(mean(ps.map(n=>(n.h_corrido||[])[keys.findIndex(q=>q[0]===k)]).filter(v=>v!=null)))} · mediana ${fmtH(median(ps.map(n=>n[k])))} · ${ps.filter(n=>n[k]>12).length} passaram de 12 h úteis (1 dia útil)</div></div>`).join('') +
+    `<div class="etapa"><div class="n">Total</div><div class="v">${fmtH(keys.reduce((s,[k])=>s+(avg(k)||0),0))}</div><div class="d">1º contato → proposta · média (soma das 3 etapas) · ${ps.length} propostas · mediana ${fmtH(tot)} · ${c.propostas.filter(n=>n.cliente_recorrente).length} de clientes recorrentes ficaram fora</div></div>`;
+  const sum = keys.reduce((s,[k])=>s+(avg(k)||0),0) || 1;
+  $('#ebar').innerHTML = keys.map(([k,l,,,col]) => `<i title="${l}: média ${fmtH(avg(k))}" style="flex:${(avg(k)||0)/sum};background:${col}"></i>`).join('');
+}
+document.querySelector('.rtoggle').addEventListener('click', e => { const b = e.target.closest('button'); if (!b || !D) return; rGroup = b.dataset.g; renderResp(compute()); });
+
+function renderMap(c){
+  const cnt = {}, cid = {}, fonte = {};
+  c.propostas.forEach(n => {
+    fonte[n.local_fonte || 'sem informação'] = (fonte[n.local_fonte || 'sem informação']||0) + 1;
+    if (n.local_pais && n.local_pais !== 'Brasil') return;
+    if (n.local_uf) cnt[n.local_uf] = (cnt[n.local_uf]||0) + 1;
+    if (n.local_cidade) { const k = n.local_cidade + ' · ' + n.local_uf; cid[k] = (cid[k]||0) + 1; }
+  });
+  const max = Math.max(1, ...Object.values(cnt));
+  const lvl = v => !v ? 0 : Math.min(4, 1 + Math.floor(Math.log(v)/Math.log(max+1)*4));
+  const svg = $('#map'); svg.setAttribute('viewBox', '0 0 690 645');
+  svg.innerHTML = BR_MAP.s.map(([uf,nome,d]) => `<path d="${d}" data-uf="${uf}" style="fill:var(--heat-${lvl(cnt[uf])})"><title>${nome} (${uf}): ${cnt[uf]||0} propostas</title></path>`).join('');
+  // sigla + número em cada estado; estados pequenos do litoral recebem o rótulo ao lado, com uma linha
+  const add = [];
+  for (const [uf, [x, y, f, cx, cy]] of Object.entries(MAP_LABELS)) {
+    const n = cnt[uf] || 0, dark = lvl(n) >= 3 ? ' dark' : '';
+    if (cx != null) {
+      add.push(`<line x1="${cx}" y1="${cy}" x2="${x - 4}" y2="${y - 5}" class="lead"/>`);
+      add.push(`<text x="${x}" y="${y}" class="uf out" style="font-size:${f}px;text-anchor:start">${uf}${n ? ` <tspan class="n">${n}</tspan>` : ''}</text>`);
+    } else {
+      add.push(`<text x="${x}" y="${y}" class="uf${dark}" style="font-size:${f}px">${uf}</text>`);
+      if (n) add.push(`<text x="${x}" y="${y + f * 0.95}" class="n${dark}" style="font-size:${Math.round(f * 0.95)}px">${n}</text>`);
+    }
+  }
+  svg.insertAdjacentHTML('beforeend', add.join(''));
+  const nomes = Object.fromEntries(BR_MAP.s.map(([uf,nome]) => [uf,nome]));
+  svg.onmousemove = e => { const p = e.target.closest('path'); if (p) $('#maptip').textContent = `${nomes[p.dataset.uf]} (${p.dataset.uf}): ${cnt[p.dataset.uf]||0} ${cnt[p.dataset.uf]===1?'proposta':'propostas'}`; };
+  svg.onclick = svg.onmousemove;
+  svg.onmouseleave = () => { $('#maptip').innerHTML = `<span class="hlegend">menos <i style="background:var(--heat-1)"></i><i style="background:var(--heat-2)"></i><i style="background:var(--heat-3)"></i><i style="background:var(--heat-4)"></i> mais · passe o mouse num estado</span>`; };
+  svg.onmouseleave();
+  const top = Object.entries(cid).sort((a,b)=>b[1]-a[1]).slice(0,10);
+  $('#ddds').innerHTML = '<div class="eyebrow" style="border:0">Cidades com mais propostas</div>' +
+    (top.length ? top.map(([k,v])=>`<div><span>${esc(k)}</span><b class="num">${v}</b></div>`).join('') : '<div class="muted">Sem cidades identificadas no período</div>');
+  const ord = ['confirmação de evento','cabeçalho da proposta','conversa com o cliente','informado pelo Pedro','DDD do telefone','telefone do exterior (local do show não informado)','sem informação'];
+  $('#mapfonte').textContent = 'De onde veio o local: ' + ord.filter(k=>fonte[k]).map(k=>`${k} ${fonte[k]}`).join(' · ') + '. Na falta de cidade, o mapa usa o estado do DDD. Mapa base: MapSVG (CC BY 4.0).';
+  // shows fora do país (linha da aba)
+  const todas = c.gv.filter(n => n.n_propostas > 0 && n.status !== 'Duplicado' && inPeriod(n.primeira_proposta));
+  const fora = todas.filter(n => n.local_pais && n.local_pais !== 'Brasil');
+  const telExt = todas.filter(n => (n.local_fonte||'').startsWith('telefone do exterior'));
+  $('#exterior').innerHTML = `<div class="exhead"><div><div class="eyebrow">Shows fora do país</div><div class="exv num">${fora.length}</div></div>
+      <div class="muted">${todas.length ? ((fora.length/todas.length)*100).toLocaleString('pt-BR',{maximumFractionDigits:1}) + '% das ' + todas.length + ' cotações do período' : ''}${telExt.length ? ` · mais ${telExt.length} de telefone do exterior sem local informado` : ''}</div></div>` +
+    (fora.length || telExt.length ? `<div class="tbl-wrap"><table><thead><tr><th>País</th><th>Contato</th><th>Evento</th><th>Status</th></tr></thead><tbody>` +
+      fora.concat(telExt).map(n => `<tr><td>${esc(n.local_pais || 'não informado (tel. exterior)')}</td><td>${esc(n.nome||'(sem nome)')}</td><td>${esc(n.cabecalho)}</td><td>${pill(n.status)}</td></tr>`).join('') + '</tbody></table></div>' : '');
+}
+
+function renderRange(c){
+  const ps = c.propostas.filter(n=>n.valor_final), fs = c.fechados.filter(n=>n.valor_final);
+  const mx = a => a.reduce((m,n)=>!m||n.valor_final>m.valor_final?n:m,null), mn = a => a.reduce((m,n)=>!m||n.valor_final<m.valor_final?n:m,null);
+  const cell = (n,l) => `<div><span class="l">${l}</span><span class="v">${n?fmtR(n.valor_final):'—'}</span><span class="w" title="${n?esc((n.nome||'')+' · '+(n.cabecalho||'')):''}">${n?esc([n.nome||'(sem nome)', n.cabecalho].filter(Boolean).join(' · ')):''}</span></div>`;
+  $('#vrange').innerHTML = cell(mx(ps),'Maior proposta enviada') + cell(mn(ps),'Menor proposta enviada') + cell(mx(fs),'Maior show fechado') + cell(mn(fs),'Menor show fechado');
+}
+function renderValues(c){
+  renderRange(c);
+  const vals = c.propostas.map(n=>n.valor_final).filter(Boolean);
+  const bins = [[0,12000,'até 12k'],[12000,16000,'12–16k'],[16000,20000,'16–20k'],[20000,25000,'20–25k'],[25000,30000,'25–30k'],[30000,40000,'30–40k'],[40000,1e9,'40k+']];
+  const cnt = bins.map(([a,b]) => vals.filter(v=>v>=a && v<b).length);
+  const max = Math.max(1,...cnt);
+  $('#hist').innerHTML = cnt.map(n => `<div class="col"><b>${n||''}</b><i style="height:${(n/max*100).toFixed(1)}%"></i></div>`).join('');
+  $('#hlab').innerHTML = bins.map(b=>`<span>${b[2]}</span>`).join('');
+  $('#vsub').textContent = vals.length + ' propostas no período';
+  const desc = c.fechados.filter(n=>n.valor_proposta && n.valor_final && n.fonte_valor !== 'proposta (link)');
+  const dm = desc.length ? desc.reduce((s,n)=>s+(n.valor_final/n.valor_proposta-1),0)/desc.length : null;
+  $('#vstats').innerHTML = [
+    [vals.length? fmtR(median(vals)):'—','proposta mediana'],
+    [vals.length? fmtR(vals.reduce((a,b)=>a+b,0)/vals.length):'—','proposta média'],
+    [dm==null?'—':(dm*100).toLocaleString('pt-BR',{maximumFractionDigits:1,signDisplay:'always'})+'%','1ª proposta → valor fechado'],
+  ].map(([v,l])=>`<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+}
+
+const pill = s => `<span class="pill ${PILL[s]||'p-aberto'}">${esc(s)}</span>`;
+const normBusca = s => String(s||'').normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase();
+let ultimoC = null;
+function textoBusca(n){
+  const dt = n.data_evento ? n.data_evento.slice(0,10) : '';
+  const [y,m,d] = dt ? dt.split('-') : ['','',''];
+  return normBusca([n.nome, n.cabecalho, n.agenda, n.local_cidade, n.local_uf, n.tipo_evento, n.contato, n.status,
+    dt && `${d}/${m}/${y} ${d}/${m}/${y.slice(2)} ${+d}/${+m}/${y.slice(2)} ${+d}/${+m} ${d}/${m}`].join(' '));
+}
+function renderTables(c){
+  ultimoC = c;
+  const q = normBusca($('#fq').value.trim());
+  $('#fqx').hidden = !q;
+  /* com pesquisa: procura em TODOS os shows fechados da aba (qualquer período, inclusive os da agenda fora do log) */
+  const base = q ? c.gv.filter(n => FECH.includes(n.status)) : c.fechados;
+  const termos = q.split(/\s+/).filter(Boolean);
+  const f = base.filter(n => !termos.length || termos.every(t => textoBusca(n).includes(t)))
+    .sort((a,b)=> q ? String(a.data_evento||'9').localeCompare(String(b.data_evento||'9')) : closeDate(b).localeCompare(closeDate(a)));
+  $('#fsub').textContent = q ? `${f.length} ${f.length===1?'resultado':'resultados'} em todos os shows fechados (qualquer período)` : `${f.length} ${periodLabel()}`;
+  $('#tFech').innerHTML = `<thead><tr><th>Contato</th><th>Evento</th><th>Data do show</th><th class="r">Valor</th><th>Status</th><th>Fechou em</th><th>Fonte</th></tr></thead><tbody>` +
+    (f.length ? f.map(n=>`<tr data-ch="${esc(n.chave)}"><td>${esc(n.nome||'(sem nome)')}</td><td>${esc(n.cabecalho)}</td><td class="num">${fmtD(n.data_evento)}</td><td class="r">${fmtR(n.valor_final)}</td>
+      <td><button type="button" class="editbtn" data-edit="1" title="Alterar status ou data de fechamento">${pill(n.status)}<span class="pen" aria-hidden="true">✎</span></button></td>
+      <td><button type="button" class="editbtn num" data-edit="1" title="Alterar status ou data de fechamento">${n.fora_log ? '<span class="tag-fl">fora do log</span>' : fmtD(closeDate(n))}<span class="pen" aria-hidden="true">✎</span></button></td>
+      <td class="why">${esc(fonteDe(n))}</td></tr>`).join('')
+      : `<tr><td colspan="7" class="muted">${q ? 'Nenhum show fechado encontrado para essa pesquisa.' : 'Nenhum show fechado neste período.'}</td></tr>`) + '</tbody>';
+  const ab = c.gv.filter(n=>n.status==='Em aberto' && n.n_propostas>0).sort((a,b)=>a.ultima_msg.localeCompare(b.ultima_msg));
+  $('#tAberto').innerHTML = `<thead><tr><th>Sem mensagem há</th><th>Contato</th><th>Evento</th><th>Tipo</th><th>Data do show</th><th class="r">Valor</th><th>Situação</th></tr></thead><tbody>` +
+    ab.slice(0,60).map(n=>{ const d = daysSince(n.ultima_msg); return `<tr><td><span class="age ${d>=21?'cold':d>=7?'warm':''}">${d} ${d===1?'dia':'dias'}</span></td><td>${esc(n.nome||'(sem nome)')}</td><td>${esc(n.cabecalho)}</td><td title="${esc(n.tipo_evento ? (n.fonte_tipo||'') : 'nenhum tipo na confirmação, no cabeçalho nem na conversa')}" class="${n.tipo_evento?'':'muted'}">${esc(n.tipo_evento||'sem tipo')}</td><td class="num ${n.data_evento?'':'muted'}" title="${esc(dataShowTip(n))}">${esc(dataShow(n))}</td><td class="r">${fmtR(n.valor_final)}</td><td class="why">${esc(n.motivo)}</td></tr>`; }).join('') +
+    (ab.length>60?`<tr><td colspan="7" class="muted">+ ${ab.length-60} negociações em aberto mais recentes.</td></tr>`:'') + '</tbody>';
+}
+
+$('#fq').addEventListener('input', () => { if (ultimoC) renderTables(ultimoC); });
+$('#fqx').addEventListener('click', () => { $('#fq').value = ''; if (ultimoC) renderTables(ultimoC); $('#fq').focus(); });
+function fonteDe(n){
+  if (n.ajuste_manual) return 'Ajuste manual no painel em ' + fmtD(n.ajuste_manual);
+  if (n.validado_pedro && /Pedro|revisado/.test(n.motivo||'')) return 'Validado pelo Pedro';
+  const m = (n.motivo||'').split(';')[0].replace(' [revisado]','');
+  return m ? m.charAt(0).toUpperCase() + m.slice(1) : '—';
+}
+function aplicarDecisoes(){
+  for (const [id, d] of Object.entries(decisoes)){
+    const n = (DALL || D).negs.find(x => docId(x.chave) === id); if (!n || !d) continue;
+    if (d.status){ n.status = d.status; n.ajuste_manual = d.em; }
+    if (d.fechou_em){ n.dt_fechamento = d.fechou_em + 'T12:00:00'; n.ajuste_manual = d.em; }
+    if (d.valor){ n.valor_final = d.valor; n.fonte_valor = 'ajuste manual'; n.ajuste_manual = d.em; }
+  }
+}
+$('#tFech').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const tr = e.target.closest('tr[data-ch]'); if (!tr) return;
+  const ch = tr.dataset.ch; const n = D.negs.find(x => x.chave === ch);
+  if (b.dataset.edit){
+    document.querySelectorAll('#tFech .editrow').forEach(r => r.remove());
+    if (!db){ return; }
+    const row = document.createElement('tr'); row.className = 'editrow';
+    const id = docId(ch);
+    row.innerHTML = `<td colspan="7"><div class="qpwd">
+      <label>Status <select id="es-${id}"><option>Confirmado</option><option>Provável</option><option>Em aberto</option><option>Não fechou</option></select></label>
+      <label>Fechou em <input type="date" id="ed-${id}" value="${day(closeDate(n))}"></label>
+      <label>Senha <input type="password" id="ep-${id}" autocomplete="current-password"></label>
+      <button type="button" class="btn" data-save="1">Salvar</button><button type="button" class="btn ghost" data-cancel="1">Cancelar</button>
+      <span class="qerr"></span></div></td>`;
+    tr.after(row);
+    row.querySelector('select').value = n.status;
+    if (!senhaHash) row.querySelector('.qerr').textContent = 'Defina a senha na seção "Para você confirmar" antes de alterar.';
+    row.querySelector('input[type=password]').focus();
+    row.addEventListener('click', async ev => {
+      const bb = ev.target.closest('button'); if (!bb) return;
+      if (bb.dataset.cancel){ row.remove(); return; }
+      if (!bb.dataset.save) return;
+      const err = row.querySelector('.qerr');
+      if (!senhaHash){ err.textContent = 'Defina a senha na seção "Para você confirmar" antes de alterar.'; return; }
+      if (await sha(row.querySelector('input[type=password]').value) !== senhaHash){ err.textContent = 'Senha incorreta.'; return; }
+      const st = row.querySelector('select').value, dt = row.querySelector('input[type=date]').value;
+      const prev = decisoes[id] || {};
+      const dec = {...prev, chave: ch, status: st, em: new Date().toISOString(), origem: 'tabela de fechados'};
+      if (dt && dt !== day(closeDate(n))) dec.fechou_em = dt; else if (prev.fechou_em) dec.fechou_em = prev.fechou_em;
+      delete dec.cancelado; delete dec.aplicado;
+      try { bb.disabled = true; await db.doc('decisoes/' + id).set(dec); decisoes[id] = dec; aplicarDecisoes(); renderAll(); }
+      catch (x) { err.textContent = 'Não salvou (' + (x.code||'erro') + '). Tente de novo.'; bb.disabled = false; }
+    });
+  }
+});
+
+/* ---------- exportar shows fechados ---------- */
+let downloads = null;
+function csvDe(lista){
+  const cab = ['Contato','Telefone','Linha','Evento','Tipo de evento','Data do show','Cidade','UF','País','Valor (R$)','Origem do valor','Status','Fechou em','Fonte do status'];
+  const q = v => { const t = String(v ?? ''); return /[;"\n]/.test(t) ? '"' + t.replace(/"/g,'""') + '"' : t; };
+  const linhas = lista.map(n => [n.nome||'', n.contato||'', n.linha, n.cabecalho, n.tipo_evento||'', n.data_evento ? fmtD(n.data_evento) : (n.data_evento_mes ? dataShow(n) : ''), n.local_cidade||'', n.local_uf||'', n.local_pais||'',
+    n.valor_final ?? '', n.fonte_valor||'', n.status, fmtD(closeDate(n)), fonteDe(n)].map(q).join(';'));
+  return '﻿' + [cab.join(';'), ...linhas].join('\r\n');
+}
+async function setupExport(){
+  downloads = { save: async ({filename, data}) => { const u = URL.createObjectURL(data); const a = document.createElement('a'); a.href = u; a.download = filename; document.body.appendChild(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(u), 5000); return {status: 'saved'}; } };
+  if (!downloads) return;
+  $('#exports').hidden = false;
+  $('#exports').addEventListener('click', async e => {
+    const b = e.target.closest('button[data-exp]'); if (!b) return;
+    const c = compute();
+    const lista = [...c.fechados].filter(n => b.dataset.exp === 'todos' || n.status === 'Provável').sort((a,b)=>closeDate(b).localeCompare(closeDate(a)));
+    const per = period === 0 ? 'desde-16-07' : period === 1 ? 'ontem' : `ultimos-${period}-dias`;
+    const nome = `${isVE() ? 've-' : ''}shows-${b.dataset.exp === 'todos' ? 'fechados' : 'provaveis'}-${per}-${D.ate}.csv`;
+    $('#expMsg').textContent = '';
+    try {
+      const r = await downloads.save({ filename: nome, data: new Blob([csvDe(lista)], {type: 'text/csv;charset=utf-8'}) });
+      $('#expMsg').textContent = r.status === 'saved' ? `${lista.length} shows exportados (${periodLabel()}).` : '';
+    } catch (err) {
+      if (err?.code === 'unavailable') $('#exports').hidden = true;
+      else if (err?.code !== 'cancelled' && err?.code !== 'declined') $('#expMsg').textContent = 'Não foi possível exportar agora (' + (err?.code || 'erro') + ').';
+    }
+  });
+}
+
+/* ---------- fila de confirmação ---------- */
+const docId = ch => ch.replace(/[^A-Za-z0-9_-]/g,'_');
+function queueItems(){
+  return D.negs.filter(n => n.status !== 'Duplicado' && !n.validado_pedro && (n.revisar || n.status === 'Duvidoso'));
+}
+function queueDaLinha(){ return queueItems().filter(n => n.linha === linha); 
+}
+function renderQueue(){
+  const q = queueDaLinha();
+  const pend = q.filter(n => !decisoes[docId(n.chave)]);
+  const outra = queueItems().filter(n => n.linha !== linha && !decisoes[docId(n.chave)]).length;
+  $('#qcount').textContent = (pend.length ? `${pend.length} aguardando` : 'nada pendente') + (outra ? ` · ${outra} na aba ${isVE() ? GV : VE}` : '');
+  if (!q.length){ $('#queue').innerHTML = '<div class="empty">Nenhum caso pendente. Os casos novos aparecem aqui a cada atualização diária.</div>'; return; }
+  $('#queue').innerHTML = q.map(n => {
+    const d = decisoes[docId(n.chave)];
+    return `<div class="qitem${d?' done':''}" data-ch="${esc(n.chave)}">
+      <div class="qtop"><div><b>${esc(n.nome||'(sem nome)')}</b> · <span class="muted">${esc(n.linha)}</span><br>${esc(n.cabecalho)} · show ${fmtD(n.data_evento)} · ${fmtR(n.valor_final)}</div>${pill(n.status)}</div>
+      <div class="why">${esc(n.motivo)}</div>
+      ${d ? `<div class="qmsg">Registrado: <b>${esc(d.status)}</b>${d.valor?' · '+fmtR(d.valor):''}. Entra na próxima atualização. <button type="button" class="chip" data-undo="1">Refazer</button></div>` :
+      `<div class="qacts">
+        <button type="button" data-s="Confirmado">Fechou</button>
+        <button type="button" data-s="Não fechou">Não fechou</button>
+        <button type="button" data-s="Em aberto">Ainda em aberto</button>
+        <button type="button" data-s="Duplicado">Duplicado</button>
+        <input type="text" inputmode="numeric" id="v-${docId(n.chave)}" placeholder="valor (opcional)" aria-label="Valor fechado">
+      </div>`}
+    </div>`; }).join('');
+}
+let senhaHash = null;
+async function sha(t){ const b = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('funil-versao:' + t)); return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join(''); }
+async function loadSenha(){
+  try { const d = (await db.doc('seguranca/senha').get()).data(); senhaHash = d && d.hash || null; } catch (e) { senhaHash = null; }
+  $('#setPwd').hidden = !!senhaHash;
+}
+$('#savePwd').addEventListener('click', async () => {
+  const a = $('#newPwd').value, b = $('#newPwd2').value;
+  if (a.length < 4){ $('#pwdErr').textContent = 'Use pelo menos 4 caracteres.'; return; }
+  if (a !== b){ $('#pwdErr').textContent = 'As duas senhas não são iguais.'; return; }
+  try { const h = await sha(a); await db.doc('seguranca/senha').set({hash: h, em: new Date().toISOString()}); senhaHash = h; $('#setPwd').hidden = true; $('#newPwd').value = $('#newPwd2').value = ''; renderQueue(); }
+  catch (err) { $('#pwdErr').textContent = 'Não salvou (' + (err.code||'erro') + '). Tente de novo.'; }
+});
+async function gravar(item, ch, dec){
+  const id = docId(ch);
+  await db.doc('decisoes/' + id).set(dec);
+  if (dec.cancelado) delete decisoes[id]; else decisoes[id] = dec;
+  aplicarDecisoes(); renderAll();
+}
+$('#queue').addEventListener('click', async e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const item = e.target.closest('.qitem'); const ch = item.dataset.ch;
+  if (!db){ item.querySelector('.why').textContent = 'Não foi possível salvar agora: o armazenamento do painel não está disponível nesta visualização.'; return; }
+  if (!senhaHash){ $('#pwdErr').textContent = 'Defina a senha acima antes de confirmar.'; $('#newPwd').focus(); return; }
+  if (b.dataset.cancel){ item.querySelector('.qpwd')?.remove(); return; }
+  if (b.dataset.ok){
+    const box = item.querySelector('.qpwd'); const pin = box.querySelector('input').value;
+    if (await sha(pin) !== senhaHash){ box.querySelector('.qerr').textContent = 'Senha incorreta.'; return; }
+    const pend = JSON.parse(box.dataset.dec);
+    try { await gravar(item, ch, pend); } catch (err) { box.querySelector('.qerr').textContent = 'Não salvou (' + (err.code||'erro') + '). Tente de novo.'; }
+    return;
+  }
+  let dec;
+  if (b.dataset.undo) dec = {chave: ch, status: null, cancelado: true, em: new Date().toISOString()};
+  else {
+    const raw = (item.querySelector('.qacts input')||{}).value || '';
+    const valor = raw ? Math.round(parseFloat(raw.replace(/[^\d,]/g,'').replace(',','.'))) || null : null;
+    dec = {...(decisoes[docId(ch)]||{}), chave: ch, status: b.dataset.s, valor, em: new Date().toISOString(), origem: 'fila de confirmação'};
+  }
+  item.querySelector('.qpwd')?.remove();
+  const box = document.createElement('div'); box.className = 'qpwd'; box.dataset.dec = JSON.stringify(dec);
+  box.innerHTML = `<span>${dec.cancelado ? 'Desfazer a decisão' : 'Confirmar <b>' + esc(dec.status) + '</b>' + (dec.valor ? ' · ' + fmtR(dec.valor) : '')}: digite a senha</span>
+    <input type="password" autocomplete="current-password" aria-label="Senha"><button type="button" class="btn" data-ok="1">Confirmar</button>
+    <button type="button" class="btn ghost" data-cancel="1">Cancelar</button><span class="qerr"></span>`;
+  item.appendChild(box); box.querySelector('input').focus();
+  box.querySelector('input').addEventListener('keydown', ev => { if (ev.key === 'Enter'){ ev.preventDefault(); box.querySelector('[data-ok]').click(); } });
+});
+
+/* ---------- pergunte ao Claude ---------- */
+function resumo(){
+  const c = compute();
+  return `Aba aberta no painel: ${linha}. Período selecionado: ${periodLabel()}.${isVE() ? '' : ` Contatos novos: ${c.contatos.length}.`} Propostas ${linha}: ${c.propostas.length}. Shows fechados (fechamento no período): ${c.fechados.length} (${c.conf.length} com contrato assinado).`;
+}
+function buscar(inp){
+  const {status, linha, fechados_desde, fechados_ate, proposta_desde, proposta_ate, evento_desde, evento_ate, texto} = inp || {};
+  let r = D.negs.filter(n => n.status !== 'Duplicado');
+  if (linha) r = r.filter(n => n.linha === String(linha));
+  if (status) { const s = [].concat(status).map(String); r = r.filter(n => s.includes(n.status)); }
+  if (fechados_desde || fechados_ate) r = r.filter(n => FECH.includes(n.status) && (!fechados_desde || day(closeDate(n)) >= fechados_desde) && (!fechados_ate || day(closeDate(n)) <= fechados_ate));
+  if (proposta_desde) r = r.filter(n => day(n.primeira_proposta) >= proposta_desde);
+  if (proposta_ate) r = r.filter(n => day(n.primeira_proposta) <= proposta_ate);
+  if (evento_desde) r = r.filter(n => n.data_evento && n.data_evento >= evento_desde);
+  if (evento_ate) r = r.filter(n => n.data_evento && n.data_evento <= evento_ate);
+  if (texto) { const t = String(texto).toLowerCase(); r = r.filter(n => ((n.nome||'') + ' ' + (n.cabecalho||'')).toLowerCase().includes(t)); }
+  const soma = r.reduce((s,n)=>s+(n.valor_final||0),0);
+  return { total: r.length, soma_valores: soma,
+    itens: r.slice(0,40).map(n => ({contato: n.nome, evento: n.cabecalho, linha: n.linha, status: n.status, valor: n.valor_final, data_show: n.data_evento, primeira_proposta: day(n.primeira_proposta), fechou_em: FECH.includes(n.status)? day(closeDate(n)) : null, ddd: n.ddd, motivo: n.motivo})),
+    aviso: r.length > 40 ? 'lista cortada em 40 itens; total e soma consideram todos' : undefined };
+}
+function metricas(inp){
+  const {desde, ate} = inp || {};
+  const lin = inp && inp.linha === VE ? VE : inp && inp.linha === GV ? GV : linha;
+  const ok = s => s && day(s) >= (desde||'2026-07-16') && day(s) <= (ate||D.ate);
+  const gv = D.negs.filter(n=>n.linha===lin && n.status!=='Duplicado');
+  const props = gv.filter(n=>n.n_propostas>0 && ok(n.primeira_proposta));
+  const resp = D.resp.filter(r=>ok(r[0])).map(r=>r[1]);
+  if (lin === VE) return { linha: lin, propostas: props.length, valor_propostas: props.reduce((s,n)=>s+(n.valor_final||0),0),
+    fechados_no_intervalo: gv.filter(n=>FECH.includes(n.status) && ok(closeDate(n))).length,
+    propostas_do_intervalo_que_fecharam: props.filter(n=>FECH.includes(n.status)).length,
+    horas_media_orcamento: mean(props.map(n=>n.h_orcamento).filter(v=>v!=null)),
+    aviso: 'No Versão Experience não há contatos novos nem tempos de 1ª resposta/informações: o contato só é reconhecido como VE quando recebe a proposta.' };
+  return { linha: lin, contatos_novos: D.contatos.filter(c=>ok(c[0])).length, propostas: props.length,
+    valor_propostas: props.reduce((s,n)=>s+(n.valor_final||0),0),
+    fechados_no_intervalo: gv.filter(n=>FECH.includes(n.status) && ok(closeDate(n))).length,
+    propostas_do_intervalo_que_fecharam: props.filter(n=>FECH.includes(n.status)).length,
+    resposta_media_min: mean(resp), respostas_medidas: resp.length,
+    horas_media_1a_resposta: mean(props.map(n=>n.h_resposta).filter(v=>v!=null)), horas_media_informacoes: mean(props.map(n=>n.h_informacoes).filter(v=>v!=null)), horas_media_orcamento: mean(props.map(n=>n.h_orcamento).filter(v=>v!=null)) };
+}
+async function setupAsk(){
+  let sample = null;
+  try { sample = await window.claude?.use?.('sample'); } catch (e) { sample = null; }
+  if (!sample) return;
+  $('#ask').hidden = false;
+  const ex = ['Quantos shows fechamos nos últimos 2 dias?','Qual o valor total fechado em setembro?','Quais propostas acima de 25 mil estão em aberto?','De qual DDD vieram mais cotações este mês?'];
+  $('#askChips').innerHTML = ex.map(t=>`<button type="button" class="chip">${t}</button>`).join('');
+  $('#askChips').addEventListener('click', e => { const b = e.target.closest('button'); if (b){ $('#askInput').value = b.textContent; $('#askForm').requestSubmit(); } });
+  let ctl = null;
+  $('#askForm').addEventListener('submit', async e => {
+    e.preventDefault();
+    const q = $('#askInput').value.trim(); if (!q) return;
+    if (ctl) ctl.abort(); ctl = new AbortController();
+    const out = $('#askOut'); out.textContent = 'Pensando…'; $('#askBtn').disabled = true;
+    const prompt = `Você responde perguntas sobre o CRM de shows do Grupo Versão (banda de pagode). Responda em português, curto e direto, com números exatos vindos das ferramentas. Não invente dados.
+Dados disponíveis de 16/07/2026 até ${fmtD(D.ate)} (atualização diária, sempre até o dia anterior). Hoje, para fins de "ontem", "últimos N dias" etc., considere que o último dia com dados é ${D.ate}.
+Definições: uma "negociação" é uma cotação para um evento. Status: Confirmado (contrato assinado devolvido ou confirmado pelo Pedro), Provável (contrato ou confirmação enviados, sem devolução no log), Em aberto, Não fechou, Fechado antes do período (fechado antes de 16/07), Duplicado. "Show fechado" = Confirmado + Provável (diga quantos de cada). Linhas: "Grupo Versão" e "Versão Experience" (separadas; só some se pedirem). O usuário está na aba ${linha}: sem outra indicação, responda sobre essa linha (passe linha nas ferramentas).${vista === 'trafego' ? ' O usuário está na visão "Tráfego pago": todos os dados das ferramentas já estão filtrados só para negociações e contatos vindos do tráfego pago (mensagem automática do anúncio ou etiqueta LP); deixe isso claro na resposta.' : ''} No Versão Experience os fechamentos são sempre confirmados manualmente e não existem contatos novos nem tempos de 1ª resposta. Datas no formato AAAA-MM-DD nas ferramentas. Tempos de resposta e das etapas estão em horário útil (seg–sex, 9h–21h, sem feriados nacionais): o relógio só corre nessa janela.
+${resumo()}
+Use buscar_negociacoes para listas e contagens com filtros, e metricas_intervalo para contatos, propostas, conversão e tempo de resposta num intervalo.
+Pergunta: ${q}`;
+    try {
+      await sample(prompt, { signal: ctl.signal, cache: false, onText: ({text}) => { out.textContent = text; },
+        tools: [
+          { name: 'buscar_negociacoes', description: 'Filtra negociações e devolve total, soma de valores (R$) e até 40 itens. Filtros opcionais: status (texto ou lista), linha, fechados_desde/ate (data de fechamento), proposta_desde/ate (data da 1ª proposta), evento_desde/ate (data do show), texto (nome/evento).',
+            inputSchema: {type:'object', properties:{ status:{}, linha:{type:'string'}, fechados_desde:{type:'string'}, fechados_ate:{type:'string'}, proposta_desde:{type:'string'}, proposta_ate:{type:'string'}, evento_desde:{type:'string'}, evento_ate:{type:'string'}, texto:{type:'string'} }},
+            execute: inp => buscar(inp) },
+          { name: 'metricas_intervalo', description: 'Métricas de uma linha (linha: "Grupo Versão" ou "Versão Experience"; padrão = aba aberta) entre duas datas (AAAA-MM-DD): contatos novos, propostas e valor, fechados no intervalo, propostas que fecharam, tempo médio de resposta na conversa (min) e horas médias de cada etapa até a proposta.',
+            inputSchema: {type:'object', properties:{ desde:{type:'string'}, ate:{type:'string'}, linha:{type:'string'} }},
+            execute: inp => metricas(inp) },
+        ]});
+    } catch (err) {
+      if (err?.code === 'cancelled') return;
+      out.textContent = err?.code === 'not_granted' ? 'Para usar as perguntas, permita o acesso ao Claude quando o painel pedir.' :
+        err?.code === 'rate_limited' ? 'Muitas perguntas seguidas. Espere um minuto e tente de novo.' : 'Não consegui responder agora (' + (err?.code || 'erro') + '). Tente de novo.';
+    } finally { $('#askBtn').disabled = false; }
+  });
+}
+
+/* ---------- aba Histórico ---------- */
+let vista = 'painel', hBucket = 'semana';
+try { const v = localStorage.getItem('fv-vista'); if (v === 'hist' || v === 'trafego' || v === 'agenda') vista = v; const hb = localStorage.getItem('fv-hbucket'); if (['dia','semana','mes'].includes(hb)) hBucket = hb; } catch (e) {}
+const MESN = ['jan','fev','mar','abr','mai','jun','jul','ago','set','out','nov','dez'];
+const isoD = d => d.toISOString().slice(0,10);
+function bucketDe(ds){
+  if (hBucket === 'dia') return ds;
+  if (hBucket === 'mes') return ds.slice(0,7);
+  const d = new Date(ds + 'T12:00:00'); const dow = (d.getUTCDay() + 6) % 7; d.setUTCDate(d.getUTCDate() - dow); return isoD(d);
+}
+function bucketsLista(){
+  const out = []; const ini = new Date('2026-07-16T12:00:00'), fim = new Date(D.ate + 'T12:00:00');
+  for (let d = new Date(ini); d <= fim; d.setUTCDate(d.getUTCDate() + 1)){ const k = bucketDe(isoD(d)); if (out[out.length-1] !== k) out.push(k); }
+  return out;
+}
+function bucketFim(k){
+  if (hBucket === 'dia') return k;
+  if (hBucket === 'mes'){ const [y,m] = k.split('-').map(Number); return isoD(new Date(Date.UTC(y, m, 0, 12))); }
+  const d = new Date(k + 'T12:00:00'); d.setUTCDate(d.getUTCDate() + 6); return isoD(d);
+}
+const bucketIni = k => hBucket === 'mes' ? k + '-01' : k;
+function bucketNome(k, longo){
+  if (hBucket === 'mes'){ const [y,m] = k.split('-'); return `${MESN[+m-1]}/${y.slice(2)}`; }
+  if (hBucket === 'dia') return longo ? fmtD(k) : `${k.slice(8,10)}/${k.slice(5,7)}`;
+  const f = bucketFim(k); return longo ? `semana de ${fmtD(k)} a ${fmtD(f)}` : `${k.slice(8,10)}/${k.slice(5,7)}`;
+}
+function renderHist(){
+  document.querySelectorAll('.hseg button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.b === hBucket)));
+  const ve = isVE();
+  const lin = D.negs.filter(n => n.linha === linha);
+  const ks = bucketsLista(); const idx = Object.fromEntries(ks.map((k,i)=>[k,i]));
+  const zero = () => ks.map(() => 0);
+  const S = [];
+  if (!ve){ const a = zero(); D.contatos.forEach(c => { const d = day(c[0]); if (d >= '2026-07-16' && d <= D.ate){ const i = idx[bucketDe(d)]; if (i != null) a[i]++; } }); S.push({k:'c', nome:'Contatos novos', sub:'pessoas que escreveram pela 1ª vez (todas as linhas)', cor:'var(--teal)', v:a}); }
+  { const a = zero(); lin.forEach(n => { if (n.n_propostas > 0 && n.status !== 'Duplicado'){ const d = day(n.primeira_proposta); if (d >= '2026-07-16' && d <= D.ate){ const i = idx[bucketDe(d)]; if (i != null) a[i]++; } } }); S.push({k:'p', nome:'Propostas enviadas', sub:'pela data da 1ª proposta', cor:'var(--e2)', v:a}); }
+  { const a = zero(); lin.forEach(n => { if (FECH.includes(n.status)){ const d = day(closeDate(n)); if (d >= '2026-07-16' && d <= D.ate){ const i = idx[bucketDe(d)]; if (i != null) a[i]++; } } }); S.push({k:'f', nome:'Shows fechados', sub:'confirmados + prováveis, pela data de fechamento', cor:'var(--brass)', v:a}); }
+  const parcial = ks.map(k => bucketIni(k) < '2026-07-16' || bucketFim(k) > D.ate);
+  $('#hsub').textContent = `${linha} · ${hBucket === 'dia' ? 'por dia' : hBucket === 'semana' ? 'por semana (seg a dom)' : 'por mês'} · dados até ${fmtD(D.ate)}`;
+  const W = Math.max(300, Math.round($('#hcharts').clientWidth || 760)), H = W < 500 ? 140 : 150, L = 34, Rr = 8, T = 10, B = 24, n = ks.length;
+  const bw = (W - L - Rr) / n, gap = Math.min(2, bw * 0.25);
+  const step = Math.max(1, Math.ceil(n / Math.max(3, Math.floor((W - L) / 64))));
+  const grafs = S.map(s => {
+    const max = Math.max(1, ...s.v); const st = max <= 5 ? 1 : max <= 12 ? 2 : max <= 30 ? 5 : max <= 60 ? 10 : max <= 150 ? 25 : 50;
+    const ymax = Math.ceil(max / st) * st; const y = v => T + (1 - v / ymax) * (H - T - B);
+    let g = [0, ymax/2, ymax].map(t => `<line x1="${L}" x2="${W-Rr}" y1="${y(t)}" y2="${y(t)}" stroke="var(--line)"/><text x="${L-6}" y="${y(t)+4}" text-anchor="end">${Math.round(t)}</text>`).join('');
+    s.v.forEach((v,i) => { if (!v) return; const x = L + i*bw + gap/2, w = Math.max(1, bw - gap), yt = y(v), h = (H - B) - yt, r = Math.min(4, w/2, h);
+      g += `<path d="M${x},${H-B} V${yt+r} Q${x},${yt} ${x+r},${yt} H${x+w-r} Q${x+w},${yt} ${x+w},${yt+r} V${H-B} Z" fill="${s.cor}" opacity="${parcial[i] ? .45 : 1}"/>`; });
+    ks.forEach((k,i) => { if (i % step === 0) g += `<text x="${L + i*bw + bw/2}" y="${H-7}" text-anchor="middle">${bucketNome(k)}</text>`; });
+    g += `<rect class="sel" data-sel="1" x="0" y="${T}" width="0" height="${H-T-B}"/>`;
+    ks.forEach((k,i) => { g += `<rect class="hit" data-i="${i}" x="${L + i*bw}" y="${T}" width="${bw}" height="${H-T-B}"/>`; });
+    const tot = s.v.reduce((a,b)=>a+b,0), cheios = s.v.filter((_,i)=>!parcial[i]);
+    const med = cheios.length ? cheios.reduce((a,b)=>a+b,0) / cheios.length : null;
+    return `<div class="hrow"><div class="ht"><h3>${s.nome}</h3><span class="s">${tot} no total · média ${med == null ? '—' : med.toLocaleString('pt-BR',{maximumFractionDigits:1})} por ${hBucket === 'dia' ? 'dia' : hBucket === 'semana' ? 'semana' : 'mês'} completo · ${s.sub}</span></div>
+      <svg class="hchart" viewBox="0 0 ${W} ${H}" role="img" aria-label="${s.nome} ${$('#hsub').textContent}">${g}</svg></div>`;
+  });
+  $('#hcharts').innerHTML = grafs.join('');
+  $('#hfoot').textContent = (ve ? 'No Versão Experience não há contatos novos: o contato só é reconhecido como VE quando recebe a proposta. ' : '') + 'Barras mais claras são períodos incompletos (a semana/mês em andamento, ou o início em 16/07). Passe o mouse ou toque numa barra para ver os três números do mesmo período.';
+  // tooltip sincronizado entre os gráficos
+  const tip = $('#htip'), box = $('#hbox');
+  const mostrar = (i, el) => {
+    document.querySelectorAll('#hcharts rect[data-sel]').forEach(r => { r.setAttribute('x', L + i*bw); r.setAttribute('width', bw); });
+    tip.innerHTML = `<b>${bucketNome(ks[i], true)}</b>${parcial[i] ? ' (incompleto)' : ''}<br>` + S.map(s => `${s.nome}: <b>${s.v[i]}</b>`).join('<br>');
+    const r = el.getBoundingClientRect(), bb = box.getBoundingClientRect();
+    tip.style.left = Math.min(Math.max(r.left - bb.left + r.width/2, 110), bb.width - 110) + 'px'; tip.style.top = (r.top - bb.top + 8) + 'px'; tip.hidden = false;
+  };
+  document.querySelectorAll('#hcharts .hit').forEach(el => { el.addEventListener('mouseenter', () => mostrar(+el.dataset.i, el)); el.addEventListener('click', () => mostrar(+el.dataset.i, el)); });
+  $('#hcharts').onmouseleave = () => { tip.hidden = true; document.querySelectorAll('#hcharts rect[data-sel]').forEach(r => r.setAttribute('width', 0)); };
+  $('#htab').innerHTML = `<thead><tr><th>Período</th>${S.map(s=>`<th class="r">${s.nome}</th>`).join('')}</tr></thead><tbody>` +
+    ks.map((k,i) => `<tr><td>${bucketNome(k, true)}${parcial[i] ? ' <span class="muted">(incompleto)</span>' : ''}</td>${S.map(s=>`<td class="r num">${s.v[i]}</td>`).join('')}</tr>`).reverse().join('') + '</tbody>';
+}
+let hRz = null; window.addEventListener('resize', () => { if (vista !== 'hist' || !D) return; clearTimeout(hRz); hRz = setTimeout(renderHist, 150); });
+document.querySelector('.hseg').addEventListener('click', e => { const b = e.target.closest('button[data-b]'); if (!b || !D) return; hBucket = b.dataset.b; try { localStorage.setItem('fv-hbucket', hBucket); } catch (x) {} renderHist(); });
+document.querySelector('.subtabs').addEventListener('click', e => { const b = e.target.closest('button[data-v]'); if (!b || b.dataset.v === vista) return; vista = b.dataset.v; try { localStorage.setItem('fv-vista', vista); } catch (x) {} if (D) renderAll(); else aplicarLinhaUI(); window.scrollTo({top: 0}); });
+
+/* visão Tráfego pago: o mesmo painel, com os dados filtrados (negociação com origem no anúncio/etiqueta LP; contatos e esperas desses contatos) */
+function vistaDados(){
+  if (!DALL || vista !== 'trafego') return DALL;
+  return { ...DALL, negs: DALL.negs.filter(n => n.trafego), contatos: DALL.contatos.filter(c => c[2]), resp: DALL.resp.filter(r => r[3]) };
+}
+/* ---------- Calendário de datas cotadas ---------- */
+/* cada negociação (não duplicada) com data de show conhecida conta 1 cotação naquele dia; mostra do mês atual até o mês da última data cotada */
+let agMes = null, agDia = null;
+const MES_NOME = ['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+const hojeISO = () => { const d = new Date(); return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`; };
+const agLvl = c => c <= 0 ? 0 : c === 1 ? 1 : c === 2 ? 2 : c <= 4 ? 3 : 4;
+function agDados(){
+  const hoje = hojeISO(), mes0 = hoje.slice(0,7);
+  const negs = (DALL || D).negs.filter(n => n.linha === linha && n.status !== 'Duplicado');
+  const porDia = {}, soMes = {};
+  negs.forEach(n => {
+    if (n.data_evento){ const d = n.data_evento.slice(0,10); if (d >= hoje) (porDia[d] = porDia[d] || []).push(n); }
+    else if (n.data_evento_mes){ const m = n.data_evento_mes.slice(0,7); if (m >= mes0) (soMes[m] = soMes[m] || []).push(n); }
+  });
+  const dias = Object.keys(porDia).sort();
+  const ult = dias.length ? dias[dias.length-1].slice(0,7) : mes0;
+  const meses = []; let [y,m] = mes0.split('-').map(Number);
+  while (true){ const k = `${y}-${String(m).padStart(2,'0')}`; meses.push(k); if (k >= ult) break; m++; if (m > 12){ m = 1; y++; } }
+  const bloq = {};
+  ((DALL || D).bloqueios || []).forEach(b => { let d = new Date(b.ini + 'T12:00:00'); const f = new Date(b.fim + 'T12:00:00'); while (d <= f){ bloq[`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`] = b.titulo; d.setDate(d.getDate()+1); } });
+  return { hoje, porDia, soMes, meses, bloq, ultDia: dias[dias.length-1] };
+}
+function renderAgenda(){
+  const A = agDados();
+  if (!agMes || !A.meses.includes(agMes)) agMes = A.meses[0];
+  if (agDia && !A.porDia[agDia]) agDia = null;
+  const i = A.meses.indexOf(agMes);
+  const [y, m] = agMes.split('-').map(Number);
+  $('#agMesNome').textContent = `${MES_NOME[m-1]} ${y}`;
+  $('#agPrev').disabled = i <= 0; $('#agNext').disabled = i >= A.meses.length - 1;
+  const totDia = Object.values(A.porDia).reduce((s,a)=>s+a.length,0);
+  $('#agsub').textContent = `${linha} · ${totDia} cotações com dia definido, de hoje (${fmtD(A.hoje)}) até a última data cotada (${A.ultDia ? fmtD(A.ultDia) : '—'})`;
+  // tira de meses
+  $('#agMeses').innerHTML = A.meses.map(k => {
+    const n = Object.entries(A.porDia).filter(([d]) => d.startsWith(k)).reduce((s,[,a])=>s+a.length,0);
+    const [yy,mm] = k.split('-');
+    return `<button type="button" data-m="${k}" aria-pressed="${k===agMes}">${MES_ABREV[+mm-1]}/${yy.slice(2)}<b>${n}</b></button>`;
+  }).join('');
+  // números do mês
+  const doMes = Object.entries(A.porDia).filter(([d]) => d.startsWith(agMes));
+  const negsMes = doMes.flatMap(([,a]) => a);
+  const vendidos = doMes.filter(([,a]) => a.some(n => FECH.includes(n.status))).length;
+  const vals = negsMes.map(n => n.valor_final).filter(Boolean);
+  const top = doMes.slice().sort((a,b)=>b[1].length-a[1].length)[0];
+  const so = (A.soMes[agMes] || []).length;
+  $('#agStats').innerHTML = [
+    [negsMes.length, 'cotações com dia neste mês'],
+    [doMes.length, 'dias diferentes cotados'],
+    [vendidos, 'dias com show fechado'],
+    [top ? `${fmtD(top[0]).slice(0,5)} (${top[1].length})` : '—', 'dia mais procurado'],
+    [vals.length ? fmtR(median(vals)) : '—', 'valor mediano proposto'],
+    [so, 'cotações só com o mês (sem dia)']
+  ].map(([v,l]) => `<div class="stat"><div class="v">${v}</div><div class="l">${l}</div></div>`).join('');
+  // grade
+  const ini = new Date(y, m-1, 1), nd = new Date(y, m, 0).getDate(), off = ini.getDay();
+  let h = ['dom','seg','ter','qua','qui','sex','sáb'].map(d => `<div class="dow">${d}</div>`).join('');
+  for (let k = 0; k < off; k++) h += '<div class="d vazio" aria-hidden="true"></div>';
+  for (let dd = 1; dd <= nd; dd++){
+    const iso = `${agMes}-${String(dd).padStart(2,'0')}`, a = A.porDia[iso] || [], c = a.length;
+    const passado = iso < A.hoje, sold = a.some(n => FECH.includes(n.status)), bl = A.bloq[iso];
+    const cls = ['d', 'h' + agLvl(c), c ? '' : 'z', passado ? 'passado' : '', iso === A.hoje ? 'hoje' : '', iso === agDia ? 'sel' : '', bl ? 'bloq' : ''].filter(Boolean).join(' ');
+    h += `<button type="button" class="${cls}" data-d="${iso}" ${passado || !c ? 'tabindex="-1"' : ''} aria-label="${dd} de ${MES_NOME[m-1]}: ${c} cotações${sold?', com show fechado':''}${bl?', agenda bloqueada ('+esc(bl)+')':''}"><span class="dn">${dd}</span><span class="c">${c || ''}</span>${sold ? '<span class="sold" title="show fechado nesta data"></span>' : ''}${bl ? `<span class="bl">${esc(bl)}</span>` : ''}</button>`;
+  }
+  $('#agCal').innerHTML = h;
+  // detalhe do dia
+  const det = agDia && agDia.startsWith(agMes) ? (A.porDia[agDia] || []) : null;
+  if (det && det.length){
+    const ord = det.slice().sort((a,b) => (FECH.includes(b.status)) - (FECH.includes(a.status)) || (b.valor_final||0) - (a.valor_final||0));
+    $('#agDia').innerHTML = `<h3>${fmtD(agDia)} · ${det.length} ${det.length===1?'cotação':'cotações'}</h3><div class="tbl-wrap"><table><thead><tr><th>Cliente</th><th>Evento</th><th>Status</th><th class="r">Valor</th><th>1ª proposta</th><th>Local</th></tr></thead><tbody>` +
+      ord.map(n => `<tr><td>${esc(n.nome||'(sem nome)')}</td><td>${esc(n.cabecalho)}${n.agenda ? ' <span class="muted">· agenda</span>' : ''}${n.fora_log ? ' <span class="muted">· fora do log</span>' : ''}</td><td>${pill(n.status)}</td><td class="r">${fmtR(n.valor_final)}</td><td>${fmtD(n.primeira_proposta)}</td><td>${esc([n.local_cidade, n.local_uf].filter(Boolean).join(' - ') || '—')}</td></tr>`).join('') + '</tbody></table></div>';
+  } else {
+    const lista = (A.soMes[agMes] || []);
+    $('#agDia').innerHTML = `<p class="muted">Toque num dia para ver as cotações daquela data.</p>` + (lista.length ? `<details><summary class="muted">${lista.length} ${lista.length===1?'cotação':'cotações'} de ${MES_NOME[m-1]} sem dia definido</summary><div class="tbl-wrap"><table><tbody>${lista.map(n=>`<tr><td>${esc(n.nome||'(sem nome)')}</td><td>${esc(n.cabecalho)}</td><td>${pill(n.status)}</td><td class="r">${fmtR(n.valor_final)}</td></tr>`).join('')}</tbody></table></div></details>` : '');
+  }
+  $('#agfoot').textContent = 'Cada negociação conta uma cotação na data do show, de qualquer época desde 16/07 (inclui as que fecharam, não fecharam ou seguem em aberto; duplicadas ficam fora). A data vem da confirmação de evento, do contrato, do cabeçalho da proposta ou da conversa, nessa ordem. Quando o cabeçalho traz várias datas ("16, 21 ou 22/12"), conta só a primeira identificada. Pedidos que não chegaram a receber proposta (por exemplo, data sem agenda) não entram. Shows da agenda oficial do Pedro sem negociação no log aparecem como cotação fechada daquela data (marcados "agenda · fora do log"); eles contam como data vendida, mas não entram no funil, na conversão nem nos fechados do período. Dias hachurados são bloqueios da agenda.';
+}
+document.getElementById('agendaSec').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !DALL) return;
+  const A = agDados(), i = A.meses.indexOf(agMes);
+  if (b.id === 'agPrev' && i > 0){ agMes = A.meses[i-1]; agDia = null; }
+  else if (b.id === 'agNext' && i < A.meses.length-1){ agMes = A.meses[i+1]; agDia = null; }
+  else if (b.dataset.m){ agMes = b.dataset.m; agDia = null; }
+  else if (b.dataset.d){ if (b.classList.contains('passado') || b.classList.contains('z')) return; agDia = agDia === b.dataset.d ? null : b.dataset.d; }
+  else return;
+  renderAgenda();
+});
+function renderAll(){
+  D = vistaDados();
+  document.querySelectorAll('.top .seg button').forEach(b => b.setAttribute('aria-pressed', String(+b.dataset.p === period)));
+  aplicarLinhaUI();
+  const c = compute();
+  $('#sub').textContent = (vista === 'hist' || vista === 'agenda') ? `Dados até ${fmtD(D.ate)}` : `Dados até ${fmtD(D.ate)} · período ${periodLabel()}`;
+  renderKpis(c); renderFunnel(c); renderResp(c); if (!isVE()) renderEtapas(c); renderMap(c); renderValues(c); renderTables(c); renderQueue();
+  if (vista === 'hist') renderHist();
+  if (vista === 'agenda') renderAgenda();
+  $('#foot').textContent = isVE() ? `Atualizado em ${new Date(D.gerado).toLocaleString('pt-BR')}. Fonte: log de conversas do WhatsApp desde 16/07/2026. Uma negociação é do Versão Experience quando recebe uma proposta do Versão Experience (link ou PDF); por isso esta aba não mostra contatos nem tempos de resposta. Fechamentos do Versão Experience são sempre confirmados manualmente. Valores vêm da confirmação de evento quando existe; senão, da última proposta.` : `Atualizado em ${new Date(D.gerado).toLocaleString('pt-BR')}. Fonte: log de conversas do WhatsApp desde 16/07/2026 e etiquetas do WhatsApp. "Shows fechados" soma confirmados (contrato assinado) e prováveis (contrato ou confirmação enviados). Contatos internos da equipe ficam fora das contas. Valores vêm da confirmação de evento quando existe; senão, da última proposta.`;
+}
+function aplicarLinhaUI(){
+  const ve = isVE();
+  document.body.classList.toggle('ve-mode', ve);
+  document.body.classList.toggle('view-hist', vista === 'hist');
+  document.body.classList.toggle('view-agenda', vista === 'agenda');
+  document.body.classList.toggle('view-tp', vista === 'trafego');
+  document.querySelectorAll('.subtabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.v === vista)));
+  document.querySelectorAll('.tabs button').forEach(b => b.setAttribute('aria-selected', String(b.dataset.l === linha)));
+  $('#titulo').textContent = ve ? 'Funil Versão Experience' : 'Funil Versão';
+  $('#eyebrow').textContent = (ve ? 'Versão Experience' : 'Grupo Versão') + ' · CRM de shows';
+  document.querySelectorAll('.lnome').forEach(e => e.textContent = linha);
+  document.title = ve ? 'Funil Versão Experience' : 'Funil Versão';
+}
+document.querySelector('.tabs').addEventListener('click', e => {
+  const b = e.target.closest('button[data-l]'); if (!b || b.dataset.l === linha) return;
+  linha = b.dataset.l; try { localStorage.setItem('fv-linha', linha); } catch (x) {}
+  try { history.replaceState(null, '', isVE() ? '#ve' : '#gv'); } catch (x) {}
+  if (D) { renderAll(); window.scrollTo({top: 0}); } else aplicarLinhaUI();
+});
+aplicarLinhaUI();
+document.querySelector('.seg').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b || !D) return;
+  period = +b.dataset.p; try { localStorage.setItem('fv-period', String(period)); } catch (e) {}
+  renderAll();
+});
+
+async function loadData(){
+  // desde 08/12/2026 os dados vêm do arquivo dados/painel.json, publicado pela atualização diária
+  const P = JSON.parse(await gs('getDados'));
+  const meta = P.meta;
+  const rows = (P.neg || []).flat(1);
+  const resp = P.respostas || [];
+  const cols = meta.cols;
+  const negs = rows.map(r => Object.fromEntries(cols.map((c,i)=>[c, r[i]])));
+  DALL = { negs, resp, contatos: meta.contatos, bloqueios: meta.bloqueios || [], ate: meta.dados_ate.slice(0,10), gerado: meta.gerado_em };
+  D = vistaDados();
+}
+async function boot(){
+  await fvGarantirLogin(); db = gsDb();
+  try {
+    await loadData();
+    try { const qs = await db.collection('decisoes').get(); qs.docs.forEach(d => { const v = d.data(); if (v && v.status && !v.cancelado && !v.aplicado) decisoes[d.id] = v; }); } catch (e) {}
+    await loadSenha();
+    aplicarDecisoes();
+    renderAll();
+    setupAsk();
+    setupExport();
+  } catch (err) {
+    $('#sub').textContent = 'Não consegui carregar os dados (' + (err.code || 'erro') + '). Recarregue a página em instantes.';
+  }
+}
+boot();
+</script>
+
+
+</body></html>
